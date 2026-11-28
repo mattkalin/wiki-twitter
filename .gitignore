@@ -1,2 +1,9 @@
 raw/*.json
+raw/*.jsonl
+raw/*.txt
 *.json.tmp
+sample-*.txt
+.DS_Store
+.venv/
+__pycache__/
+review/
