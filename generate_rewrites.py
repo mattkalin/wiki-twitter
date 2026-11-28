@@ -39,7 +39,7 @@ from generate_facts import (ARTICLE_URL, MEDIAWIKI_URL, WikiClient,
 GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
 # Model name is a default, not a verified free-tier choice. Check Google's current
 # model list and free-tier RPM/RPD limits before a real run, and override with --model.
-DEFAULT_MODEL = "gemini-2.5-flash"
+DEFAULT_MODEL = "gemini-3.8-flash"
 GEMINI_TIMEOUT = 300  # seconds per request; a batch of 10 can be slow
 
 ARTICLES_PER_REQUEST = 10
