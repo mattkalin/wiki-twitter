@@ -26,5 +26,285 @@
     "title": "Honey",
     "url": "https://en.wikipedia.org/wiki/Honey",
     "source_sentence": "SAMPLE: replace with the article sentence this fact was based on."
+  },
+  {
+    "id": "Ansel_Adams",
+    "fact": "Ansel Easton Adams ( AN-səl; February 20, 1902 – April 22, 1984) was an American landscape photographer and environmentalist who was known for his black-and-white photographs of the American West.",
+    "source_sentence": "Ansel Easton Adams ( AN-səl; February 20, 1902 – April 22, 1984) was an American landscape photographer and environmentalist who was known for his black-and-white photographs of the American West.",
+    "title": "Ansel Adams",
+    "url": "https://en.wikipedia.org/wiki/Ansel_Adams"
+  },
+  {
+    "id": "Aileen_Wuornos",
+    "fact": "Aileen Carol Wuornos (; née  Pittman; February 29, 1956 – October 9, 2002) was an American serial killer who, while engaging in street prostitution along highways in Florida between 1989 and 1990, robbed and killed seven men who picked her up.",
+    "source_sentence": "Aileen Carol Wuornos (; née  Pittman; February 29, 1956 – October 9, 2002) was an American serial killer who, while engaging in street prostitution along highways in Florida between 1989 and 1990, robbed and killed seven men who picked her up.",
+    "title": "Aileen Wuornos",
+    "url": "https://en.wikipedia.org/wiki/Aileen_Wuornos"
+  },
+  {
+    "id": ".xxx",
+    "fact": ".xxx is a sponsored top-level domain (sTLD) intended as a voluntary option for pornographic websites on the Internet.",
+    "source_sentence": ".xxx is a sponsored top-level domain (sTLD) intended as a voluntary option for pornographic websites on the Internet.",
+    "title": ".xxx",
+    "url": "https://en.wikipedia.org/wiki/.xxx"
+  },
+  {
+    "id": "Dakota_Johnson",
+    "fact": "Dakota Mayi Johnson (born October 4, 1989) is an American actress.",
+    "source_sentence": "Dakota Mayi Johnson (born October 4, 1989) is an American actress.",
+    "title": "Dakota Johnson",
+    "url": "https://en.wikipedia.org/wiki/Dakota_Johnson"
+  },
+  {
+    "id": "Christa_Pike",
+    "fact": "Christa Gail Pike (born March 10, 1976) is an American convicted murderer on death row in Tennessee.",
+    "source_sentence": "Christa Gail Pike (born March 10, 1976) is an American convicted murderer on death row in Tennessee.",
+    "title": "Christa Pike",
+    "url": "https://en.wikipedia.org/wiki/Christa_Pike"
+  },
+  {
+    "id": "Bella_Ramsey",
+    "fact": "Isabella May Ramsey ( RAM-zee; born 25 September 2003) is an English actor.",
+    "source_sentence": "Isabella May Ramsey ( RAM-zee; born 25 September 2003) is an English actor.",
+    "title": "Bella Ramsey",
+    "url": "https://en.wikipedia.org/wiki/Bella_Ramsey"
+  },
+  {
+    "id": "Abdul_El-Sayed",
+    "fact": "Abdulrahman Mohamed El-Sayed (born October 31, 1984) is an American politician, epidemiologist, and academic who is the United States senator-elect from Michigan.",
+    "source_sentence": "Abdulrahman Mohamed El-Sayed (born October 31, 1984) is an American politician, epidemiologist, and academic who is the United States senator-elect from Michigan.",
+    "title": "Abdul El-Sayed",
+    "url": "https://en.wikipedia.org/wiki/Abdul_El-Sayed"
+  },
+  {
+    "id": "2026_Asian_Games",
+    "fact": "The 2026 Asian Games (2026年アジア競技大会, 2026-nen Ajia Kyōgi Taikai), officially the XX Asian Games (第二十回アジア競技大会) and also known as Aichi–Nagoya 2026 (愛知・名古屋2026), was a multi-sport event held in Aichi Prefecture in Japan from 19 September to 4 October 2026 though several competitions started from 10 September.",
+    "source_sentence": "The 2026 Asian Games (2026年アジア競技大会, 2026-nen Ajia Kyōgi Taikai), officially the XX Asian Games (第二十回アジア競技大会) and also known as Aichi–Nagoya 2026 (愛知・名古屋2026), was a multi-sport event held in Aichi Prefecture in Japan from 19 September to 4 October 2026 though several competitions started from 10 September.",
+    "title": "2026 Asian Games",
+    "url": "https://en.wikipedia.org/wiki/2026_Asian_Games"
+  },
+  {
+    "id": "2026_United_States_elections",
+    "fact": "Elections in the United States were held on November 3, 2026.",
+    "source_sentence": "Elections in the United States were held on November 3, 2026.",
+    "title": "2026 United States elections",
+    "url": "https://en.wikipedia.org/wiki/2026_United_States_elections"
+  },
+  {
+    "id": "2026_Israeli_legislative_election",
+    "fact": "Legislative elections were held in Israel on 27 October 2026 to elect the 120 members of the 26th Knesset and determine the governing coalition that succeeds the 37th government led by Prime Minister Benjamin Netanyahu.",
+    "source_sentence": "Legislative elections were held in Israel on 27 October 2026 to elect the 120 members of the 26th Knesset and determine the governing coalition that succeeds the 37th government led by Prime Minister Benjamin Netanyahu.",
+    "title": "2026 Israeli legislative election",
+    "url": "https://en.wikipedia.org/wiki/2026_Israeli_legislative_election"
+  },
+  {
+    "id": "Crystal_Lake_(TV_series)",
+    "fact": "Crystal Lake is an American slasher television series developed by Brad Caleb Kane that serves as the prequel to the Friday the 13th franchise, set seven years before the original film, in 1972.",
+    "source_sentence": "Crystal Lake is an American slasher television series developed by Brad Caleb Kane that serves as the prequel to the Friday the 13th franchise, set seven years before the original film, in 1972.",
+    "title": "Crystal Lake (TV series)",
+    "url": "https://en.wikipedia.org/wiki/Crystal_Lake_(TV_series)"
+  },
+  {
+    "id": "Anna's_Archive",
+    "fact": "Anna's Archive is an open-source search engine for shadow libraries that was launched by the pseudonymous Anna, shortly after law enforcement efforts to shut down Z-Library in 2022.",
+    "source_sentence": "Anna's Archive is an open-source search engine for shadow libraries that was launched by the pseudonymous Anna, shortly after law enforcement efforts to shut down Z-Library in 2022.",
+    "title": "Anna's Archive",
+    "url": "https://en.wikipedia.org/wiki/Anna's_Archive"
+  },
+  {
+    "id": "ChatGPT",
+    "fact": "ChatGPT is a generative artificial intelligence (AI) chatbot developed by OpenAI. It uses large language models – specifically generative pre-trained transformers (GPTs) – to generate text in response to user prompts.",
+    "source_sentence": "ChatGPT is a generative artificial intelligence (AI) chatbot developed by OpenAI. It uses large language models – specifically generative pre-trained transformers (GPTs) – to generate text in response to user prompts.",
+    "title": "ChatGPT",
+    "url": "https://en.wikipedia.org/wiki/ChatGPT"
+  },
+  {
+    "id": "2026_Brazilian_general_election",
+    "fact": "General elections were held in Brazil on 4 October 2026 to elect the president and vice president, governors and vice governors, members of the National Congress and members of the legislative assemblies of all federative units, as well as the district council of Fernando de Noronha.",
+    "source_sentence": "General elections were held in Brazil on 4 October 2026 to elect the president and vice president, governors and vice governors, members of the National Congress and members of the legislative assemblies of all federative units, as well as the district council of Fernando de Noronha.",
+    "title": "2026 Brazilian general election",
+    "url": "https://en.wikipedia.org/wiki/2026_Brazilian_general_election"
+  },
+  {
+    "id": "Clayface_(film)",
+    "fact": "Clayface is a 2026 American body horror film based on the eponymous character from DC Comics.",
+    "source_sentence": "Clayface is a 2026 American body horror film based on the eponymous character from DC Comics.",
+    "title": "Clayface (film)",
+    "url": "https://en.wikipedia.org/wiki/Clayface_(film)"
+  },
+  {
+    "id": "Digger_(2026_film)",
+    "fact": "Digger is a 2026 American satirical black comedy film co-written, directed, and co-produced by Alejandro González Iñárritu.",
+    "source_sentence": "Digger is a 2026 American satirical black comedy film co-written, directed, and co-produced by Alejandro González Iñárritu.",
+    "title": "Digger (2026 film)",
+    "url": "https://en.wikipedia.org/wiki/Digger_(2026_film)"
+  },
+  {
+    "id": "Drishyam:_The_Conclusion",
+    "fact": "Drishyam: The Conclusion is a 2026 Indian Hindi-language crime thriller film co-written, produced, and directed by Abhishek Pathak.",
+    "source_sentence": "Drishyam: The Conclusion is a 2026 Indian Hindi-language crime thriller film co-written, produced, and directed by Abhishek Pathak.",
+    "title": "Drishyam: The Conclusion",
+    "url": "https://en.wikipedia.org/wiki/Drishyam:_The_Conclusion"
+  },
+  {
+    "id": "Deaths_in_2026",
+    "fact": "The following notable deaths occurred in 2026.",
+    "source_sentence": "The following notable deaths occurred in 2026.",
+    "title": "Deaths in 2026",
+    "url": "https://en.wikipedia.org/wiki/Deaths_in_2026"
+  },
+  {
+    "id": "Below_(miniseries)",
+    "fact": "Below is a 2026 Canadian supernatural horror television miniseries created by Jesse McKeown and starring Josh Hartnett, Mackenzie Davis, and Charlie Heaton.",
+    "source_sentence": "Below is a 2026 Canadian supernatural horror television miniseries created by Jesse McKeown and starring Josh Hartnett, Mackenzie Davis, and Charlie Heaton.",
+    "title": "Below (miniseries)",
+    "url": "https://en.wikipedia.org/wiki/Below_(miniseries)"
+  },
+  {
+    "id": "2026_Asian_Games_medal_table",
+    "fact": "The 2026 Asian Games, officially known as the XX Asian Games or Aichi–Nagoya 2026, was the largest sporting event in Asia governed by Olympic Council of Asia (OCA).",
+    "source_sentence": "The 2026 Asian Games, officially known as the XX Asian Games or Aichi–Nagoya 2026, was the largest sporting event in Asia governed by Olympic Council of Asia (OCA).",
+    "title": "2026 Asian Games medal table",
+    "url": "https://en.wikipedia.org/wiki/2026_Asian_Games_medal_table"
+  },
+  {
+    "id": "Cristiano_Ronaldo",
+    "fact": "Cristiano Ronaldo dos Santos Aveiro (born 5 February 1985) is a Portuguese professional footballer who plays as a forward for and captains the Saudi Pro League club Al-Nassr.",
+    "source_sentence": "Cristiano Ronaldo dos Santos Aveiro (born 5 February 1985) is a Portuguese professional footballer who plays as a forward for and captains the Saudi Pro League club Al-Nassr.",
+    "title": "Cristiano Ronaldo",
+    "url": "https://en.wikipedia.org/wiki/Cristiano_Ronaldo"
+  },
+  {
+    "id": "Elon_Musk",
+    "fact": "Elon Reeve Musk ( ; born June 28, 1971) is an industrialist.",
+    "source_sentence": "Elon Reeve Musk ( ; born June 28, 1971) is an industrialist.",
+    "title": "Elon Musk",
+    "url": "https://en.wikipedia.org/wiki/Elon_Musk"
+  },
+  {
+    "id": "Eric_Bauza",
+    "fact": "Eric Bauza (December 7, 1979 – October 25, 2026) was a Canadian voice actor and animator.",
+    "source_sentence": "Eric Bauza (December 7, 1979 – October 25, 2026) was a Canadian voice actor and animator.",
+    "title": "Eric Bauza",
+    "url": "https://en.wikipedia.org/wiki/Eric_Bauza"
+  },
+  {
+    "id": "Donald_Trump",
+    "fact": "Donald John Trump (born June 14, 1946) is an American politician, media personality, and businessman who is the 47th president of the United States.",
+    "source_sentence": "Donald John Trump (born June 14, 1946) is an American politician, media personality, and businessman who is the 47th president of the United States.",
+    "title": "Donald Trump",
+    "url": "https://en.wikipedia.org/wiki/Donald_Trump"
+  },
+  {
+    "id": "2009_Fort_Hood_shooting",
+    "fact": "On November 5, 2009, a mass shooting took place at Fort Hood near Killeen, Texas, United States.",
+    "source_sentence": "On November 5, 2009, a mass shooting took place at Fort Hood near Killeen, Texas, United States.",
+    "title": "2009 Fort Hood shooting",
+    "url": "https://en.wikipedia.org/wiki/2009_Fort_Hood_shooting"
+  },
+  {
+    "id": "Harry_Kane",
+    "fact": "Harry Edward Kane (born 28 July 1993) is an English professional footballer who plays as a striker for Bundesliga club Bayern Munich and captains the England national team.",
+    "source_sentence": "Harry Edward Kane (born 28 July 1993) is an English professional footballer who plays as a striker for Bundesliga club Bayern Munich and captains the England national team.",
+    "title": "Harry Kane",
+    "url": "https://en.wikipedia.org/wiki/Harry_Kane"
+  },
+  {
+    "id": "Instagram",
+    "fact": "Instagram is an American photo and short-form video sharing social networking service owned by Meta Platforms.",
+    "source_sentence": "Instagram is an American photo and short-form video sharing social networking service owned by Meta Platforms.",
+    "title": "Instagram",
+    "url": "https://en.wikipedia.org/wiki/Instagram"
+  },
+  {
+    "id": "Ilhan_Omar",
+    "fact": "Ilhan Abdullahi Omar (born October 4, 1982) is an  American politician serving as the U.S. representative for Minnesota's 5th congressional district since 2019.",
+    "source_sentence": "Ilhan Abdullahi Omar (born October 4, 1982) is an  American politician serving as the U.S. representative for Minnesota's 5th congressional district since 2019.",
+    "title": "Ilhan Omar",
+    "url": "https://en.wikipedia.org/wiki/Ilhan_Omar"
+  },
+  {
+    "id": "Flávio_Bolsonaro",
+    "fact": "Flávio Nantes Bolsonaro (Brazilian Portuguese: [ˈflavju bowsoˈnaɾu]; born 30 April 1981) is a Brazilian lawyer and conservative politician serving as a senator for Rio de Janeiro since 2019.",
+    "source_sentence": "Flávio Nantes Bolsonaro (Brazilian Portuguese: [ˈflavju bowsoˈnaɾu]; born 30 April 1981) is a Brazilian lawyer and conservative politician serving as a senator for Rio de Janeiro since 2019.",
+    "title": "Flávio Bolsonaro",
+    "url": "https://en.wikipedia.org/wiki/Flávio_Bolsonaro"
+  },
+  {
+    "id": "Backrooms_(film)",
+    "fact": "Backrooms is a 2026 American science fiction psychological horror film directed and co-scored by Kane Parsons in his feature directorial debut, and written by Will Soodik.",
+    "source_sentence": "Backrooms is a 2026 American science fiction psychological horror film directed and co-scored by Kane Parsons in his feature directorial debut, and written by Will Soodik.",
+    "title": "Backrooms (film)",
+    "url": "https://en.wikipedia.org/wiki/Backrooms_(film)"
+  },
+  {
+    "id": "2026_Serbian_parliamentary_election",
+    "fact": "Early parliamentary elections were held in Serbia on 25 October 2026 to elect members of the National Assembly.",
+    "source_sentence": "Early parliamentary elections were held in Serbia on 25 October 2026 to elect members of the National Assembly.",
+    "title": "2026 Serbian parliamentary election",
+    "url": "https://en.wikipedia.org/wiki/2026_Serbian_parliamentary_election"
+  },
+  {
+    "id": "Gypsy-Rose_Blanchard",
+    "fact": "Gypsy-Rose Blanchard (born July 27, 1991) is an American woman who was convicted of the murder of her mother, Clauddine \"Dee Dee\" Blanchard.",
+    "source_sentence": "Gypsy-Rose Blanchard (born July 27, 1991) is an American woman who was convicted of the murder of her mother, Clauddine \"Dee Dee\" Blanchard.",
+    "title": "Gypsy-Rose Blanchard",
+    "url": "https://en.wikipedia.org/wiki/Gypsy-Rose_Blanchard"
+  },
+  {
+    "id": "Animals_(2026_film)",
+    "fact": "Animals is a 2026 American crime thriller film directed by Ben Affleck and written by Affleck, Connor O. McIntyre and Billy Ray.",
+    "source_sentence": "Animals is a 2026 American crime thriller film directed by Ben Affleck and written by Affleck, Connor O. McIntyre and Billy Ray.",
+    "title": "Animals (2026 film)",
+    "url": "https://en.wikipedia.org/wiki/Animals_(2026_film)"
+  },
+  {
+    "id": "Avatar:_Seven_Havens",
+    "fact": "Avatar: Seven Havens is an American animated fantasy television series created by Michael Dante DiMartino and Bryan Konietzko for Paramount+.",
+    "source_sentence": "Avatar: Seven Havens is an American animated fantasy television series created by Michael Dante DiMartino and Bryan Konietzko for Paramount+.",
+    "title": "Avatar: Seven Havens",
+    "url": "https://en.wikipedia.org/wiki/Avatar:_Seven_Havens"
+  },
+  {
+    "id": "2026_Ballon_d'Or",
+    "fact": "The 2026 Ballon d'Or (lit. '2026 Golden Ball') was the 70th annual ceremony of the Ballon d'Or, presented by France Football, recognising the best footballers in the world in the 2025–26 season.",
+    "source_sentence": "The 2026 Ballon d'Or (lit. '2026 Golden Ball') was the 70th annual ceremony of the Ballon d'Or, presented by France Football, recognising the best footballers in the world in the 2025–26 season.",
+    "title": "2026 Ballon d'Or",
+    "url": "https://en.wikipedia.org/wiki/2026_Ballon_d'Or"
+  },
+  {
+    "id": "Dancing_with_the_Stars_(American_TV_series)_season_35",
+    "fact": "Season thirty-five of Dancing with the Stars premiered on ABC and Disney+ on September 15, 2026, and is scheduled to conclude on December 1, 2026.",
+    "source_sentence": "Season thirty-five of Dancing with the Stars premiered on ABC and Disney+ on September 15, 2026, and is scheduled to conclude on December 1, 2026.",
+    "title": "Dancing with the Stars (American TV series) season 35",
+    "url": "https://en.wikipedia.org/wiki/Dancing_with_the_Stars_(American_TV_series)_season_35"
+  },
+  {
+    "id": "Call_of_Duty:_Modern_Warfare_4",
+    "fact": "Call of Duty: Modern Warfare 4 is a 2026 first-person shooter game developed by Infinity Ward and published by Activision.",
+    "source_sentence": "Call of Duty: Modern Warfare 4 is a 2026 first-person shooter game developed by Infinity Ward and published by Activision.",
+    "title": "Call of Duty: Modern Warfare 4",
+    "url": "https://en.wikipedia.org/wiki/Call_of_Duty:_Modern_Warfare_4"
+  },
+  {
+    "id": "Bigg_Boss_(Hindi_TV_series)_season_20",
+    "fact": "Bigg Boss 20, also known as Bigg Boss: Tathas-two, is the twentieth season of the Indian Hindi-language reality television series Bigg Boss.",
+    "source_sentence": "Bigg Boss 20, also known as Bigg Boss: Tathas-two, is the twentieth season of the Indian Hindi-language reality television series Bigg Boss.",
+    "title": "Bigg Boss (Hindi TV series) season 20",
+    "url": "https://en.wikipedia.org/wiki/Bigg_Boss_(Hindi_TV_series)_season_20"
+  },
+  {
+    "id": "Dorothy_(film)",
+    "fact": "Dorothy is a 2026 Indian Tamil-language romantic drama film written and directed by Karthik Subbaraj and produced by Guneet Monga Kapoor, Achin Jain and Jyoti Deshpande.",
+    "source_sentence": "Dorothy is a 2026 Indian Tamil-language romantic drama film written and directed by Karthik Subbaraj and produced by Guneet Monga Kapoor, Achin Jain and Jyoti Deshpande.",
+    "title": "Dorothy (film)",
+    "url": "https://en.wikipedia.org/wiki/Dorothy_(film)"
+  },
+  {
+    "id": "2024_Cornell_University_rape_allegations",
+    "fact": "A former Cornell University student alleged that she was drugged and gang-raped by seven students at Cornell's Chi Phi fraternity house on campus on the evening of October 19–20, 2024.",
+    "source_sentence": "A former Cornell University student alleged that she was drugged and gang-raped by seven students at Cornell's Chi Phi fraternity house on campus on the evening of October 19–20, 2024.",
+    "title": "2024 Cornell University rape allegations",
+    "url": "https://en.wikipedia.org/wiki/2024_Cornell_University_rape_allegations"
   }
 ]
