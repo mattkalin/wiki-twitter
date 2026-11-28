@@ -21,13 +21,6 @@
     "source_sentence": "SAMPLE: replace with the article sentence this fact was based on."
   },
   {
-    "id": "honey",
-    "fact": "Honey found in ancient Egyptian tombs has been reported as still edible.",
-    "title": "Honey",
-    "url": "https://en.wikipedia.org/wiki/Honey",
-    "source_sentence": "SAMPLE: replace with the article sentence this fact was based on."
-  },
-  {
     "id": "Ansel_Adams",
     "fact": "Ansel Easton Adams ( AN-səl; February 20, 1902 – April 22, 1984) was an American landscape photographer and environmentalist who was known for his black-and-white photographs of the American West.",
     "source_sentence": "Ansel Easton Adams ( AN-səl; February 20, 1902 – April 22, 1984) was an American landscape photographer and environmentalist who was known for his black-and-white photographs of the American West.",
@@ -2448,5 +2441,292 @@
     "source_sentence": "Oregon (  ORR-ih-ghən, -⁠gon) is a state in the Pacific Northwest region of the United States.",
     "title": "Oregon",
     "url": "https://en.wikipedia.org/wiki/Oregon"
+  },
+  {
+    "id": "Bill_Clinton",
+    "fact": "William Jefferson  Clinton (né Blythe III; born August 19, 1946) is an American retired politician and lawyer  who served as the 42nd president of the United States from 1993 to 2001.",
+    "source_sentence": "William Jefferson  Clinton (né Blythe III; born August 19, 1946) is an American retired politician and lawyer  who served as the 42nd president of the United States from 1993 to 2001.",
+    "title": "Bill Clinton",
+    "url": "https://en.wikipedia.org/wiki/Bill_Clinton"
+  },
+  {
+    "id": "Calvin_Coolidge",
+    "fact": "Calvin Coolidge (born John Calvin Coolidge Jr.;  KOOL-ij; July 4, 1872 – January 5, 1933) was the 30th president of the United States, serving from 1923 to 1929.",
+    "source_sentence": "Calvin Coolidge (born John Calvin Coolidge Jr.;  KOOL-ij; July 4, 1872 – January 5, 1933) was the 30th president of the United States, serving from 1923 to 1929.",
+    "title": "Calvin Coolidge",
+    "url": "https://en.wikipedia.org/wiki/Calvin_Coolidge"
+  },
+  {
+    "id": "Dwight_D._Eisenhower",
+    "fact": "Dwight David Eisenhower (October 14, 1890 – March 28, 1969) was the 34th president of the United States, serving from 1953 to 1961, and a U.S. Army general who commanded the Allied Expeditionary Force in the invasions of Normandy and Nazi Germany in World War II.\nEisenhower graduated from West Point in 1915.",
+    "source_sentence": "Dwight David Eisenhower (October 14, 1890 – March 28, 1969) was the 34th president of the United States, serving from 1953 to 1961, and a U.S. Army general who commanded the Allied Expeditionary Force in the invasions of Normandy and Nazi Germany in World War II.\nEisenhower graduated from West Point in 1915.",
+    "title": "Dwight D. Eisenhower",
+    "url": "https://en.wikipedia.org/wiki/Dwight_D._Eisenhower"
+  },
+  {
+    "id": "George_H._W._Bush",
+    "fact": "George Herbert Walker Bush (June 12, 1924 – November 30, 2018) was the 41st president of the United States from 1989 to 1993.",
+    "source_sentence": "George Herbert Walker Bush (June 12, 1924 – November 30, 2018) was the 41st president of the United States from 1989 to 1993.",
+    "title": "George H. W. Bush",
+    "url": "https://en.wikipedia.org/wiki/George_H._W._Bush"
+  },
+  {
+    "id": "Grover_Cleveland",
+    "fact": "Stephen Grover Cleveland (March 18, 1837 – June 24, 1908) was the 22nd and 24th president of the United States, serving from 1885 to 1889 and from 1893 to 1897.",
+    "source_sentence": "Stephen Grover Cleveland (March 18, 1837 – June 24, 1908) was the 22nd and 24th president of the United States, serving from 1885 to 1889 and from 1893 to 1897.",
+    "title": "Grover Cleveland",
+    "url": "https://en.wikipedia.org/wiki/Grover_Cleveland"
+  },
+  {
+    "id": "John_Quincy_Adams",
+    "fact": "John Quincy Adams ( ; July 11, 1767 – February 23, 1848) was the sixth president of the United States, serving from 1825 to 1829.",
+    "source_sentence": "John Quincy Adams ( ; July 11, 1767 – February 23, 1848) was the sixth president of the United States, serving from 1825 to 1829.",
+    "title": "John Quincy Adams",
+    "url": "https://en.wikipedia.org/wiki/John_Quincy_Adams"
+  },
+  {
+    "id": "President_of_the_United_States",
+    "fact": "The president of the United States (POTUS) is the head of state and head of government of the United States.",
+    "source_sentence": "The president of the United States (POTUS) is the head of state and head of government of the United States.",
+    "title": "President of the United States",
+    "url": "https://en.wikipedia.org/wiki/President_of_the_United_States"
+  },
+  {
+    "id": "Ulysses_S._Grant",
+    "fact": "Ulysses S. Grant (born Hiram Ulysses Grant; April 27, 1822 – July 23, 1885) was the 18th president of the United States, serving from 1869 to 1877, and was the Commanding General of the Union Army.",
+    "source_sentence": "Ulysses S. Grant (born Hiram Ulysses Grant; April 27, 1822 – July 23, 1885) was the 18th president of the United States, serving from 1869 to 1877, and was the Commanding General of the Union Army.",
+    "title": "Ulysses S. Grant",
+    "url": "https://en.wikipedia.org/wiki/Ulysses_S._Grant"
+  },
+  {
+    "id": "James_A._Garfield",
+    "fact": "James Abram Garfield (November 19, 1831 – September 19, 1881) was the 20th president of the United States, serving from March 1881 until his death in September that year after being shot in July.",
+    "source_sentence": "James Abram Garfield (November 19, 1831 – September 19, 1881) was the 20th president of the United States, serving from March 1881 until his death in September that year after being shot in July.",
+    "title": "James A. Garfield",
+    "url": "https://en.wikipedia.org/wiki/James_A._Garfield"
+  },
+  {
+    "id": "George_W._Bush",
+    "fact": "George Walker Bush (born July 6, 1946) is an American retired politician and businessman who served as the 43rd president of the United States from 2001 to 2009.",
+    "source_sentence": "George Walker Bush (born July 6, 1946) is an American retired politician and businessman who served as the 43rd president of the United States from 2001 to 2009.",
+    "title": "George W. Bush",
+    "url": "https://en.wikipedia.org/wiki/George_W._Bush"
+  },
+  {
+    "id": "John_Adams",
+    "fact": "John Adams (October 30, 1735 – July 4, 1826) was a Founding Father and the second president of the United States from 1797 to 1801.",
+    "source_sentence": "John Adams (October 30, 1735 – July 4, 1826) was a Founding Father and the second president of the United States from 1797 to 1801.",
+    "title": "John Adams",
+    "url": "https://en.wikipedia.org/wiki/John_Adams"
+  },
+  {
+    "id": "Millard_Fillmore",
+    "fact": "Millard Fillmore (January 7, 1800 – March 8, 1874) was the 13th president of the United States, serving from 1850 to 1853.",
+    "source_sentence": "Millard Fillmore (January 7, 1800 – March 8, 1874) was the 13th president of the United States, serving from 1850 to 1853.",
+    "title": "Millard Fillmore",
+    "url": "https://en.wikipedia.org/wiki/Millard_Fillmore"
+  },
+  {
+    "id": "List_of_presidents_of_the_United_States",
+    "fact": "The president of the United States is the head of state and head of government of the United States, indirectly elected to a four-year term via the Electoral College.",
+    "source_sentence": "The president of the United States is the head of state and head of government of the United States, indirectly elected to a four-year term via the Electoral College.",
+    "title": "List of presidents of the United States",
+    "url": "https://en.wikipedia.org/wiki/List_of_presidents_of_the_United_States"
+  },
+  {
+    "id": "Chester_A._Arthur",
+    "fact": "Chester Alan Arthur (October 5, 1829 – November 18, 1886) was the 21st president of the United States, serving from 1881 to 1885.",
+    "source_sentence": "Chester Alan Arthur (October 5, 1829 – November 18, 1886) was the 21st president of the United States, serving from 1881 to 1885.",
+    "title": "Chester A. Arthur",
+    "url": "https://en.wikipedia.org/wiki/Chester_A._Arthur"
+  },
+  {
+    "id": "Abraham_Lincoln",
+    "fact": "Abraham Lincoln (February 12, 1809 – April 15, 1865) was the 16th president of the United States, from 1861 until his assassination in 1865.",
+    "source_sentence": "Abraham Lincoln (February 12, 1809 – April 15, 1865) was the 16th president of the United States, from 1861 until his assassination in 1865.",
+    "title": "Abraham Lincoln",
+    "url": "https://en.wikipedia.org/wiki/Abraham_Lincoln"
+  },
+  {
+    "id": "Andrew_Jackson",
+    "fact": "Andrew Jackson (March 15, 1767 – June 8, 1845) was the seventh president of the United States from 1829 to 1837.",
+    "source_sentence": "Andrew Jackson (March 15, 1767 – June 8, 1845) was the seventh president of the United States from 1829 to 1837.",
+    "title": "Andrew Jackson",
+    "url": "https://en.wikipedia.org/wiki/Andrew_Jackson"
+  },
+  {
+    "id": "Andrew_Johnson",
+    "fact": "Andrew Johnson (December 29, 1808 – July 31, 1875) was the 17th president of the United States, serving from 1865 to 1869.",
+    "source_sentence": "Andrew Johnson (December 29, 1808 – July 31, 1875) was the 17th president of the United States, serving from 1865 to 1869.",
+    "title": "Andrew Johnson",
+    "url": "https://en.wikipedia.org/wiki/Andrew_Johnson"
+  },
+  {
+    "id": "Herbert_Hoover",
+    "fact": "Herbert Clark Hoover (August 10, 1874 – October 20, 1964) was the 31st president of the United States from 1929 to 1933.",
+    "source_sentence": "Herbert Clark Hoover (August 10, 1874 – October 20, 1964) was the 31st president of the United States from 1929 to 1933.",
+    "title": "Herbert Hoover",
+    "url": "https://en.wikipedia.org/wiki/Herbert_Hoover"
+  },
+  {
+    "id": "James_Madison",
+    "fact": "James Madison (March 16, 1751 [O.S. March 5, 1750] – June 28, 1836) was a Founding Father and the fourth president of the United States from 1809 to 1817.",
+    "source_sentence": "James Madison (March 16, 1751 [O.S. March 5, 1750] – June 28, 1836) was a Founding Father and the fourth president of the United States from 1809 to 1817.",
+    "title": "James Madison",
+    "url": "https://en.wikipedia.org/wiki/James_Madison"
+  },
+  {
+    "id": "James_Monroe",
+    "fact": "James Monroe (April 28, 1758 – July 4, 1831) was a Founding Father and the fifth president of the United States, serving from 1817 to 1825.",
+    "source_sentence": "James Monroe (April 28, 1758 – July 4, 1831) was a Founding Father and the fifth president of the United States, serving from 1817 to 1825.",
+    "title": "James Monroe",
+    "url": "https://en.wikipedia.org/wiki/James_Monroe"
+  },
+  {
+    "id": "James_K._Polk",
+    "fact": "James Knox Polk (; November 2, 1795 – June 15, 1849) was the 11th president of the United States, serving from 1845 to 1849.",
+    "source_sentence": "James Knox Polk (; November 2, 1795 – June 15, 1849) was the 11th president of the United States, serving from 1845 to 1849.",
+    "title": "James K. Polk",
+    "url": "https://en.wikipedia.org/wiki/James_K._Polk"
+  },
+  {
+    "id": "Richard_Nixon",
+    "fact": "Richard Milhous Nixon (January 9, 1913 – April 22, 1994) was the 37th president of the United States, serving from 1969 until his resignation in 1974.",
+    "source_sentence": "Richard Milhous Nixon (January 9, 1913 – April 22, 1994) was the 37th president of the United States, serving from 1969 until his resignation in 1974.",
+    "title": "Richard Nixon",
+    "url": "https://en.wikipedia.org/wiki/Richard_Nixon"
+  },
+  {
+    "id": "Thomas_Jefferson",
+    "fact": "Thomas Jefferson (April 13 [O.S. April 2], 1743 – July 4, 1826) was a Founding Father and the third president of the United States, serving from 1801 to 1809.",
+    "source_sentence": "Thomas Jefferson (April 13 [O.S. April 2], 1743 – July 4, 1826) was a Founding Father and the third president of the United States, serving from 1801 to 1809.",
+    "title": "Thomas Jefferson",
+    "url": "https://en.wikipedia.org/wiki/Thomas_Jefferson"
+  },
+  {
+    "id": "Warren_G._Harding",
+    "fact": "Warren Gamaliel Harding (November 2, 1865 – August 2, 1923) was the 29th president of the United States, serving from 1921 until his death in 1923.",
+    "source_sentence": "Warren Gamaliel Harding (November 2, 1865 – August 2, 1923) was the 29th president of the United States, serving from 1921 until his death in 1923.",
+    "title": "Warren G. Harding",
+    "url": "https://en.wikipedia.org/wiki/Warren_G._Harding"
+  },
+  {
+    "id": "William_Henry_Harrison",
+    "fact": "William Henry Harrison (February 9, 1773 – April 4, 1841) was the ninth president of the United States, serving from March 1841 until his death 31 days later in April.",
+    "source_sentence": "William Henry Harrison (February 9, 1773 – April 4, 1841) was the ninth president of the United States, serving from March 1841 until his death 31 days later in April.",
+    "title": "William Henry Harrison",
+    "url": "https://en.wikipedia.org/wiki/William_Henry_Harrison"
+  },
+  {
+    "id": "William_McKinley",
+    "fact": "William McKinley (January 29, 1843 – September 14, 1901) was the 25th president of the United States, serving from 1897 until his assassination in 1901.",
+    "source_sentence": "William McKinley (January 29, 1843 – September 14, 1901) was the 25th president of the United States, serving from 1897 until his assassination in 1901.",
+    "title": "William McKinley",
+    "url": "https://en.wikipedia.org/wiki/William_McKinley"
+  },
+  {
+    "id": "Lyndon_B._Johnson",
+    "fact": "Lyndon Baines Johnson (August 27, 1908 – January 22, 1973), also known as LBJ, was the 36th president of the United States, serving from 1963 to 1969.",
+    "source_sentence": "Lyndon Baines Johnson (August 27, 1908 – January 22, 1973), also known as LBJ, was the 36th president of the United States, serving from 1963 to 1969.",
+    "title": "Lyndon B. Johnson",
+    "url": "https://en.wikipedia.org/wiki/Lyndon_B._Johnson"
+  },
+  {
+    "id": "Barack_Obama",
+    "fact": "Barack Hussein Obama II (born August 4, 1961) is an American retired politician who was the 44th president of the United States from 2009 to 2017.",
+    "source_sentence": "Barack Hussein Obama II (born August 4, 1961) is an American retired politician who was the 44th president of the United States from 2009 to 2017.",
+    "title": "Barack Obama",
+    "url": "https://en.wikipedia.org/wiki/Barack_Obama"
+  },
+  {
+    "id": "John_F._Kennedy",
+    "fact": "John Fitzgerald Kennedy (May 29, 1917 – November 22, 1963), also known as JFK, was the 35th president of the United States, serving from 1961 until his assassination in 1963.",
+    "source_sentence": "John Fitzgerald Kennedy (May 29, 1917 – November 22, 1963), also known as JFK, was the 35th president of the United States, serving from 1961 until his assassination in 1963.",
+    "title": "John F. Kennedy",
+    "url": "https://en.wikipedia.org/wiki/John_F._Kennedy"
+  },
+  {
+    "id": "Benjamin_Harrison",
+    "fact": "Benjamin Harrison (August 20, 1833 – March 13, 1901) was the 23rd president of the United States, serving from 1889 to 1893.",
+    "source_sentence": "Benjamin Harrison (August 20, 1833 – March 13, 1901) was the 23rd president of the United States, serving from 1889 to 1893.",
+    "title": "Benjamin Harrison",
+    "url": "https://en.wikipedia.org/wiki/Benjamin_Harrison"
+  },
+  {
+    "id": "Rutherford_B._Hayes",
+    "fact": "Rutherford Birchard Hayes ( ; October 4, 1822 – January 17, 1893) was the 19th president of the United States, serving from 1877 to 1881.",
+    "source_sentence": "Rutherford Birchard Hayes ( ; October 4, 1822 – January 17, 1893) was the 19th president of the United States, serving from 1877 to 1881.",
+    "title": "Rutherford B. Hayes",
+    "url": "https://en.wikipedia.org/wiki/Rutherford_B._Hayes"
+  },
+  {
+    "id": "Franklin_Pierce",
+    "fact": "Franklin Pierce (November 23, 1804 – October 8, 1869) was the 14th president of the United States, serving from 1853 to 1857.",
+    "source_sentence": "Franklin Pierce (November 23, 1804 – October 8, 1869) was the 14th president of the United States, serving from 1853 to 1857.",
+    "title": "Franklin Pierce",
+    "url": "https://en.wikipedia.org/wiki/Franklin_Pierce"
+  },
+  {
+    "id": "Franklin_D._Roosevelt",
+    "fact": "Franklin Delano Roosevelt (January 30, 1882 – April 12, 1945), also known as FDR, was the 32nd president of the United States, serving from 1933 until his death in 1945.",
+    "source_sentence": "Franklin Delano Roosevelt (January 30, 1882 – April 12, 1945), also known as FDR, was the 32nd president of the United States, serving from 1933 until his death in 1945.",
+    "title": "Franklin D. Roosevelt",
+    "url": "https://en.wikipedia.org/wiki/Franklin_D._Roosevelt"
+  },
+  {
+    "id": "George_Washington",
+    "fact": "George Washington (February 22, 1732 [O.S. February 11, 1731] – December 14, 1799) was a Founding Father and the first president of the United States, serving from 1789 to 1797.",
+    "source_sentence": "George Washington (February 22, 1732 [O.S. February 11, 1731] – December 14, 1799) was a Founding Father and the first president of the United States, serving from 1789 to 1797.",
+    "title": "George Washington",
+    "url": "https://en.wikipedia.org/wiki/George_Washington"
+  },
+  {
+    "id": "Martin_Van_Buren",
+    "fact": "Martin Van Buren (December 5, 1782 – July 24, 1862) was the eighth president of the United States, serving from 1837 to 1841.",
+    "source_sentence": "Martin Van Buren (December 5, 1782 – July 24, 1862) was the eighth president of the United States, serving from 1837 to 1841.",
+    "title": "Martin Van Buren",
+    "url": "https://en.wikipedia.org/wiki/Martin_Van_Buren"
+  },
+  {
+    "id": "Ronald_Reagan",
+    "fact": "Ronald Wilson Reagan (February 6, 1911 – June 5, 2004) was an American politician and actor who served as the 40th president of the United States from 1981 to 1989.",
+    "source_sentence": "Ronald Wilson Reagan (February 6, 1911 – June 5, 2004) was an American politician and actor who served as the 40th president of the United States from 1981 to 1989.",
+    "title": "Ronald Reagan",
+    "url": "https://en.wikipedia.org/wiki/Ronald_Reagan"
+  },
+  {
+    "id": "William_Howard_Taft",
+    "fact": "William Howard Taft (September 15, 1857 – March 8, 1930) was the 27th president of the United States from 1909 to 1913 and the tenth chief justice of the United States from 1921 to 1930.",
+    "source_sentence": "William Howard Taft (September 15, 1857 – March 8, 1930) was the 27th president of the United States from 1909 to 1913 and the tenth chief justice of the United States from 1921 to 1930.",
+    "title": "William Howard Taft",
+    "url": "https://en.wikipedia.org/wiki/William_Howard_Taft"
+  },
+  {
+    "id": "Woodrow_Wilson",
+    "fact": "Thomas Woodrow Wilson (December 28, 1856 – February 3, 1924) was the 28th president of the United States, serving from 1913 to 1921.",
+    "source_sentence": "Thomas Woodrow Wilson (December 28, 1856 – February 3, 1924) was the 28th president of the United States, serving from 1913 to 1921.",
+    "title": "Woodrow Wilson",
+    "url": "https://en.wikipedia.org/wiki/Woodrow_Wilson"
+  },
+  {
+    "id": "Harry_S._Truman",
+    "fact": "Harry S. Truman  (May 8, 1884 – December 26, 1972) was the 33rd president of the United States, serving from 1945 to 1953.",
+    "source_sentence": "Harry S. Truman  (May 8, 1884 – December 26, 1972) was the 33rd president of the United States, serving from 1945 to 1953.",
+    "title": "Harry S. Truman",
+    "url": "https://en.wikipedia.org/wiki/Harry_S._Truman"
+  },
+  {
+    "id": "Zachary_Taylor",
+    "fact": "Zachary Taylor (November 24, 1784 – July 9, 1850) was the 12th president of the United States, serving from 1849 until his death in 1850.",
+    "source_sentence": "Zachary Taylor (November 24, 1784 – July 9, 1850) was the 12th president of the United States, serving from 1849 until his death in 1850.",
+    "title": "Zachary Taylor",
+    "url": "https://en.wikipedia.org/wiki/Zachary_Taylor"
+  },
+  {
+    "id": "John_Tyler",
+    "fact": "John Tyler (March 29, 1790 – January 18, 1862) was the tenth president of the United States, serving from 1841 to 1845, after briefly holding office as the tenth vice president in 1841.",
+    "source_sentence": "John Tyler (March 29, 1790 – January 18, 1862) was the tenth president of the United States, serving from 1841 to 1845, after briefly holding office as the tenth vice president in 1841.",
+    "title": "John Tyler",
+    "url": "https://en.wikipedia.org/wiki/John_Tyler"
   }
 ]
