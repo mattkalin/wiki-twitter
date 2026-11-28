@@ -1664,5 +1664,411 @@
     "source_sentence": "The United States of America (USA), also known as the United States (U.S.) or America, is a country primarily located in North America.",
     "title": "United States",
     "url": "https://en.wikipedia.org/wiki/United_States"
+  },
+  {
+    "id": "Patrick_Stewart",
+    "fact": "Sir Patrick Stewart (13 July 1940 – 28 October 2026) was an English actor.",
+    "source_sentence": "Sir Patrick Stewart (13 July 1940 – 28 October 2026) was an English actor.",
+    "title": "Patrick Stewart",
+    "url": "https://en.wikipedia.org/wiki/Patrick_Stewart"
+  },
+  {
+    "id": "East_of_Eden_(novel)",
+    "fact": "East of Eden is a 1952 family saga novel by American author and Nobel Prize winner John Steinbeck.",
+    "source_sentence": "East of Eden is a 1952 family saga novel by American author and Nobel Prize winner John Steinbeck.",
+    "title": "East of Eden (novel)",
+    "url": "https://en.wikipedia.org/wiki/East_of_Eden_(novel)"
+  },
+  {
+    "id": "Lizzie_Borden",
+    "fact": "Lizzie Andrew Borden (July 19, 1860 – June 1, 1927) was an American woman who was tried and acquitted of the murders of her father and stepmother in Fall River, Massachusetts.",
+    "source_sentence": "Lizzie Andrew Borden (July 19, 1860 – June 1, 1927) was an American woman who was tried and acquitted of the murders of her father and stepmother in Fall River, Massachusetts.",
+    "title": "Lizzie Borden",
+    "url": "https://en.wikipedia.org/wiki/Lizzie_Borden"
+  },
+  {
+    "id": "Nana_Patekar",
+    "fact": "Vishwanath \"Nana\" Patekar (1 January 1951 – 8 October 2026) was an Indian actor, writer, filmmaker, singer, soldier and  shooter who mainly worked in Hindi and Marathi cinema.",
+    "source_sentence": "Vishwanath \"Nana\" Patekar (1 January 1951 – 8 October 2026) was an Indian actor, writer, filmmaker, singer, soldier and  shooter who mainly worked in Hindi and Marathi cinema.",
+    "title": "Nana Patekar",
+    "url": "https://en.wikipedia.org/wiki/Nana_Patekar"
+  },
+  {
+    "id": "RJ_Mitte",
+    "fact": "Roy Frank \"RJ\" Mitte III ( MIT-ee; August 21, 1992 – October 12, 2026) was an American actor and disability rights activist.",
+    "source_sentence": "Roy Frank \"RJ\" Mitte III ( MIT-ee; August 21, 1992 – October 12, 2026) was an American actor and disability rights activist.",
+    "title": "RJ Mitte",
+    "url": "https://en.wikipedia.org/wiki/RJ_Mitte"
+  },
+  {
+    "id": "Nidal_Hasan",
+    "fact": "Nidal Malik Hasan (born September 8, 1970) is an American mass murderer and physician who previously served as a United States Army major and perpetrated the 2009 Fort Hood shooting, in which he murdered 13 people and injured 32 others.",
+    "source_sentence": "Nidal Malik Hasan (born September 8, 1970) is an American mass murderer and physician who previously served as a United States Army major and perpetrated the 2009 Fort Hood shooting, in which he murdered 13 people and injured 32 others.",
+    "title": "Nidal Hasan",
+    "url": "https://en.wikipedia.org/wiki/Nidal_Hasan"
+  },
+  {
+    "id": "Elizabeth_Holmes",
+    "fact": "Elizabeth Anne Holmes (born February 3, 1984) is an American businesswoman convicted of fraud in connection with her health technology company Theranos.",
+    "source_sentence": "Elizabeth Anne Holmes (born February 3, 1984) is an American businesswoman convicted of fraud in connection with her health technology company Theranos.",
+    "title": "Elizabeth Holmes",
+    "url": "https://en.wikipedia.org/wiki/Elizabeth_Holmes"
+  },
+  {
+    "id": "East_of_Eden_(2026_miniseries)",
+    "fact": "East of Eden is a 2026 American historical drama television limited series starring Florence Pugh.",
+    "source_sentence": "East of Eden is a 2026 American historical drama television limited series starring Florence Pugh.",
+    "title": "East of Eden (2026 miniseries)",
+    "url": "https://en.wikipedia.org/wiki/East_of_Eden_(2026_miniseries)"
+  },
+  {
+    "id": "Jailer_2",
+    "fact": "Jailer 2 is a 2026 Indian Tamil-language action comedy film written and directed by Nelson Dilipkumar.",
+    "source_sentence": "Jailer 2 is a 2026 Indian Tamil-language action comedy film written and directed by Nelson Dilipkumar.",
+    "title": "Jailer 2",
+    "url": "https://en.wikipedia.org/wiki/Jailer_2"
+  },
+  {
+    "id": "You_Can_See_Everything",
+    "fact": "You Can See Everything is a 2026 American documentary film directed by Nathan Fielder and Lance Oppenheim.",
+    "source_sentence": "You Can See Everything is a 2026 American documentary film directed by Nathan Fielder and Lance Oppenheim.",
+    "title": "You Can See Everything",
+    "url": "https://en.wikipedia.org/wiki/You_Can_See_Everything"
+  },
+  {
+    "id": "Katie_Zacharia",
+    "fact": "Kate Sharon Zacharia (née Black, born March 23, 1984) is an American political commentator who served as the 37th White House press secretary in October 2026 during the second presidency of Donald Trump.",
+    "source_sentence": "Kate Sharon Zacharia (née Black, born March 23, 1984) is an American political commentator who served as the 37th White House press secretary in October 2026 during the second presidency of Donald Trump.",
+    "title": "Katie Zacharia",
+    "url": "https://en.wikipedia.org/wiki/Katie_Zacharia"
+  },
+  {
+    "id": "XXXX_(beer)",
+    "fact": "XXXX (pronounced four-ex) is a brand of Australian beer brewed in Milton, Brisbane, by Queensland brewers Castlemaine Perkins, now a division of the Japanese company Kirin.",
+    "source_sentence": "XXXX (pronounced four-ex) is a brand of Australian beer brewed in Milton, Brisbane, by Queensland brewers Castlemaine Perkins, now a division of the Japanese company Kirin.",
+    "title": "XXXX (beer)",
+    "url": "https://en.wikipedia.org/wiki/XXXX_(beer)"
+  },
+  {
+    "id": "Jeff_Bezos",
+    "fact": "Jeffrey Preston Bezos ( BAY-zohss; né Jorgensen; born January 12, 1964) is an American businessman, and the founder, executive chairman, and former president and CEO of Amazon, the world's largest e-commerce and cloud computing company.",
+    "source_sentence": "Jeffrey Preston Bezos ( BAY-zohss; né Jorgensen; born January 12, 1964) is an American businessman, and the founder, executive chairman, and former president and CEO of Amazon, the world's largest e-commerce and cloud computing company.",
+    "title": "Jeff Bezos",
+    "url": "https://en.wikipedia.org/wiki/Jeff_Bezos"
+  },
+  {
+    "id": "Mike_Ditka",
+    "fact": "Michael Keller Ditka ( DIT-kə; né Dyczko; October 18, 1939 – October 9, 2026) was an American professional football player, coach, and commentator.",
+    "source_sentence": "Michael Keller Ditka ( DIT-kə; né Dyczko; October 18, 1939 – October 9, 2026) was an American professional football player, coach, and commentator.",
+    "title": "Mike Ditka",
+    "url": "https://en.wikipedia.org/wiki/Mike_Ditka"
+  },
+  {
+    "id": "Kimberly_Guilfoyle",
+    "fact": "Kimberly Ann Guilfoyle ( GHIL-foyl; born March 9, 1969) is an American media personality and politician who served as the United States ambassador to Greece from 2025 until her resignation in 2026.",
+    "source_sentence": "Kimberly Ann Guilfoyle ( GHIL-foyl; born March 9, 1969) is an American media personality and politician who served as the United States ambassador to Greece from 2025 until her resignation in 2026.",
+    "title": "Kimberly Guilfoyle",
+    "url": "https://en.wikipedia.org/wiki/Kimberly_Guilfoyle"
+  },
+  {
+    "id": "Limonene",
+    "fact": "Limonene () is a slightly yellow-green liquid aliphatic hydrocarbon classified as a cyclic monoterpene, and is the major component in the fragrance and essential oil of citrus fruit peels, taking its name from Italian limone 'lemon'.",
+    "source_sentence": "Limonene () is a slightly yellow-green liquid aliphatic hydrocarbon classified as a cyclic monoterpene, and is the major component in the fragrance and essential oil of citrus fruit peels, taking its name from Italian limone 'lemon'.",
+    "title": "Limonene",
+    "url": "https://en.wikipedia.org/wiki/Limonene"
+  },
+  {
+    "id": "YouTube",
+    "fact": "YouTube  is an American online video-sharing platform owned by Google.",
+    "source_sentence": "YouTube  is an American online video-sharing platform owned by Google.",
+    "title": "YouTube",
+    "url": "https://en.wikipedia.org/wiki/YouTube"
+  },
+  {
+    "id": "Wikipedia",
+    "fact": "Wikipedia is a free online encyclopedia written and maintained by a community of volunteer editors, known as Wikipedians, through open collaboration and the wiki software MediaWiki.",
+    "source_sentence": "Wikipedia is a free online encyclopedia written and maintained by a community of volunteer editors, known as Wikipedians, through open collaboration and the wiki software MediaWiki.",
+    "title": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Wikipedia"
+  },
+  {
+    "id": "Nathan_Fielder",
+    "fact": "Nathan Joseph Fielder (born May 12, 1983) is a Canadian filmmaker, actor, pilot, and comedian.",
+    "source_sentence": "Nathan Joseph Fielder (born May 12, 1983) is a Canadian filmmaker, actor, pilot, and comedian.",
+    "title": "Nathan Fielder",
+    "url": "https://en.wikipedia.org/wiki/Nathan_Fielder"
+  },
+  {
+    "id": "Ted_Kaczynski",
+    "fact": "Theodore John Kaczynski (  kə-ZIN-skee; May 22, 1942 – June 10, 2023), also known as the Unabomber (  YOU-na-bom-ər), was an American mathematician and domestic terrorist.",
+    "source_sentence": "Theodore John Kaczynski (  kə-ZIN-skee; May 22, 1942 – June 10, 2023), also known as the Unabomber (  YOU-na-bom-ər), was an American mathematician and domestic terrorist.",
+    "title": "Ted Kaczynski",
+    "url": "https://en.wikipedia.org/wiki/Ted_Kaczynski"
+  },
+  {
+    "id": "Neatsville,_Kentucky",
+    "fact": "Neatsville is an unincorporated community in Adair County, located in the U.S. state of Kentucky.",
+    "source_sentence": "Neatsville is an unincorporated community in Adair County, located in the U.S. state of Kentucky.",
+    "title": "Neatsville, Kentucky",
+    "url": "https://en.wikipedia.org/wiki/Neatsville,_Kentucky"
+  },
+  {
+    "id": "Verity_(film)",
+    "fact": "Verity is a 2026 American erotic psychological thriller film directed by Michael Showalter, written by Nick Antosca, and based on Colleen Hoover's 2018 novel.",
+    "source_sentence": "Verity is a 2026 American erotic psychological thriller film directed by Michael Showalter, written by Nick Antosca, and based on Colleen Hoover's 2018 novel.",
+    "title": "Verity (film)",
+    "url": "https://en.wikipedia.org/wiki/Verity_(film)"
+  },
+  {
+    "id": "VisionQuest",
+    "fact": "VisionQuest is an American television miniseries created by Terry Matalas for the streaming service Disney+, based on Marvel Comics featuring the character Vision.",
+    "source_sentence": "VisionQuest is an American television miniseries created by Terry Matalas for the streaming service Disney+, based on Marvel Comics featuring the character Vision.",
+    "title": "VisionQuest",
+    "url": "https://en.wikipedia.org/wiki/VisionQuest"
+  },
+  {
+    "id": "Street_Fighter_(2026_film)",
+    "fact": "Street Fighter is a 2026 martial arts film directed by Kitao Sakurai and written by Sakurai and T. J. Fixman, from a story by Dalan Musson and Gary Dauberman.",
+    "source_sentence": "Street Fighter is a 2026 martial arts film directed by Kitao Sakurai and written by Sakurai and T. J. Fixman, from a story by Dalan Musson and Gary Dauberman.",
+    "title": "Street Fighter (2026 film)",
+    "url": "https://en.wikipedia.org/wiki/Street_Fighter_(2026_film)"
+  },
+  {
+    "id": "Carrie_(TV_series)",
+    "fact": "Carrie is an American supernatural teen drama television series developed by Mike Flanagan, and produced by Amazon MGM Studios for Amazon Prime Video.",
+    "source_sentence": "Carrie is an American supernatural teen drama television series developed by Mike Flanagan, and produced by Amazon MGM Studios for Amazon Prime Video.",
+    "title": "Carrie (TV series)",
+    "url": "https://en.wikipedia.org/wiki/Carrie_(TV_series)"
+  },
+  {
+    "id": "India_at_the_2026_Asian_Games",
+    "fact": "India competed at the 2026 Asian Games in Nagoya, Aichi Prefecture, Japan from 19 September to 4 October 2026.",
+    "source_sentence": "India competed at the 2026 Asian Games in Nagoya, Aichi Prefecture, Japan from 19 September to 4 October 2026.",
+    "title": "India at the 2026 Asian Games",
+    "url": "https://en.wikipedia.org/wiki/India_at_the_2026_Asian_Games"
+  },
+  {
+    "id": "Jerry_Hall",
+    "fact": "Jerry Faye Hall (born July 2, 1956) is an American model and actress.",
+    "source_sentence": "Jerry Faye Hall (born July 2, 1956) is an American model and actress.",
+    "title": "Jerry Hall",
+    "url": "https://en.wikipedia.org/wiki/Jerry_Hall"
+  },
+  {
+    "id": "XXX_(2002_film)",
+    "fact": "XXX (stylized as xXx and pronounced Triple X) is a 2002 American action thriller film starring Vin Diesel as Xander Cage, a thrill-seeking extreme sports enthusiast, stuntman, and rebellious athlete-turned-reluctant spy for the National Security Agency who is sent on a dangerous mission to infiltrate a group of potential Russian terrorists in Central Europe.",
+    "source_sentence": "XXX (stylized as xXx and pronounced Triple X) is a 2002 American action thriller film starring Vin Diesel as Xander Cage, a thrill-seeking extreme sports enthusiast, stuntman, and rebellious athlete-turned-reluctant spy for the National Security Agency who is sent on a dangerous mission to infiltrate a group of potential Russian terrorists in Central Europe.",
+    "title": "XXX (2002 film)",
+    "url": "https://en.wikipedia.org/wiki/XXX_(2002_film)"
+  },
+  {
+    "id": "Sebastian_Croft",
+    "fact": "Sebastian Theodore Kemble  \"Bash\" Croft (born 16 December 2001) is an English actor and musician.",
+    "source_sentence": "Sebastian Theodore Kemble  \"Bash\" Croft (born 16 December 2001) is an English actor and musician.",
+    "title": "Sebastian Croft",
+    "url": "https://en.wikipedia.org/wiki/Sebastian_Croft"
+  },
+  {
+    "id": "Florence_Pugh",
+    "fact": "Florence Pugh ( PEW; born 3 January 1996) is an English actress.",
+    "source_sentence": "Florence Pugh ( PEW; born 3 January 1996) is an English actress.",
+    "title": "Florence Pugh",
+    "url": "https://en.wikipedia.org/wiki/Florence_Pugh"
+  },
+  {
+    "id": "Spider-Man:_Brand_New_Day",
+    "fact": "Spider-Man: Brand New Day is a 2026 American superhero film based on the Marvel Comics character Spider-Man.",
+    "source_sentence": "Spider-Man: Brand New Day is a 2026 American superhero film based on the Marvel Comics character Spider-Man.",
+    "title": "Spider-Man: Brand New Day",
+    "url": "https://en.wikipedia.org/wiki/Spider-Man:_Brand_New_Day"
+  },
+  {
+    "id": "Slow_Horses",
+    "fact": "Slow Horses is a British spy thriller television series based on the Slough House novels by Mick Herron, and adapted for television by the English comedian and writer Will Smith.",
+    "source_sentence": "Slow Horses is a British spy thriller television series based on the Slough House novels by Mick Herron, and adapted for television by the English comedian and writer Will Smith.",
+    "title": "Slow Horses",
+    "url": "https://en.wikipedia.org/wiki/Slow_Horses"
+  },
+  {
+    "id": "Wildwood_(film)",
+    "fact": "Wildwood is a 2026 American stop-motion animated epic fantasy film directed by Travis Knight and written by Chris Butler, based on the 2011 novel of the same name of the Wildwood Chronicles series trilogy written by songwriter Colin Meloy and illustrated by Meloy's wife Carson Ellis.",
+    "source_sentence": "Wildwood is a 2026 American stop-motion animated epic fantasy film directed by Travis Knight and written by Chris Butler, based on the 2011 novel of the same name of the Wildwood Chronicles series trilogy written by songwriter Colin Meloy and illustrated by Meloy's wife Carson Ellis.",
+    "title": "Wildwood (film)",
+    "url": "https://en.wikipedia.org/wiki/Wildwood_(film)"
+  },
+  {
+    "id": "Resident_Evil_(2026_film)",
+    "fact": "Resident Evil is a 2026 horror film directed by Zach Cregger and written by Cregger and Shay Hatten.",
+    "source_sentence": "Resident Evil is a 2026 horror film directed by Zach Cregger and written by Cregger and Shay Hatten.",
+    "title": "Resident Evil (2026 film)",
+    "url": "https://en.wikipedia.org/wiki/Resident_Evil_(2026_film)"
+  },
+  {
+    "id": "Other_Mommy",
+    "fact": "Other Mommy is a 2026 American psychological horror film directed by Rob Savage from a screenplay by Nathan Elston, based on the 2024 novel Incidents Around the House by Josh Malerman.",
+    "source_sentence": "Other Mommy is a 2026 American psychological horror film directed by Rob Savage from a screenplay by Nathan Elston, based on the 2024 novel Incidents Around the House by Josh Malerman.",
+    "title": "Other Mommy",
+    "url": "https://en.wikipedia.org/wiki/Other_Mommy"
+  },
+  {
+    "id": "The_Celebrity_Traitors_series_2",
+    "fact": "The second series of The Celebrity Traitors began airing on BBC One on 1 October 2026, with Claudia Winkleman presenting the ten-episode series.",
+    "source_sentence": "The second series of The Celebrity Traitors began airing on BBC One on 1 October 2026, with Claudia Winkleman presenting the ten-episode series.",
+    "title": "The Celebrity Traitors series 2",
+    "url": "https://en.wikipedia.org/wiki/The_Celebrity_Traitors_series_2"
+  },
+  {
+    "id": "Luiz_Inácio_Lula_da_Silva",
+    "fact": "Luiz Inácio Lula da Silva (born Luiz Inácio da Silva, 27 October 1945), known mononymously as Lula, is a Brazilian politician, trade unionist, and former metalworker who has served as the 39th president of Brazil since 2023.",
+    "source_sentence": "Luiz Inácio Lula da Silva (born Luiz Inácio da Silva, 27 October 1945), known mononymously as Lula, is a Brazilian politician, trade unionist, and former metalworker who has served as the 39th president of Brazil since 2023.",
+    "title": "Luiz Inácio Lula da Silva",
+    "url": "https://en.wikipedia.org/wiki/Luiz_Inácio_Lula_da_Silva"
+  },
+  {
+    "id": "Josh_Hartnett",
+    "fact": "Joshua Daniel Hartnett (born July 21, 1978) is an American actor.",
+    "source_sentence": "Joshua Daniel Hartnett (born July 21, 1978) is an American actor.",
+    "title": "Josh Hartnett",
+    "url": "https://en.wikipedia.org/wiki/Josh_Hartnett"
+  },
+  {
+    "id": "Selma_Blair",
+    "fact": "Selma Blair Beitner (born June 23, 1972) is an American actress.",
+    "source_sentence": "Selma Blair Beitner (born June 23, 1972) is an American actress.",
+    "title": "Selma Blair",
+    "url": "https://en.wikipedia.org/wiki/Selma_Blair"
+  },
+  {
+    "id": "Tom_Skerritt",
+    "fact": "Thomas Roy Skerritt (August 25, 1933 – October 21, 2026) was an American actor and director who appeared in over 170 film and television productions between 1962 and 2025.",
+    "source_sentence": "Thomas Roy Skerritt (August 25, 1933 – October 21, 2026) was an American actor and director who appeared in over 170 film and television productions between 1962 and 2025.",
+    "title": "Tom Skerritt",
+    "url": "https://en.wikipedia.org/wiki/Tom_Skerritt"
+  },
+  {
+    "id": "Kim_Jong_Un",
+    "fact": "Kim Jong Un (born 8 January c. 1982–1984) is a North Korean politician and dictator who has been serving as the supreme leader of North Korea since 2011, following the death of his father, Kim Jong Il.",
+    "source_sentence": "Kim Jong Un (born 8 January c. 1982–1984) is a North Korean politician and dictator who has been serving as the supreme leader of North Korea since 2011, following the death of his father, Kim Jong Il.",
+    "title": "Kim Jong Un",
+    "url": "https://en.wikipedia.org/wiki/Kim_Jong_Un"
+  },
+  {
+    "id": "James_Blunt",
+    "fact": "James Hillier Blount (born 22 February 1974), better known by his stage name James Blunt, is an English singer, songwriter and musician.",
+    "source_sentence": "James Hillier Blount (born 22 February 1974), better known by his stage name James Blunt, is an English singer, songwriter and musician.",
+    "title": "James Blunt",
+    "url": "https://en.wikipedia.org/wiki/James_Blunt"
+  },
+  {
+    "id": "Sunny_Ozell",
+    "fact": "Sunny Ozell, Lady Stewart (born December 23, 1978) is an American singer and songwriter.",
+    "source_sentence": "Sunny Ozell, Lady Stewart (born December 23, 1978) is an American singer and songwriter.",
+    "title": "Sunny Ozell",
+    "url": "https://en.wikipedia.org/wiki/Sunny_Ozell"
+  },
+  {
+    "id": "Maya_Jama",
+    "fact": "Maya Indea Jama ( MY-AH JAH-mə; born 14 August 1994) is a British broadcaster, media personality, and actress.",
+    "source_sentence": "Maya Indea Jama ( MY-AH JAH-mə; born 14 August 1994) is a British broadcaster, media personality, and actress.",
+    "title": "Maya Jama",
+    "url": "https://en.wikipedia.org/wiki/Maya_Jama"
+  },
+  {
+    "id": "James_Talarico",
+    "fact": "James Dell Talarico ( TAL-ə-REE-koh, born May 17, 1989) is an American politician and educator who is a United States senator-elect from Texas.",
+    "source_sentence": "James Dell Talarico ( TAL-ə-REE-koh, born May 17, 1989) is an American politician and educator who is a United States senator-elect from Texas.",
+    "title": "James Talarico",
+    "url": "https://en.wikipedia.org/wiki/James_Talarico"
+  },
+  {
+    "id": "XNXX",
+    "fact": "XNXX is a Czech–French pornographic video sharing and viewing website.",
+    "source_sentence": "XNXX is a Czech–French pornographic video sharing and viewing website.",
+    "title": "XNXX",
+    "url": "https://en.wikipedia.org/wiki/XNXX"
+  },
+  {
+    "id": "Lanterns_(TV_series)",
+    "fact": "Lanterns is an American superhero television series created by Chris Mundy, Damon Lindelof, and Tom King for HBO, based on the DC Comics Green Lantern characters Hal Jordan and John Stewart.",
+    "source_sentence": "Lanterns is an American superhero television series created by Chris Mundy, Damon Lindelof, and Tom King for HBO, based on the DC Comics Green Lantern characters Hal Jordan and John Stewart.",
+    "title": "Lanterns (TV series)",
+    "url": "https://en.wikipedia.org/wiki/Lanterns_(TV_series)"
+  },
+  {
+    "id": "Wicker_(film)",
+    "fact": "Wicker is a 2026 independent romantic fantasy comedy-drama film written and directed by Alex Huston Fischer and Eleanor Wilson, based on the short story \"The Wicker Husband\" by Ursula Wills.",
+    "source_sentence": "Wicker is a 2026 independent romantic fantasy comedy-drama film written and directed by Alex Huston Fischer and Eleanor Wilson, based on the short story \"The Wicker Husband\" by Ursula Wills.",
+    "title": "Wicker (film)",
+    "url": "https://en.wikipedia.org/wiki/Wicker_(film)"
+  },
+  {
+    "id": "Whalefall_(film)",
+    "fact": "Whalefall is a 2026 American survival thriller film directed and produced by Brian Duffield, based on the 2023 novel by Daniel Kraus, who co-wrote the script with Duffield.",
+    "source_sentence": "Whalefall is a 2026 American survival thriller film directed and produced by Brian Duffield, based on the 2023 novel by Daniel Kraus, who co-wrote the script with Duffield.",
+    "title": "Whalefall (film)",
+    "url": "https://en.wikipedia.org/wiki/Whalefall_(film)"
+  },
+  {
+    "id": "Obsession_(2025_film)",
+    "fact": "Obsession is a 2025 American supernatural horror film written, directed, and edited by Curry Barker.",
+    "source_sentence": "Obsession is a 2025 American supernatural horror film written, directed, and edited by Curry Barker.",
+    "title": "Obsession (2025 film)",
+    "url": "https://en.wikipedia.org/wiki/Obsession_(2025_film)"
+  },
+  {
+    "id": "List_of_highest-grossing_films",
+    "fact": "Films generate income from several revenue streams, including theatrical exhibition, home video, television broadcast rights, and merchandising.",
+    "source_sentence": "Films generate income from several revenue streams, including theatrical exhibition, home video, television broadcast rights, and merchandising.",
+    "title": "List of highest-grossing films",
+    "url": "https://en.wikipedia.org/wiki/List_of_highest-grossing_films"
+  },
+  {
+    "id": "Michael_Douglas",
+    "fact": "Michael Kirk Douglas (born September 25, 1944) is an American actor and film producer.",
+    "source_sentence": "Michael Kirk Douglas (born September 25, 1944) is an American actor and film producer.",
+    "title": "Michael Douglas",
+    "url": "https://en.wikipedia.org/wiki/Michael_Douglas"
+  },
+  {
+    "id": "Richard_E._Grant",
+    "fact": "Richard E. Grant (born Richard Grant Esterhuysen; 5 May 1957) is a Swazi and English actor and presenter.",
+    "source_sentence": "Richard E. Grant (born Richard Grant Esterhuysen; 5 May 1957) is a Swazi and English actor and presenter.",
+    "title": "Richard E. Grant",
+    "url": "https://en.wikipedia.org/wiki/Richard_E._Grant"
+  },
+  {
+    "id": "Steve_Gleason",
+    "fact": "Stephen Michael Gleason (born March 19, 1977) is an American former professional football player who played as a safety with the New Orleans Saints of the National Football League (NFL).",
+    "source_sentence": "Stephen Michael Gleason (born March 19, 1977) is an American former professional football player who played as a safety with the New Orleans Saints of the National Football League (NFL).",
+    "title": "Steve Gleason",
+    "url": "https://en.wikipedia.org/wiki/Steve_Gleason"
+  },
+  {
+    "id": "The_Diplomat_(American_TV_series)",
+    "fact": "The Diplomat is an American political thriller television series created by Debora Cahn.",
+    "source_sentence": "The Diplomat is an American political thriller television series created by Debora Cahn.",
+    "title": "The Diplomat (American TV series)",
+    "url": "https://en.wikipedia.org/wiki/The_Diplomat_(American_TV_series)"
+  },
+  {
+    "id": "MobLand",
+    "fact": "MobLand is a crime drama television series created by Ronan Bennett for Paramount+.",
+    "source_sentence": "MobLand is a crime drama television series created by Ronan Bennett for Paramount+.",
+    "title": "MobLand",
+    "url": "https://en.wikipedia.org/wiki/MobLand"
+  },
+  {
+    "id": "The_Odyssey_(2026_film)",
+    "fact": "The Odyssey is a 2026 epic action fantasy film written and directed by Christopher Nolan, who produced it with his wife Emma Thomas.",
+    "source_sentence": "The Odyssey is a 2026 epic action fantasy film written and directed by Christopher Nolan, who produced it with his wife Emma Thomas.",
+    "title": "The Odyssey (2026 film)",
+    "url": "https://en.wikipedia.org/wiki/The_Odyssey_(2026_film)"
+  },
+  {
+    "id": "Primetime_(film)",
+    "fact": "Primetime is a 2026 American psychological crime thriller film written by Ajon Singh and directed by Lance Oppenheim.",
+    "source_sentence": "Primetime is a 2026 American psychological crime thriller film written by Ajon Singh and directed by Lance Oppenheim.",
+    "title": "Primetime (film)",
+    "url": "https://en.wikipedia.org/wiki/Primetime_(film)"
   }
 ]
