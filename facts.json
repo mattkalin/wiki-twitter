@@ -2070,5 +2070,383 @@
     "source_sentence": "Primetime is a 2026 American psychological crime thriller film written by Ajon Singh and directed by Lance Oppenheim.",
     "title": "Primetime (film)",
     "url": "https://en.wikipedia.org/wiki/Primetime_(film)"
+  },
+  {
+    "id": "Alabama",
+    "fact": "Alabama ( , AL-ə-BAM-ə) is a state in the Southeastern and Deep Southern regions of the United States.",
+    "source_sentence": "Alabama ( , AL-ə-BAM-ə) is a state in the Southeastern and Deep Southern regions of the United States.",
+    "title": "Alabama",
+    "url": "https://en.wikipedia.org/wiki/Alabama"
+  },
+  {
+    "id": "Alaska",
+    "fact": "Alaska ( , ə-LASS-kə) is a U.S. state located in the northwestern regions of North America.",
+    "source_sentence": "Alaska ( , ə-LASS-kə) is a U.S. state located in the northwestern regions of North America.",
+    "title": "Alaska",
+    "url": "https://en.wikipedia.org/wiki/Alaska"
+  },
+  {
+    "id": "Arkansas",
+    "fact": "Arkansas ( , AR-kən-saw) is a landlocked state in the West South Central region of the Southern United States.",
+    "source_sentence": "Arkansas ( , AR-kən-saw) is a landlocked state in the West South Central region of the Southern United States.",
+    "title": "Arkansas",
+    "url": "https://en.wikipedia.org/wiki/Arkansas"
+  },
+  {
+    "id": "Colorado",
+    "fact": "Colorado is a landlocked state in the Mountain West subregion of the Western United States.",
+    "source_sentence": "Colorado is a landlocked state in the Mountain West subregion of the Western United States.",
+    "title": "Colorado",
+    "url": "https://en.wikipedia.org/wiki/Colorado"
+  },
+  {
+    "id": "California",
+    "fact": "California is a state in the Western United States.",
+    "source_sentence": "California is a state in the Western United States.",
+    "title": "California",
+    "url": "https://en.wikipedia.org/wiki/California"
+  },
+  {
+    "id": "Connecticut",
+    "fact": "Connecticut (  kə-NET-ih-kət) is a state in the New England region of the Northeastern United States.",
+    "source_sentence": "Connecticut (  kə-NET-ih-kət) is a state in the New England region of the Northeastern United States.",
+    "title": "Connecticut",
+    "url": "https://en.wikipedia.org/wiki/Connecticut"
+  },
+  {
+    "id": "Delaware",
+    "fact": "Delaware (  DEL-ə-wair) is a state in the Mid-Atlantic and South Atlantic regions of the United States.",
+    "source_sentence": "Delaware (  DEL-ə-wair) is a state in the Mid-Atlantic and South Atlantic regions of the United States.",
+    "title": "Delaware",
+    "url": "https://en.wikipedia.org/wiki/Delaware"
+  },
+  {
+    "id": "Hawaii",
+    "fact": "Hawaii ( , hə-WY-ee; Hawaiian: Hawaiʻi [həˈʋɐjʔi, həˈwɐjʔi]) is an island state of the United States, in the Pacific Ocean about 2,000 miles (3,200 km) southwest of the U.S. mainland.",
+    "source_sentence": "Hawaii ( , hə-WY-ee; Hawaiian: Hawaiʻi [həˈʋɐjʔi, həˈwɐjʔi]) is an island state of the United States, in the Pacific Ocean about 2,000 miles (3,200 km) southwest of the U.S. mainland.",
+    "title": "Hawaii",
+    "url": "https://en.wikipedia.org/wiki/Hawaii"
+  },
+  {
+    "id": "Idaho",
+    "fact": "Idaho ( , EYE-də-hoe) is a landlocked state in the Pacific Northwest and Mountain West subregions of the Western United States.",
+    "source_sentence": "Idaho ( , EYE-də-hoe) is a landlocked state in the Pacific Northwest and Mountain West subregions of the Western United States.",
+    "title": "Idaho",
+    "url": "https://en.wikipedia.org/wiki/Idaho"
+  },
+  {
+    "id": "Illinois",
+    "fact": "Illinois (  IL-ih-NOY) is a state in the Midwestern United States.",
+    "source_sentence": "Illinois (  IL-ih-NOY) is a state in the Midwestern United States.",
+    "title": "Illinois",
+    "url": "https://en.wikipedia.org/wiki/Illinois"
+  },
+  {
+    "id": "Kansas",
+    "fact": "Kansas (  KAN-zəss) is a landlocked state in the Midwestern region and the centermost state of mainland United States.",
+    "source_sentence": "Kansas (  KAN-zəss) is a landlocked state in the Midwestern region and the centermost state of mainland United States.",
+    "title": "Kansas",
+    "url": "https://en.wikipedia.org/wiki/Kansas"
+  },
+  {
+    "id": "Georgia_(U.S._state)",
+    "fact": "Georgia (  JOR-jə) is a state in the Southeastern, South Atlantic, and Deep South regions of the United States.",
+    "source_sentence": "Georgia (  JOR-jə) is a state in the Southeastern, South Atlantic, and Deep South regions of the United States.",
+    "title": "Georgia (U.S. state)",
+    "url": "https://en.wikipedia.org/wiki/Georgia_(U.S._state)"
+  },
+  {
+    "id": "Commonwealth_(U.S._state)",
+    "fact": "Commonwealth is a term used by four of the 50 states of the United States in their full official names: Kentucky, Massachusetts, Pennsylvania, and Virginia.",
+    "source_sentence": "Commonwealth is a term used by four of the 50 states of the United States in their full official names: Kentucky, Massachusetts, Pennsylvania, and Virginia.",
+    "title": "Commonwealth (U.S. state)",
+    "url": "https://en.wikipedia.org/wiki/Commonwealth_(U.S._state)"
+  },
+  {
+    "id": "List_of_states_and_territories_of_the_United_States",
+    "fact": "The United States of America is a federal republic consisting of 50 states and a federal district (Washington, D.C., the capital city of the United States).",
+    "source_sentence": "The United States of America is a federal republic consisting of 50 states and a federal district (Washington, D.C., the capital city of the United States).",
+    "title": "List of states and territories of the United States",
+    "url": "https://en.wikipedia.org/wiki/List_of_states_and_territories_of_the_United_States"
+  },
+  {
+    "id": "U.S._state",
+    "fact": "In the United States, a state is a constituent political entity, of which there are 50.",
+    "source_sentence": "In the United States, a state is a constituent political entity, of which there are 50.",
+    "title": "U.S. state",
+    "url": "https://en.wikipedia.org/wiki/U.S._state"
+  },
+  {
+    "id": "Florida",
+    "fact": "Florida (  FLORR-id-ə; Spanish: [floˈɾiða] ) is a state in the Southeastern and South Atlantic\nregions of the United States.",
+    "source_sentence": "Florida (  FLORR-id-ə; Spanish: [floˈɾiða] ) is a state in the Southeastern and South Atlantic\nregions of the United States.",
+    "title": "Florida",
+    "url": "https://en.wikipedia.org/wiki/Florida"
+  },
+  {
+    "id": "Arizona",
+    "fact": "Arizona is a landlocked state in the Southwestern United States, sharing the Four Corners region with Colorado, New Mexico, and Utah.",
+    "source_sentence": "Arizona is a landlocked state in the Southwestern United States, sharing the Four Corners region with Colorado, New Mexico, and Utah.",
+    "title": "Arizona",
+    "url": "https://en.wikipedia.org/wiki/Arizona"
+  },
+  {
+    "id": "Indiana",
+    "fact": "Indiana (  IN-dee-AN-ə) is a state in the Midwestern region of the United States.",
+    "source_sentence": "Indiana (  IN-dee-AN-ə) is a state in the Midwestern region of the United States.",
+    "title": "Indiana",
+    "url": "https://en.wikipedia.org/wiki/Indiana"
+  },
+  {
+    "id": "Iowa",
+    "fact": "Iowa (  EYE-ə-wə) is a landlocked state in the Upper Midwest region of the United States.",
+    "source_sentence": "Iowa (  EYE-ə-wə) is a landlocked state in the Upper Midwest region of the United States.",
+    "title": "Iowa",
+    "url": "https://en.wikipedia.org/wiki/Iowa"
+  },
+  {
+    "id": "Admission_to_the_Union",
+    "fact": "Admission to the Union is provided by the Admissions Clause of the United States Constitution in Article IV, Section 3, Clause 1, which authorizes the United States Congress to admit new states into the Union beyond the 13 states that already existed when the Constitution came into effect.",
+    "source_sentence": "Admission to the Union is provided by the Admissions Clause of the United States Constitution in Article IV, Section 3, Clause 1, which authorizes the United States Congress to admit new states into the Union beyond the 13 states that already existed when the Constitution came into effect.",
+    "title": "Admission to the Union",
+    "url": "https://en.wikipedia.org/wiki/Admission_to_the_Union"
+  },
+  {
+    "id": "Kentucky",
+    "fact": "Kentucky (US:  , UK: ), officially the Commonwealth of Kentucky, is a landlocked state in the Southeastern region of the United States.",
+    "source_sentence": "Kentucky (US:  , UK: ), officially the Commonwealth of Kentucky, is a landlocked state in the Southeastern region of the United States.",
+    "title": "Kentucky",
+    "url": "https://en.wikipedia.org/wiki/Kentucky"
+  },
+  {
+    "id": "Louisiana",
+    "fact": "Louisiana (French: Louisiane; Spanish: Luisiana [lwiˈsjana]; Louisiana Creole: Lwizyàn) is a state in the Deep South and South Central regions of the United States.",
+    "source_sentence": "Louisiana (French: Louisiane; Spanish: Luisiana [lwiˈsjana]; Louisiana Creole: Lwizyàn) is a state in the Deep South and South Central regions of the United States.",
+    "title": "Louisiana",
+    "url": "https://en.wikipedia.org/wiki/Louisiana"
+  },
+  {
+    "id": "Maryland",
+    "fact": "Maryland (US:  ) is a state in the Mid-Atlantic and Southeastern regions of the United States.",
+    "source_sentence": "Maryland (US:  ) is a state in the Mid-Atlantic and Southeastern regions of the United States.",
+    "title": "Maryland",
+    "url": "https://en.wikipedia.org/wiki/Maryland"
+  },
+  {
+    "id": "Michigan",
+    "fact": "Michigan (  MISH-ig-ən) is a peninsular state in the Great Lakes and Upper Midwest regions of the United States.",
+    "source_sentence": "Michigan (  MISH-ig-ən) is a peninsular state in the Great Lakes and Upper Midwest regions of the United States.",
+    "title": "Michigan",
+    "url": "https://en.wikipedia.org/wiki/Michigan"
+  },
+  {
+    "id": "Missouri",
+    "fact": "Missouri (see pronunciation) is a landlocked state in the Midwestern region of the United States.",
+    "source_sentence": "Missouri (see pronunciation) is a landlocked state in the Midwestern region of the United States.",
+    "title": "Missouri",
+    "url": "https://en.wikipedia.org/wiki/Missouri"
+  },
+  {
+    "id": "Minnesota",
+    "fact": "Minnesota is a state in the Upper Midwestern region of the United States.",
+    "source_sentence": "Minnesota is a state in the Upper Midwestern region of the United States.",
+    "title": "Minnesota",
+    "url": "https://en.wikipedia.org/wiki/Minnesota"
+  },
+  {
+    "id": "Maine",
+    "fact": "Maine (  MAYN) is a state in the New England region of the United States, and the northeasternmost state in the contiguous United States.",
+    "source_sentence": "Maine (  MAYN) is a state in the New England region of the United States, and the northeasternmost state in the contiguous United States.",
+    "title": "Maine",
+    "url": "https://en.wikipedia.org/wiki/Maine"
+  },
+  {
+    "id": "Montana",
+    "fact": "Montana (  mon-TAN-ə) is a landlocked state in the Mountain West subregion of the Western United States.",
+    "source_sentence": "Montana (  mon-TAN-ə) is a landlocked state in the Mountain West subregion of the Western United States.",
+    "title": "Montana",
+    "url": "https://en.wikipedia.org/wiki/Montana"
+  },
+  {
+    "id": "New_Hampshire",
+    "fact": "New Hampshire ( HAMP-shər) is a state in the New England region of the Northeastern United States.",
+    "source_sentence": "New Hampshire ( HAMP-shər) is a state in the New England region of the Northeastern United States.",
+    "title": "New Hampshire",
+    "url": "https://en.wikipedia.org/wiki/New_Hampshire"
+  },
+  {
+    "id": "Nevada",
+    "fact": "Nevada ( , nə-VAD-ə; Spanish: [ne.ˈβa.ða] ) is a landlocked state in the Western United States.",
+    "source_sentence": "Nevada ( , nə-VAD-ə; Spanish: [ne.ˈβa.ða] ) is a landlocked state in the Western United States.",
+    "title": "Nevada",
+    "url": "https://en.wikipedia.org/wiki/Nevada"
+  },
+  {
+    "id": "Nebraska",
+    "fact": "Nebraska (  nə-BRASK-ə) is a landlocked state in the Great Plains and Midwestern region of the United States.",
+    "source_sentence": "Nebraska (  nə-BRASK-ə) is a landlocked state in the Great Plains and Midwestern region of the United States.",
+    "title": "Nebraska",
+    "url": "https://en.wikipedia.org/wiki/Nebraska"
+  },
+  {
+    "id": "New_Jersey",
+    "fact": "New Jersey is a state located in both the Mid-Atlantic and Northeastern regions of the United States.",
+    "source_sentence": "New Jersey is a state located in both the Mid-Atlantic and Northeastern regions of the United States.",
+    "title": "New Jersey",
+    "url": "https://en.wikipedia.org/wiki/New_Jersey"
+  },
+  {
+    "id": "New_Mexico",
+    "fact": "New Mexico is a landlocked state in the Southwestern region of the United States.",
+    "source_sentence": "New Mexico is a landlocked state in the Southwestern region of the United States.",
+    "title": "New Mexico",
+    "url": "https://en.wikipedia.org/wiki/New_Mexico"
+  },
+  {
+    "id": "North_Carolina",
+    "fact": "North Carolina (  KAYR-ə-LIE-nə) is a state in the Southeastern and South Atlantic regions of the United States.",
+    "source_sentence": "North Carolina (  KAYR-ə-LIE-nə) is a state in the Southeastern and South Atlantic regions of the United States.",
+    "title": "North Carolina",
+    "url": "https://en.wikipedia.org/wiki/North_Carolina"
+  },
+  {
+    "id": "North_Dakota",
+    "fact": "North Dakota (   də-KOH-tə) is a landlocked U.S. state in the Upper Midwest, named after the indigenous Dakota and Sioux peoples.",
+    "source_sentence": "North Dakota (   də-KOH-tə) is a landlocked U.S. state in the Upper Midwest, named after the indigenous Dakota and Sioux peoples.",
+    "title": "North Dakota",
+    "url": "https://en.wikipedia.org/wiki/North_Dakota"
+  },
+  {
+    "id": "Ohio",
+    "fact": "Ohio (  oh-HY-oh) is a state in the Midwestern region of the United States.",
+    "source_sentence": "Ohio (  oh-HY-oh) is a state in the Midwestern region of the United States.",
+    "title": "Ohio",
+    "url": "https://en.wikipedia.org/wiki/Ohio"
+  },
+  {
+    "id": "Oklahoma",
+    "fact": "Oklahoma (  OH-klə-HOH-mə; Choctaw: Oklahumma, pronounced [oklahómma]), is a landlocked state in the South Central, Southern, and Southwestern regions of the United States.",
+    "source_sentence": "Oklahoma (  OH-klə-HOH-mə; Choctaw: Oklahumma, pronounced [oklahómma]), is a landlocked state in the South Central, Southern, and Southwestern regions of the United States.",
+    "title": "Oklahoma",
+    "url": "https://en.wikipedia.org/wiki/Oklahoma"
+  },
+  {
+    "id": "Massachusetts",
+    "fact": "Massachusetts (   MASS-ə-CHOO-sits, -⁠zits; Massachusett: Muhsachuweesut [məhswatʃəwiːsət]), officially the Commonwealth of Massachusetts, is a state in the New England region of the Northeastern United States.",
+    "source_sentence": "Massachusetts (   MASS-ə-CHOO-sits, -⁠zits; Massachusett: Muhsachuweesut [məhswatʃəwiːsət]), officially the Commonwealth of Massachusetts, is a state in the New England region of the Northeastern United States.",
+    "title": "Massachusetts",
+    "url": "https://en.wikipedia.org/wiki/Massachusetts"
+  },
+  {
+    "id": "New_York_(state)",
+    "fact": "New York, also called New York State, is a state located in the Northeastern United States.",
+    "source_sentence": "New York, also called New York State, is a state located in the Northeastern United States.",
+    "title": "New York (state)",
+    "url": "https://en.wikipedia.org/wiki/New_York_(state)"
+  },
+  {
+    "id": "Mississippi",
+    "fact": "Mississippi (  MISS-iss-IP-ee) is a state in the Southeastern and Deep South regions of the United States.",
+    "source_sentence": "Mississippi (  MISS-iss-IP-ee) is a state in the Southeastern and Deep South regions of the United States.",
+    "title": "Mississippi",
+    "url": "https://en.wikipedia.org/wiki/Mississippi"
+  },
+  {
+    "id": "Pennsylvania",
+    "fact": "Pennsylvania, officially the Commonwealth of Pennsylvania, is a state located in the Mid-Atlantic, Northeastern, Appalachian, and Great Lakes regions of the United States.",
+    "source_sentence": "Pennsylvania, officially the Commonwealth of Pennsylvania, is a state located in the Mid-Atlantic, Northeastern, Appalachian, and Great Lakes regions of the United States.",
+    "title": "Pennsylvania",
+    "url": "https://en.wikipedia.org/wiki/Pennsylvania"
+  },
+  {
+    "id": "Rhode_Island",
+    "fact": "Rhode Island (  ROHD) is a state in the New England region of the Northeastern United States.",
+    "source_sentence": "Rhode Island (  ROHD) is a state in the New England region of the Northeastern United States.",
+    "title": "Rhode Island",
+    "url": "https://en.wikipedia.org/wiki/Rhode_Island"
+  },
+  {
+    "id": "South_Dakota",
+    "fact": "South Dakota (  də-KOH-tə; Dakota: Dakȟóta itókaga, pronounced [daˈkˣota iˈtokaga]) is a landlocked state in the Upper Midwest region of the United States.",
+    "source_sentence": "South Dakota (  də-KOH-tə; Dakota: Dakȟóta itókaga, pronounced [daˈkˣota iˈtokaga]) is a landlocked state in the Upper Midwest region of the United States.",
+    "title": "South Dakota",
+    "url": "https://en.wikipedia.org/wiki/South_Dakota"
+  },
+  {
+    "id": "South_Carolina",
+    "fact": "South Carolina (  KARR-ə-LY-nə) is a state in the Southeastern, South Atlantic and Deep South regions of the United States.",
+    "source_sentence": "South Carolina (  KARR-ə-LY-nə) is a state in the Southeastern, South Atlantic and Deep South regions of the United States.",
+    "title": "South Carolina",
+    "url": "https://en.wikipedia.org/wiki/South_Carolina"
+  },
+  {
+    "id": "Texas",
+    "fact": "Texas (  TEK-səss) is a state in the United States.",
+    "source_sentence": "Texas (  TEK-səss) is a state in the United States.",
+    "title": "Texas",
+    "url": "https://en.wikipedia.org/wiki/Texas"
+  },
+  {
+    "id": "Tennessee",
+    "fact": "Tennessee ( , locally ), officially the State of Tennessee, is a landlocked state in the Southeastern region of the United States.",
+    "source_sentence": "Tennessee ( , locally ), officially the State of Tennessee, is a landlocked state in the Southeastern region of the United States.",
+    "title": "Tennessee",
+    "url": "https://en.wikipedia.org/wiki/Tennessee"
+  },
+  {
+    "id": "Utah",
+    "fact": "Utah is a landlocked state in the Mountain West subregion of the  Western United States.",
+    "source_sentence": "Utah is a landlocked state in the Mountain West subregion of the  Western United States.",
+    "title": "Utah",
+    "url": "https://en.wikipedia.org/wiki/Utah"
+  },
+  {
+    "id": "Virginia",
+    "fact": "Virginia, officially the Commonwealth of Virginia, is a state in the Southeastern and Mid-Atlantic regions of the United States between the Atlantic Coast and the Appalachian Mountains.",
+    "source_sentence": "Virginia, officially the Commonwealth of Virginia, is a state in the Southeastern and Mid-Atlantic regions of the United States between the Atlantic Coast and the Appalachian Mountains.",
+    "title": "Virginia",
+    "url": "https://en.wikipedia.org/wiki/Virginia"
+  },
+  {
+    "id": "Vermont",
+    "fact": "Vermont ( ) is a landlocked state in the New England region of the Northeastern United States.",
+    "source_sentence": "Vermont ( ) is a landlocked state in the New England region of the Northeastern United States.",
+    "title": "Vermont",
+    "url": "https://en.wikipedia.org/wiki/Vermont"
+  },
+  {
+    "id": "West_Virginia",
+    "fact": "West Virginia is a mountainous, landlocked state in the Southern and Mid-Atlantic regions of the United States.",
+    "source_sentence": "West Virginia is a mountainous, landlocked state in the Southern and Mid-Atlantic regions of the United States.",
+    "title": "West Virginia",
+    "url": "https://en.wikipedia.org/wiki/West_Virginia"
+  },
+  {
+    "id": "Wisconsin",
+    "fact": "Wisconsin is a state in the Upper Midwest and Great Lakes regions of the United States.",
+    "source_sentence": "Wisconsin is a state in the Upper Midwest and Great Lakes regions of the United States.",
+    "title": "Wisconsin",
+    "url": "https://en.wikipedia.org/wiki/Wisconsin"
+  },
+  {
+    "id": "Wyoming",
+    "fact": "Wyoming (  wy-OH-ming) is a landlocked state in the Mountain West subregion of the Western United States.",
+    "source_sentence": "Wyoming (  wy-OH-ming) is a landlocked state in the Mountain West subregion of the Western United States.",
+    "title": "Wyoming",
+    "url": "https://en.wikipedia.org/wiki/Wyoming"
+  },
+  {
+    "id": "Washington_(state)",
+    "fact": "Washington is a state in the Pacific Northwest region of the United States.",
+    "source_sentence": "Washington is a state in the Pacific Northwest region of the United States.",
+    "title": "Washington (state)",
+    "url": "https://en.wikipedia.org/wiki/Washington_(state)"
+  },
+  {
+    "id": "Oregon",
+    "fact": "Oregon (  ORR-ih-ghən, -⁠gon) is a state in the Pacific Northwest region of the United States.",
+    "source_sentence": "Oregon (  ORR-ih-ghən, -⁠gon) is a state in the Pacific Northwest region of the United States.",
+    "title": "Oregon",
+    "url": "https://en.wikipedia.org/wiki/Oregon"
   }
 ]
