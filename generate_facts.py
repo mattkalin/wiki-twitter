@@ -1,12 +1,18 @@
 #!/usr/bin/env python3
 """
-Fetch top English Wikipedia articles for a completed month and APPEND their
-first sentences to facts.json. Facts whose id already exists are skipped.
+Fetch first sentences from English Wikipedia and APPEND them to facts.json.
+Facts whose id already exists are skipped.
+
+Sources:
+  --source pageviews   Top viewed articles for a completed month (default)
+  --source countries   Members of a Wikipedia category (default: UN member states)
 
 Setup:   pip install requests
-Usage:   python3 generate_facts.py --contact you@example.com
-         python3 generate_facts.py --contact you@example.com --month 2026-10
-         python3 generate_facts.py --contact you@example.com --count 50 --replace
+Usage:
+  python3 generate_facts.py --contact you@example.com
+  python3 generate_facts.py --contact you@example.com --month 2026-10
+  python3 generate_facts.py --contact you@example.com --source countries
+  python3 generate_facts.py --contact you@example.com --source countries --replace
 """
 import argparse
 import datetime as dt
@@ -23,6 +29,7 @@ PAGEVIEWS_URL = ("https://wikimedia.org/api/rest_v1/metrics/pageviews/top/"
                  "en.wikipedia/all-access/{y}/{m:02d}/all-days")
 MEDIAWIKI_URL = "https://en.wikipedia.org/w/api.php"
 ARTICLE_URL = "https://en.wikipedia.org/wiki/{}"
+DEFAULT_COUNTRY_CATEGORY = "Category:Member states of the United Nations"
 
 EXCLUDED_TITLES = {"Main_Page", "-"}
 NON_ARTICLE_PREFIXES = (
@@ -31,7 +38,7 @@ NON_ARTICLE_PREFIXES = (
     "Module:", "MediaWiki:", "Book:", "TimedText:",
 )
 MIN_FACT_CHARS = 30
-BATCH_SIZE = 50  # MediaWiki limit for non-bot clients
+EXTRACT_BATCH_SIZE = 20  # TextExtracts returns at most 20 extracts per request
 
 
 class WikiClient:
@@ -43,7 +50,6 @@ class WikiClient:
 
     def get(self, url, params=None, retries=5):
         for attempt in range(retries):
-            # Throttle: one request at a time with a short delay.
             wait = self.delay - (time.time() - self._last)
             if wait > 0:
                 time.sleep(wait)
@@ -63,7 +69,6 @@ class WikiClient:
             r.raise_for_status()
 
             data = r.json()
-            # MediaWiki returns HTTP 200 with a maxlag error when servers are busy.
             if isinstance(data, dict) and data.get("error", {}).get("code") == "maxlag":
                 wait_s = int(r.headers.get("Retry-After", 5))
                 print(f"  maxlag, waiting {wait_s}s...", file=sys.stderr)
@@ -73,6 +78,8 @@ class WikiClient:
         raise RuntimeError(f"Giving up on {url} after {retries} attempts")
 
 
+# ---------- Selection (swap these to change what gets selected) ----------
+
 def fetch_pageviews(client, year, month, raw_dir: Path):
     data = client.get(PAGEVIEWS_URL.format(y=year, m=month))
     (raw_dir / f"pageviews-{year}-{month:02d}.json").write_text(
@@ -80,7 +87,7 @@ def fetch_pageviews(client, year, month, raw_dir: Path):
     return data["items"][0]["articles"]
 
 
-def select_titles(articles, count):
+def select_pageviews_titles(articles, count):
     """Drop non-articles from the ranked list, then keep the first `count`."""
     reasons = Counter()
     titles = []
@@ -98,11 +105,41 @@ def select_titles(articles, count):
     return titles, reasons
 
 
+def fetch_category_titles(client, category, raw_dir: Path):
+    """All article titles in a category, following continuation tokens."""
+    titles, raw_pages, cont = [], [], {}
+    while True:
+        params = {
+            "action": "query",
+            "list": "categorymembers",
+            "cmtitle": category,
+            "cmtype": "page",
+            "cmlimit": 500,
+            "maxlag": 5,
+            "format": "json",
+            "formatversion": 2,
+            **cont,
+        }
+        data = client.get(MEDIAWIKI_URL, params)
+        raw_pages.append(data)
+        titles += [m["title"] for m in data.get("query", {}).get("categorymembers", [])]
+        if "continue" not in data:
+            break
+        cont = data["continue"]
+
+    slug = category.split(":", 1)[-1].replace(" ", "_")
+    (raw_dir / f"category-{slug}.json").write_text(
+        json.dumps(raw_pages, indent=2, ensure_ascii=False), encoding="utf-8")
+    return list(dict.fromkeys(titles))  # de-duplicate, keep order
+
+
+# ---------- Fetch and build (shared by all sources) ----------
+
 def fetch_intros(client, titles, raw_dir: Path, tag: str):
     pages = {}
     raw_batches = []
-    for i in range(0, len(titles), BATCH_SIZE):
-        batch = titles[i:i + BATCH_SIZE]
+    for i in range(0, len(titles), EXTRACT_BATCH_SIZE):
+        batch = titles[i:i + EXTRACT_BATCH_SIZE]
         params = {
             "action": "query",
             "prop": "extracts|pageprops",
@@ -122,6 +159,12 @@ def fetch_intros(client, titles, raw_dir: Path, tag: str):
             pages[page["title"]] = page
     (raw_dir / f"extracts-{tag}.json").write_text(
         json.dumps(raw_batches, indent=2, ensure_ascii=False), encoding="utf-8")
+    missing_extract = [t for t, p in pages.items()
+                if "extract" not in p and not p.get("missing")
+                and "disambiguation" not in p.get("pageprops", {})]
+    if missing_extract:
+        print(f"  warning: {len(missing_extract)} pages returned no extract, "
+              f"e.g. {missing_extract[:3]}", file=sys.stderr)
     return pages
 
 
@@ -165,7 +208,7 @@ def append_facts(path: Path, new_entries, replace: bool):
     tmp = path.with_suffix(".json.tmp")
     tmp.write_text(json.dumps(combined, ensure_ascii=False, indent=2) + "\n",
                    encoding="utf-8")
-    tmp.replace(path)  # atomic swap so a crash never leaves a half-written file
+    tmp.replace(path)
     return len(added), len(new_entries) - len(added), len(combined)
 
 
@@ -180,9 +223,12 @@ def main():
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--contact", default=os.environ.get("WIKI_CONTACT"),
                    help="Contact email for the User-Agent (or set WIKI_CONTACT)")
-    p.add_argument("--month", help="Completed month, YYYY-MM (default: last month)")
-    p.add_argument("--count", type=int, default=100,
-                   help="Articles to take after filtering (default: 100)")
+    p.add_argument("--source", choices=["pageviews", "countries"], default="pageviews")
+    p.add_argument("--month", help="pageviews only: completed month, YYYY-MM (default: last month)")
+    p.add_argument("--count", type=int, default=None,
+                   help="pageviews only: articles to take after filtering (default: 100)")
+    p.add_argument("--category", default=DEFAULT_COUNTRY_CATEGORY,
+                   help="countries only: category to read (default: UN member states)")
     p.add_argument("--out", default="facts.json", help="Output file (default: facts.json)")
     p.add_argument("--raw-dir", default="raw", help="Where raw API JSON is saved")
     p.add_argument("--delay", type=float, default=1.0,
@@ -193,38 +239,49 @@ def main():
 
     if not args.contact:
         sys.exit("Provide --contact you@example.com (or set WIKI_CONTACT).")
+    if args.source == "countries" and (args.month or args.count):
+        sys.exit("--month and --count only apply to --source pageviews.")
 
-    today = dt.date.today()
-    if args.month:
-        year, month = map(int, args.month.split("-"))
-    else:
-        year, month = previous_month(today)
-    if (year, month) >= (today.year, today.month):
-        sys.exit(f"{year}-{month:02d} is not a completed month yet.")
-
-    tag = f"{year}-{month:02d}"
     raw_dir = Path(args.raw_dir)
     raw_dir.mkdir(parents=True, exist_ok=True)
     out_path = Path(args.out)
-
     client = WikiClient(args.contact, args.delay)
 
-    print(f"[1/4] Fetching pageviews for {tag}...")
-    articles = fetch_pageviews(client, year, month, raw_dir)
+    run = {"source": args.source}
 
-    print(f"[2/4] Filtering and selecting top {args.count}...")
-    titles, filtered = select_titles(articles, args.count)
+    if args.source == "pageviews":
+        today = dt.date.today()
+        if args.month:
+            year, month = map(int, args.month.split("-"))
+        else:
+            year, month = previous_month(today)
+        if (year, month) >= (today.year, today.month):
+            sys.exit(f"{year}-{month:02d} is not a completed month yet.")
+        tag = f"{year}-{month:02d}"
+        run["pageviews_month"] = tag
+        count = args.count or 100
+
+        print(f"[1/4] Fetching pageviews for {tag}...")
+        articles = fetch_pageviews(client, year, month, raw_dir)
+        print(f"[2/4] Filtering and selecting top {count}...")
+        titles, filtered = select_pageviews_titles(articles, count)
+    else:
+        tag = "countries"
+        print(f"[1/4] Reading category: {args.category}...")
+        titles = fetch_category_titles(client, args.category, raw_dir)
+        filtered = Counter()
+        run["category"] = args.category
+        print(f"[2/4] Found {len(titles)} titles.")
 
     print(f"[3/4] Fetching first sentences for {len(titles)} articles...")
     pages = fetch_intros(client, titles, raw_dir, tag)
     entries, dropped = build_entries(pages)
 
-    print("[4/4] Appending to", out_path)
+    print(f"[4/4] Appending to {out_path}")
     added, skipped, total = append_facts(out_path, entries, args.replace)
 
-    log = {
+    run.update({
         "run_at": dt.datetime.now(dt.timezone.utc).isoformat(),
-        "pageviews_month": tag,
         "selected": len(titles),
         "filtered_before_selection": dict(filtered),
         "dropped_after_fetch": dict(dropped),
@@ -232,12 +289,13 @@ def main():
         "already_present": skipped,
         "total_in_file": total,
         "mode": "replace" if args.replace else "append",
-    }
+    })
     with open(raw_dir / "runs.jsonl", "a", encoding="utf-8") as f:
-        f.write(json.dumps(log, ensure_ascii=False) + "\n")
+        f.write(json.dumps(run, ensure_ascii=False) + "\n")
 
     print("\n=== Run summary ===")
-    print(f"Pageviews month:        {tag}")
+    print(f"Source:                 {args.source}" +
+          (f" ({tag})" if args.source == "pageviews" else f" ({args.category})"))
     print(f"Articles selected:      {len(titles)}")
     print(f"Filtered out:           {dict(filtered) or 'none'}")
     print(f"Dropped after fetch:    {dict(dropped) or 'none'}")
