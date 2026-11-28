@@ -39,6 +39,14 @@ NON_ARTICLE_PREFIXES = (
 )
 MIN_FACT_CHARS = 30
 EXTRACT_BATCH_SIZE = 20  # TextExtracts returns at most 20 extracts per request
+PRESETS = {
+    "countries": "Category:Member states of the United Nations",
+    "us-states": "Category:States of the United States",
+    "us-presidents": "Category:Presidents of the United States",
+    "english-monarchs": "Category:English monarchs",
+    "french-monarchs": "Category:Monarchs of France",
+    "spanish-monarchs": "Category:Monarchs of Spain",
+}
 
 
 class WikiClient:
@@ -223,12 +231,14 @@ def main():
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--contact", default=os.environ.get("WIKI_CONTACT"),
                    help="Contact email for the User-Agent (or set WIKI_CONTACT)")
-    p.add_argument("--source", choices=["pageviews", "countries"], default="pageviews")
+    p.add_argument("--source", default="pageviews",
+                   choices=["pageviews", "category", *PRESETS],
+                   help="Where to pull titles from (default: pageviews)")
+    p.add_argument("--category", help="With --source category: e.g. 'Category:Lakes of Canada'. "
+                                      "Also overrides a preset's category.")
     p.add_argument("--month", help="pageviews only: completed month, YYYY-MM (default: last month)")
     p.add_argument("--count", type=int, default=None,
                    help="pageviews only: articles to take after filtering (default: 100)")
-    p.add_argument("--category", default=DEFAULT_COUNTRY_CATEGORY,
-                   help="countries only: category to read (default: UN member states)")
     p.add_argument("--out", default="facts.json", help="Output file (default: facts.json)")
     p.add_argument("--raw-dir", default="raw", help="Where raw API JSON is saved")
     p.add_argument("--delay", type=float, default=1.0,
@@ -239,17 +249,18 @@ def main():
 
     if not args.contact:
         sys.exit("Provide --contact you@example.com (or set WIKI_CONTACT).")
-    if args.source == "countries" and (args.month or args.count):
+
+    is_pageviews = args.source == "pageviews"
+    if not is_pageviews and (args.month or args.count):
         sys.exit("--month and --count only apply to --source pageviews.")
 
     raw_dir = Path(args.raw_dir)
     raw_dir.mkdir(parents=True, exist_ok=True)
     out_path = Path(args.out)
     client = WikiClient(args.contact, args.delay)
-
     run = {"source": args.source}
 
-    if args.source == "pageviews":
+    if is_pageviews:
         today = dt.date.today()
         if args.month:
             year, month = map(int, args.month.split("-"))
@@ -258,20 +269,28 @@ def main():
         if (year, month) >= (today.year, today.month):
             sys.exit(f"{year}-{month:02d} is not a completed month yet.")
         tag = f"{year}-{month:02d}"
-        run["pageviews_month"] = tag
         count = args.count or 100
+        run["pageviews_month"] = tag
 
         print(f"[1/4] Fetching pageviews for {tag}...")
         articles = fetch_pageviews(client, year, month, raw_dir)
         print(f"[2/4] Filtering and selecting top {count}...")
         titles, filtered = select_pageviews_titles(articles, count)
+        label = f"pageviews {tag}"
     else:
-        tag = "countries"
-        print(f"[1/4] Reading category: {args.category}...")
-        titles = fetch_category_titles(client, args.category, raw_dir)
+        category = args.category or PRESETS.get(args.source)
+        if not category:
+            sys.exit("--source category needs --category 'Category:Name'.")
+        if not category.startswith("Category:"):
+            category = "Category:" + category
+        tag = category.split(":", 1)[1].replace(" ", "_")
+        run["category"] = category
+
+        print(f"[1/4] Reading {category}...")
+        titles = fetch_category_titles(client, category, raw_dir)
         filtered = Counter()
-        run["category"] = args.category
         print(f"[2/4] Found {len(titles)} titles.")
+        label = category
 
     print(f"[3/4] Fetching first sentences for {len(titles)} articles...")
     pages = fetch_intros(client, titles, raw_dir, tag)
@@ -294,8 +313,7 @@ def main():
         f.write(json.dumps(run, ensure_ascii=False) + "\n")
 
     print("\n=== Run summary ===")
-    print(f"Source:                 {args.source}" +
-          (f" ({tag})" if args.source == "pageviews" else f" ({args.category})"))
+    print(f"Source:                 {label}")
     print(f"Articles selected:      {len(titles)}")
     print(f"Filtered out:           {dict(filtered) or 'none'}")
     print(f"Dropped after fetch:    {dict(dropped) or 'none'}")
