@@ -1,0 +1,30 @@
+[
+  {
+    "id": "octopus",
+    "fact": "Octopuses have three hearts.",
+    "title": "Octopus",
+    "url": "https://en.wikipedia.org/wiki/Octopus",
+    "source_sentence": "SAMPLE: replace with the article sentence this fact was based on."
+  },
+  {
+    "id": "banana",
+    "fact": "Botanically, bananas are classified as berries.",
+    "title": "Banana",
+    "url": "https://en.wikipedia.org/wiki/Banana",
+    "source_sentence": "SAMPLE: replace with the article sentence this fact was based on."
+  },
+  {
+    "id": "eiffel-tower",
+    "fact": "The Eiffel Tower can grow several centimeters taller in summer because of thermal expansion of its iron.",
+    "title": "Eiffel Tower",
+    "url": "https://en.wikipedia.org/wiki/Eiffel_Tower",
+    "source_sentence": "SAMPLE: replace with the article sentence this fact was based on."
+  },
+  {
+    "id": "honey",
+    "fact": "Honey found in ancient Egyptian tombs has been reported as still edible.",
+    "title": "Honey",
+    "url": "https://en.wikipedia.org/wiki/Honey",
+    "source_sentence": "SAMPLE: replace with the article sentence this fact was based on."
+  }
+]

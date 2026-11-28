@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f6f8">
+  <title>Wikipedia Fun Facts</title>
+  <style>
+    :root {
+      --bg: #f4f6f8;
+      --card: #ffffff;
+      --text: #14171a;
+      --muted: #657786;
+      --accent: #1d9bf0;
+      --border: #e1e8ed;
+      color-scheme: light;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    header h1 { font-size: 1.1rem; margin: 0; }
+    button {
+      font: inherit;
+      background: var(--accent);
+      color: #fff;
+      border: 0;
+      border-radius: 999px;
+      padding: 8px 16px;
+      cursor: pointer;
+    }
+    button:disabled { opacity: 0.5; cursor: default; }
+    main {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+    .status { color: var(--muted); font-size: 0.9rem; margin: 8px 0 16px; }
+    .card {
+      display: flex;
+      gap: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .avatar {
+      flex: 0 0 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--border);
+    }
+    .body { min-width: 0; }
+    .fact { margin: 0 0 8px; font-size: 1rem; }
+    .source a { color: var(--accent); text-decoration: none; font-size: 0.9rem; }
+    .source a:hover { text-decoration: underline; }
+    .more {
+      display: block;
+      margin: 16px auto;
+      background: var(--card);
+      color: var(--accent);
+      border: 1px solid var(--border);
+    }
+    footer {
+      max-width: 600px;
+      margin: 24px auto;
+      padding: 0 16px 24px;
+      color: var(--muted);
+      font-size: 0.8rem;
+      text-align: center;
+    }
+    footer a { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Wikipedia Fun Facts</h1>
+    <button id="refresh" disabled>Refresh</button>
+  </header>
+
+  <main>
+    <p id="status" class="status">Loading facts…</p>
+    <div id="feed"></div>
+    <button id="more" class="more" hidden>Load more</button>
+  </main>
+
+  <footer>
+    Facts adapted from <a href="https://en.wikipedia.org/" target="_blank" rel="noopener">Wikipedia</a>,
+    licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>.
+    Each card links to its source article.
+  </footer>
+
+  <script>
+    const PAGE_SIZE = 25;
+    let facts = [];
+    let shown = 0;
+
+    const feed = document.getElementById("feed");
+    const status = document.getElementById("status");
+    const refreshBtn = document.getElementById("refresh");
+    const moreBtn = document.getElementById("more");
+
+    // Fisher-Yates shuffle, in place
+    function shuffle(arr) {
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function makeCard(item) {
+      const card = document.createElement("article");
+      card.className = "card";
+
+      const avatar = document.createElement("div");
+      avatar.className = "avatar";
+      avatar.setAttribute("aria-hidden", "true");
+
+      const body = document.createElement("div");
+      body.className = "body";
+
+      const text = document.createElement("p");
+      text.className = "fact";
+      text.textContent = item.fact;
+
+      const source = document.createElement("div");
+      source.className = "source";
+      const link = document.createElement("a");
+      link.href = item.url;
+      link.target = "_blank";
+      link.rel = "noopener";
+      link.textContent = "Open article";
+      source.appendChild(link);
+
+      body.append(text, source);
+      card.append(avatar, body);
+      return card;
+    }
+
+    function renderNext() {
+      const end = Math.min(shown + PAGE_SIZE, facts.length);
+      const frag = document.createDocumentFragment();
+      for (let i = shown; i < end; i++) {
+        frag.appendChild(makeCard(facts[i]));
+      }
+      feed.appendChild(frag);
+      shown = end;
+      moreBtn.hidden = shown >= facts.length;
+      status.textContent = `Showing ${shown} of ${facts.length} facts`;
+    }
+
+    function refresh() {
+      shuffle(facts);
+      feed.innerHTML = "";
+      shown = 0;
+      renderNext();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    async function load() {
+      try {
+        const res = await fetch("facts.json", { cache: "no-cache" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        facts = await res.json();
+        if (!Array.isArray(facts) || facts.length === 0) {
+          status.textContent = "No facts available yet.";
+          return;
+        }
+        refreshBtn.disabled = false;
+        shuffle(facts);
+        renderNext();
+      } catch (err) {
+        status.textContent = "Could not load facts. Please try again later.";
+        console.error(err);
+      }
+    }
+
+    refreshBtn.addEventListener("click", refresh);
+    moreBtn.addEventListener("click", renderNext);
+    load();
+  </script>
+</body>
+</html>
