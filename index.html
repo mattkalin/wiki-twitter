@@ -109,6 +109,8 @@
 
   <script>
     const PAGE_SIZE = 25;
+    // Feature flag: set to true to show the avatar placeholder on each card
+    const SHOW_AVATAR = false;
     let facts = [];
     let shown = 0;
 
@@ -151,7 +153,11 @@
       source.appendChild(link);
 
       body.append(text, source);
-      card.append(avatar, body);
+      if (SHOW_AVATAR) {
+        card.append(avatar, body);
+      } else {
+        card.append(body);
+      }
       return card;
     }
 
