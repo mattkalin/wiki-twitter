@@ -18,6 +18,7 @@ import argparse
 import datetime as dt
 import json
 import os
+import subprocess
 import sys
 import time
 from collections import Counter
@@ -46,7 +47,25 @@ PRESETS = {
     "english-monarchs": "Category:English monarchs",
     "french-monarchs": "Category:Monarchs of France",
     "spanish-monarchs": "Category:Monarchs of Spain",
+    "popes": "Category:Popes",
+    "roman-emperors": "Category:Roman emperors",
 }
+
+
+def notify(message: str):
+    """On macOS, show a notification and play a sound when a run finishes or stops.
+    Does nothing on other systems, and never fails the run."""
+    if sys.platform != "darwin":
+        return
+    safe = message.replace('"', "'")
+    try:
+        subprocess.run(["osascript", "-e",
+                        f'display notification "{safe}" with title "wiki-twitter"'],
+                       timeout=5, check=False)
+        subprocess.run(["afplay", "/System/Library/Sounds/Glass.aiff"],
+                       timeout=15, check=False)
+    except (OSError, subprocess.SubprocessError):
+        pass
 
 
 class WikiClient:
@@ -320,6 +339,7 @@ def main():
     print(f"Added:                  {added}")
     print(f"Already in file (skip): {skipped}")
     print(f"Total in {out_path}:    {total}")
+    notify(f"Facts run finished: {added} added")
 
 
 if __name__ == "__main__":

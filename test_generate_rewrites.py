@@ -48,7 +48,7 @@ class ApproveRejectTests(unittest.TestCase):
         self.tmp = Path(tempfile.mkdtemp())
         self.review = self.tmp / "candidates.json"
         self.facts = self.tmp / "facts.json"
-        cand = {"id": "benjamin-franklin-1", "title": "Benjamin Franklin",
+        cand = {"id": "benjamin-franklin-1", "title": "Benjamin Franklin", "category": "animals",
                 "url": "https://en.wikipedia.org/wiki/Benjamin_Franklin", "fact": GOOD_FACT,
                 "source_sentence": GOOD_SRC, "status": "pending", "model": "test",
                 "generated_at": "2026-11-28T00:00:00+00:00"}
@@ -66,7 +66,9 @@ class ApproveRejectTests(unittest.TestCase):
         facts = json.loads(self.facts.read_text())
         self.assertEqual(len(facts), 1)
         self.assertEqual(facts[0]["id"], "benjamin-franklin-1")
-        self.assertEqual(set(facts[0]), {"id", "fact", "source_sentence", "title", "url"})
+        self.assertEqual(set(facts[0]),
+                         {"id", "category", "fact", "source_sentence", "title", "url"})
+        self.assertEqual(facts[0]["category"], "animals")
 
     def test_reject_sets_status_and_writes_no_facts(self):
         gr.cmd_reject(self._args(["benjamin-franklin-1"]))
@@ -106,6 +108,148 @@ class SkipPolicyTests(unittest.TestCase):
     def test_only_missing_and_disambiguation_are_permanent(self):
         self.assertEqual(gr.PERMANENT_SKIPS, {"page missing", "disambiguation page"})
         self.assertNotIn("no extract", gr.PERMANENT_SKIPS)
+
+
+class BannedWordTests(unittest.TestCase):
+    ART = "Franklin was a printer. Shakespeare died on his birthday in 1616.\nThe executive board met."
+
+    def _check(self, fact, src):
+        return gr.verify_fact(fact, src, self.ART)
+
+    def test_death_fact_allowed(self):
+        src = "Shakespeare died on his birthday in 1616."
+        self.assertIsNone(self._check("William Shakespeare died on his birthday in 1616.", src))
+
+    def test_executive_allowed(self):
+        src = "The executive board met."
+        self.assertIsNone(self._check("The executive board met for the first time.", src))
+
+    def test_banned_words_rejected_case_insensitive(self):
+        src = "Franklin was a printer."
+        for fact in ("Franklin was a Printer who was executed for theft.",
+                     "Franklin was a printer who was MURDERED in 1790.",
+                     "Franklin was a printer who was beheaded at dawn.",
+                     "Franklin was a printer who took a drug every day."):
+            self.assertIn("banned word", self._check(fact, src), fact)
+
+    def test_sex_word_rejected(self):
+        src = "Franklin was a printer."
+        self.assertIn("banned word", self._check("Franklin wrote about sexual habits.", src))
+
+
+class TitlesFileTests(unittest.TestCase):
+    def test_tab_separated_lines_parsed(self):
+        text = "Lion\tanimals\nRome\teuropean-cities\n"
+        self.assertEqual(gr.parse_titles_file(text),
+                         [("Lion", "animals"), ("Rome", "european-cities")])
+
+    def test_line_without_tab_uses_default_category(self):
+        self.assertEqual(gr.parse_titles_file("Apple\n", "fruits"), [("Apple", "fruits")])
+
+    def test_comments_and_blank_lines_skipped(self):
+        self.assertEqual(gr.parse_titles_file("# note\n\nApple\tfruits\n"),
+                         [("Apple", "fruits")])
+
+    def test_missing_category_rejected_with_line_number(self):
+        with self.assertRaisesRegex(ValueError, "line 2.*missing category"):
+            gr.parse_titles_file("Lion\tanimals\nApple\n")
+
+    def test_unknown_category_rejected(self):
+        with self.assertRaisesRegex(ValueError, "unknown category 'monarchs'"):
+            gr.parse_titles_file("Henry VIII\tmonarchs\n")
+
+    def test_monarch_categories_allowed(self):
+        text = "Pope Leo I\tpopes\nAugustus\troman-emperors\nHenry VIII\teuropean-monarchs\n"
+        self.assertEqual(len(gr.parse_titles_file(text)), 3)
+
+
+class ApproveCategoryTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+        self.review = self.tmp / "candidates.json"
+        self.facts = self.tmp / "facts.json"
+
+    def _cand(self, cid, category):
+        c = {"id": cid, "title": cid, "url": "u", "fact": GOOD_FACT,
+             "source_sentence": GOOD_SRC, "status": "pending", "model": "test",
+             "generated_at": "x"}
+        if category is not None:
+            c["category"] = category
+        return c
+
+    def _args(self, ids, cap=None):
+        class A: pass
+        a = A()
+        a.ids, a.review, a.facts, a.max_per_category = ids, str(self.review), str(self.facts), cap
+        return a
+
+    def test_candidate_without_category_not_approved(self):
+        gr.write_json_atomic(self.review, [self._cand("old-1", None)])
+        gr.cmd_approve(self._args(["old-1"]))
+        self.assertEqual(json.loads(self.facts.read_text()), [])
+        self.assertEqual(json.loads(self.review.read_text())[0]["status"], "pending")
+
+    def test_per_category_cap_blocks_extra_approvals(self):
+        gr.write_json_atomic(self.review, [self._cand("a-1", "animals"),
+                                           self._cand("a-2", "animals"),
+                                           self._cand("c-1", "chemistry")])
+        gr.cmd_approve(self._args(["a-1", "a-2"], cap=1))
+        gr.cmd_approve(self._args(["c-1"], cap=1))
+        facts = json.loads(self.facts.read_text())
+        self.assertEqual(sorted(f["id"] for f in facts), ["a-1", "c-1"])
+        statuses = {c["id"]: c["status"] for c in json.loads(self.review.read_text())}
+        self.assertEqual(statuses["a-2"], "pending")
+
+    def test_no_cap_by_default(self):
+        gr.write_json_atomic(self.review, [self._cand("a-1", "animals"),
+                                           self._cand("a-2", "animals")])
+        gr.cmd_approve(self._args(["a-1", "a-2"]))
+        self.assertEqual(len(json.loads(self.facts.read_text())), 2)
+
+
+class FallbackTests(unittest.TestCase):
+    def setUp(self):
+        self.raw = Path(tempfile.mkdtemp())
+        self._orig = gr.call_gemini
+        self.calls = []
+
+    def tearDown(self):
+        gr.call_gemini = self._orig
+
+    def _fake(self, outcomes):
+        def fake(session, model, key, prompt, raw_dir, batch_no, retries=None):
+            self.calls.append((model, retries))
+            out = outcomes.pop(0)
+            if isinstance(out, Exception):
+                raise out
+            return out
+        gr.call_gemini = fake
+
+    def test_primary_success_no_fallback(self):
+        self._fake(["ok"])
+        text, model = gr.call_gemini_with_fallback(None, "A", "B", "k", "p", self.raw, 0)
+        self.assertEqual((text, model), ("ok", "A"))
+        self.assertEqual(self.calls, [("A", gr.GEMINI_PRIMARY_ATTEMPTS)])
+
+    def test_quota_on_primary_falls_back(self):
+        self._fake([gr.QuotaExhausted("quota"), "from-B"])
+        text, model = gr.call_gemini_with_fallback(None, "A", "B", "k", "p", self.raw, 0)
+        self.assertEqual((text, model), ("from-B", "B"))
+        self.assertEqual(self.calls[1], ("B", gr.GEMINI_FALLBACK_ATTEMPTS))
+
+    def test_fallback_failure_stops_run(self):
+        self._fake([gr.QuotaExhausted("a"), gr.QuotaExhausted("b")])
+        with self.assertRaises(gr.QuotaExhausted):
+            gr.call_gemini_with_fallback(None, "A", "B", "k", "p", self.raw, 0)
+
+    def test_no_fallback_configured_reraises(self):
+        self._fake([gr.QuotaExhausted("a")])
+        with self.assertRaises(gr.QuotaExhausted):
+            gr.call_gemini_with_fallback(None, "A", "", "k", "p", self.raw, 0)
+        self.assertEqual(len(self.calls), 1)
+
+    def test_at_most_three_requests_per_batch(self):
+        self.assertEqual(gr.GEMINI_PRIMARY_ATTEMPTS + gr.GEMINI_FALLBACK_ATTEMPTS, 3)
 
 
 if __name__ == "__main__":
