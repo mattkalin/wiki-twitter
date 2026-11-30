@@ -1,6 +1,7 @@
 raw/*.json
 raw/*.jsonl
 raw/*.txt
+raw/articles
 *.json.tmp
 sample-*.txt
 .DS_Store
