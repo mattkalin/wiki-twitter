@@ -1,9 +1,14 @@
 """Unit tests for the verification and approve/reject logic. Run: python3 -m unittest -v"""
+import contextlib
+import io
 import json
 import os
 import tempfile
+import time
 import unittest
 from pathlib import Path
+
+import requests
 
 import generate_rewrites as gr
 
@@ -139,9 +144,9 @@ class BannedWordTests(unittest.TestCase):
 
 class TitlesFileTests(unittest.TestCase):
     def test_tab_separated_lines_parsed(self):
-        text = "Lion\tanimals\nRome\teuropean-cities\n"
+        text = "Lion\tanimals\nRome\teuropean-capitals\n"
         self.assertEqual(gr.parse_titles_file(text),
-                         [("Lion", "animals"), ("Rome", "european-cities")])
+                         [("Lion", "animals"), ("Rome", "european-capitals")])
 
     def test_line_without_tab_uses_default_category(self):
         self.assertEqual(gr.parse_titles_file("Apple\n", "fruits"), [("Apple", "fruits")])
@@ -318,6 +323,176 @@ class AssignCategoryTests(unittest.TestCase):
         gr.fetch_direct_categories = lambda c, titles: {"Wisconsin": {"Category:States of the United States"}}
         gr.cmd_assign_categories(self._args(path, write=True))
         self.assertNotIn("category", json.loads(path.read_text())[0])
+
+
+class _Resp:
+    def __init__(self, code, text="", headers=None, payload=None):
+        self.status_code, self.text = code, text
+        self.headers, self._payload = headers or {}, payload
+
+    def json(self):
+        return self._payload
+
+
+class _ScriptedSession:
+    """Returns or raises the scripted outcomes, one per POST, and counts them."""
+    def __init__(self, script, delay=0.0):
+        self.script, self.sent, self.delay = list(script), 0, delay
+
+    def post(self, url, json=None, headers=None, timeout=None):
+        self.sent += 1
+        item = self.script.pop(0)
+        if self.delay:
+            time.sleep(self.delay)
+        if isinstance(item, Exception):
+            raise item
+        return item
+
+
+def _ok_payload(text='{"articles": []}', finish="STOP"):
+    return {"candidates": [{"content": {"parts": [{"text": text}]}, "finishReason": finish}],
+            "usageMetadata": {"promptTokenCount": 10}}
+
+
+class CallGeminiLoggingTests(unittest.TestCase):
+    """Covers the attempt-by-attempt output and the error text the run stops with."""
+
+    def setUp(self):
+        self.raw = Path(tempfile.mkdtemp())
+        self._saved = (gr.GEMINI_RETRY_BASE_S, gr.GEMINI_HEARTBEAT_S)
+        gr.GEMINI_RETRY_BASE_S = 0      # no real 60s waits in tests
+        gr.GEMINI_HEARTBEAT_S = 0.05
+        gr.RUN_ID = "test"
+
+    def tearDown(self):
+        gr.GEMINI_RETRY_BASE_S, gr.GEMINI_HEARTBEAT_S = self._saved
+
+    def _run(self, session, primary="A", fallback="B", prompt="p" * 40):
+        out, err = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            try:
+                result = gr.call_gemini_with_fallback(session, primary, fallback, "SECRET-KEY",
+                                                      prompt, self.raw, 0)
+                exc = None
+            except gr.QuotaExhausted as e:
+                result, exc = None, e
+        return result, exc, out.getvalue(), err.getvalue()
+
+    def test_success_prints_attempt_line_and_returns_text(self):
+        sess = _ScriptedSession([_Resp(200, payload=_ok_payload("hello"))])
+        result, exc, out, _ = self._run(sess)
+        self.assertEqual(result, ("hello", "A"))
+        self.assertIsNone(exc)
+        self.assertIn("[A] attempt 1/2: sending 40 chars", out)
+        self.assertIn("[A] attempt 1 OK", out)
+        self.assertIn("finish=STOP", out)
+
+    def test_retry_then_success_says_retrying(self):
+        sess = _ScriptedSession([_Resp(503, "busy"), _Resp(200, payload=_ok_payload("ok"))])
+        result, _, out, _ = self._run(sess)
+        self.assertEqual(result, ("ok", "A"))
+        self.assertIn("HTTP 503 after 0s; retrying in 0s", out)
+        self.assertIn("[A] attempt 2/2", out)
+
+    def test_last_attempt_says_no_retries_left_not_retrying(self):
+        sess = _ScriptedSession([_Resp(503), _Resp(503), _Resp(503)])
+        _, _, out, _ = self._run(sess)
+        self.assertEqual(out.count("retrying in"), 1)   # only the wait between A1 and A2
+        self.assertIn("[A] HTTP 503 after 0s; no retries left", out)
+        self.assertIn("[B] HTTP 503 after 0s; no retries left", out)
+
+    def test_timeout_is_printed_and_counted_as_attempt(self):
+        timeout = requests.exceptions.ReadTimeout("read timed out")
+        sess = _ScriptedSession([_Resp(503), timeout, _Resp(503)], delay=0.2)
+        _, exc, out, _ = self._run(sess)
+        self.assertEqual(sess.sent, 3)                  # two on A, one on B
+        self.assertIn("attempt 2 failed: ReadTimeout", out)
+        self.assertIn("still waiting for Gemini", out)  # heartbeat during the slow call
+
+    def test_final_error_lists_every_attempt_on_both_models(self):
+        timeout = requests.exceptions.ReadTimeout("read timed out")
+        sess = _ScriptedSession([_Resp(503), timeout, _Resp(503)])
+        _, exc, _, _ = self._run(sess)
+        msg = str(exc)
+        self.assertIn("fallback B also failed", msg)
+        self.assertIn("gave up after 1 attempt on B (attempt 1: HTTP 503", msg)
+        self.assertIn("primary A: gave up after 2 attempts on A", msg)
+        self.assertIn("attempt 1: HTTP 503", msg)
+        self.assertIn("attempt 2: ReadTimeout", msg)
+
+    def test_fallback_runtime_error_keeps_primary_context(self):
+        sess = _ScriptedSession([_Resp(429, "quota PerDay"),
+                                 _Resp(404, "model retired")])
+        _, exc, _, _ = self._run(sess)
+        self.assertIsInstance(exc, gr.QuotaExhausted)
+        self.assertIn("fallback B failed: Gemini HTTP 404", str(exc))
+        self.assertIn("primary A:", str(exc))
+
+    def test_daily_quota_skips_retries(self):
+        sess = _ScriptedSession([_Resp(429, "PerDayQuotaExceeded")])
+        with self.assertRaisesRegex(gr.QuotaExhausted, "daily quota hit"):
+            gr.call_gemini(sess, "A", "k", "p", self.raw, 0, retries=2)
+        self.assertEqual(sess.sent, 1)  # no retry, no wait on a per-day limit
+
+    def test_api_key_never_printed(self):
+        sess = _ScriptedSession([_Resp(503), requests.exceptions.ReadTimeout("x"), _Resp(503)])
+        _, exc, out, err = self._run(sess)
+        self.assertNotIn("SECRET-KEY", out + err + str(exc))
+
+    def test_non_retryable_status_raises_runtime_error(self):
+        sess = _ScriptedSession([_Resp(400, "bad request")])
+        with self.assertRaises(RuntimeError):
+            gr.call_gemini(sess, "A", "k", "p", self.raw, 0, retries=2)
+
+    def test_retry_after_http_date_uses_default(self):
+        self.assertEqual(gr._retry_after_seconds(_Resp(503, headers={"Retry-After": "Wed, 21 Oct 2015 07:28:00 GMT"}), 60), 60)
+        self.assertEqual(gr._retry_after_seconds(_Resp(503, headers={"Retry-After": "7"}), 60), 7)
+        self.assertEqual(gr._retry_after_seconds(_Resp(503), 60), 60)
+
+
+class _FakeWiki:
+    def __init__(self, pages):
+        self.pages = pages
+
+    def get(self, url, params=None, retries=5):
+        # Like the real API: unknown titles return no page at all.
+        return {"query": {"pages": [self.pages[t] for t in params["titles"].split("|")
+                                    if t in self.pages]}}
+
+
+class FetchBodiesProgressTests(unittest.TestCase):
+    def setUp(self):
+        self.raw = Path(tempfile.mkdtemp())
+
+    def _fetch(self, pages, titles):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            bodies, skips = gr.fetch_bodies(_FakeWiki(pages), titles, self.raw,
+                                            {t: "animals" for t in titles})
+        return bodies, skips, out.getvalue()
+
+    def test_progress_line_per_title_with_result(self):
+        pages = {"Alpha": {"title": "Alpha", "pageid": 1, "ns": 0, "extract": "x" * 50},
+                 "Gone": {"title": "Gone", "missing": True, "ns": 0}}
+        bodies, skips, out = self._fetch(pages, ["Alpha", "Gone"])
+        self.assertIn("[1/2] Wikipedia: Alpha", out)
+        self.assertIn("ok in", out)
+        self.assertIn("[2/2] Wikipedia: Gone", out)
+        self.assertIn("skipped: page missing", out)
+        self.assertEqual(list(bodies), ["Alpha"])
+        self.assertEqual(skips, [("Gone", "page missing")])
+
+    def test_no_page_returned_is_reported(self):
+        bodies, skips, out = self._fetch({}, ["Nowhere"])
+        self.assertIn("skipped: no page returned", out)
+        self.assertEqual(skips, [("Nowhere", "no page returned")])
+
+    def test_skip_written_to_skips_log_with_reason(self):
+        pages = {"Gone": {"title": "Gone", "missing": True, "ns": 0}}
+        self._fetch(pages, ["Gone"])
+        rows = [json.loads(l) for l in (self.raw / "skips.jsonl").read_text().splitlines()]
+        self.assertEqual(rows[-1]["reason"], "page missing")
+        self.assertEqual(rows[-1]["requested_title"], "Gone")
 
 
 if __name__ == "__main__":

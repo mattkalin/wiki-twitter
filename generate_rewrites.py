@@ -30,6 +30,7 @@ import json
 import os
 import re
 import sys
+import threading
 import time
 from collections import Counter
 from pathlib import Path
@@ -70,7 +71,8 @@ CATEGORY_SOURCES = {
     "us-cities": ["Category:Cities in the United States"],
     "us-states": ["Category:States of the United States"],
     "european-monarchs": ["Category:English monarchs", "Category:French monarchs",
-                          "Category:Spanish monarchs"],
+                          "Category:Spanish monarchs", "Category:Monarchs of the United Kingdom", 
+                          "Category:Monarchs of Great Britain"],
     "popes": ["Category:Popes"],
     "roman-emperors": ["Category:Roman emperors"],
     "fruits": ["Category:Fruit", "Category:Edible fruits"],
@@ -233,7 +235,8 @@ def fetch_bodies(client, titles, raw_dir: Path, categories: dict):
     the returned page title, so the lookup uses the requested title."""
     bodies, skips, raw = {}, [], []
     api_log = raw_dir / API_LOG_NAME
-    for title in titles:
+    for i, title in enumerate(titles, 1):
+        print(f"  [{i}/{len(titles)}] Wikipedia: {title}", flush=True)
         params = {
             "action": "query",
             "prop": "extracts|pageprops",
@@ -259,6 +262,7 @@ def fetch_bodies(client, titles, raw_dir: Path, categories: dict):
             "api_warnings": data.get("warnings"), "api_error": data.get("error"),
         })
         if not pages:
+            print("      skipped: no page returned", flush=True)
             skips.append((title, "no page returned"))
             append_jsonl(skips_path_for(raw_dir), {
                 "title": title, "reason": "no page returned",
@@ -273,9 +277,11 @@ def fetch_bodies(client, titles, raw_dir: Path, categories: dict):
             elif not extract.strip():
                 reason = "no extract"
             else:
+                print(f"      ok in {elapsed:.1f}s: {len(extract):,} chars", flush=True)
                 bodies[name] = {"title": name, "text": extract,
                                 "category": categories[title]}
                 continue
+            print(f"      skipped: {reason}", flush=True)
             skips.append((name, reason))
             append_jsonl(skips_path_for(raw_dir), {
                 "title": name, "requested_title": title, "reason": reason,
@@ -317,6 +323,55 @@ GEMINI_PRIMARY_ATTEMPTS = 2   # main model: first try + one retry
 GEMINI_FALLBACK_ATTEMPTS = 1  # fallback model: one try. Max 3 requests per batch.
 
 
+GEMINI_HEARTBEAT_S = 30  # progress line this often while a request or a retry wait is open
+
+
+def _post_with_heartbeat(session, url, body, api_key, label):
+    """POST in a worker thread so the main thread can print progress while the
+    request is open. Exceptions from the request are re-raised in the caller."""
+    box = {}
+
+    def run():
+        try:
+            box["r"] = session.post(url, json=body, headers={"x-goog-api-key": api_key},
+                                    timeout=GEMINI_TIMEOUT)
+        except BaseException as exc:
+            box["exc"] = exc
+
+    worker = threading.Thread(target=run, daemon=True)
+    t0 = time.perf_counter()
+    worker.start()
+    while True:
+        worker.join(GEMINI_HEARTBEAT_S)
+        if not worker.is_alive():
+            break
+        print(f"  [{label}] still waiting for Gemini: {time.perf_counter() - t0:.0f}s elapsed "
+              f"(client timeout {GEMINI_TIMEOUT}s)", flush=True)
+    if "exc" in box:
+        raise box["exc"]
+    return box["r"]
+
+
+def _sleep_with_countdown(seconds, label):
+    end = time.monotonic() + seconds
+    while True:
+        left = end - time.monotonic()
+        if left <= 0:
+            return
+        time.sleep(min(left, GEMINI_HEARTBEAT_S))
+        left = end - time.monotonic()
+        if left > 0:
+            print(f"  [{label}] backoff: {left:.0f}s left", flush=True)
+
+
+def _retry_after_seconds(r, default):
+    """Retry-After may be seconds or an HTTP date. Use default if it is not an integer."""
+    try:
+        return int(r.headers.get("Retry-After"))
+    except (TypeError, ValueError):
+        return default
+
+
 def call_gemini(session, model, api_key, prompt, raw_dir: Path, batch_no,
                 retries=GEMINI_MAX_ATTEMPTS):
     body = {
@@ -325,23 +380,31 @@ def call_gemini(session, model, api_key, prompt, raw_dir: Path, batch_no,
     }
     url = GEMINI_URL.format(model=model)
     api_log = raw_dir / API_LOG_NAME
+    history = []  # one entry per attempt, included in the final error message
     for attempt in range(retries):
+        n = attempt + 1
+        last = n == retries
+        print(f"  [{model}] attempt {n}/{retries}: sending {len(prompt):,} chars", flush=True)
         t0 = time.perf_counter()
         try:
-            r = session.post(url, json=body, headers={"x-goog-api-key": api_key},
-                             timeout=GEMINI_TIMEOUT)
+            r = _post_with_heartbeat(session, url, body, api_key, model)
         except requests.RequestException as exc:  # timeouts, dropped connections
             elapsed = time.perf_counter() - t0
+            kind = type(exc).__name__
             wait = GEMINI_RETRY_BASE_S * 2 ** attempt
+            history.append(f"attempt {n}: {kind} after {elapsed:.0f}s")
             append_jsonl(api_log, {"event": "gemini_attempt", "batch": batch_no,
-                                   "attempt": attempt + 1, "model": model,
+                                   "attempt": n, "model": model,
                                    "elapsed_s": round(elapsed, 2),
-                                   "error": f"{type(exc).__name__}: {exc}"[:300],
+                                   "error": f"{kind}: {exc}"[:300],
                                    "retry_wait_s": wait})
-            if attempt + 1 < retries:
-                print(f"  Gemini request failed ({type(exc).__name__}), retrying in {wait}s...",
-                      file=sys.stderr)
-                time.sleep(wait)
+            if last:
+                print(f"  [{model}] attempt {n} failed: {kind} after {elapsed:.0f}s; "
+                      f"no retries left", flush=True)
+            else:
+                print(f"  [{model}] attempt {n} failed: {kind} after {elapsed:.0f}s; "
+                      f"retrying in {wait}s", flush=True)
+                _sleep_with_countdown(wait, model)
             continue
         elapsed = time.perf_counter() - t0
         if r.status_code == 200:
@@ -350,28 +413,36 @@ def call_gemini(session, model, api_key, prompt, raw_dir: Path, batch_no,
             text = cand["content"]["parts"][0]["text"]
             (raw_dir / f"gemini-{model}-batch{batch_no:04d}.txt").write_text(text, encoding="utf-8")
             append_jsonl(api_log, {"event": "gemini_ok", "batch": batch_no,
-                                   "attempt": attempt + 1, "model": model,
+                                   "attempt": n, "model": model,
                                    "http_status": 200, "elapsed_s": round(elapsed, 2),
                                    "prompt_chars": len(prompt), "output_chars": len(text),
                                    "finish_reason": cand.get("finishReason"),
                                    "usage": data.get("usageMetadata")})
+            print(f"  [{model}] attempt {n} OK in {elapsed:.1f}s: {len(text):,} chars, "
+                  f"finish={cand.get('finishReason')}", flush=True)
             return text
         msg = r.text[:500]
+        history.append(f"attempt {n}: HTTP {r.status_code} after {elapsed:.0f}s")
         append_jsonl(api_log, {"event": "gemini_attempt", "batch": batch_no,
-                               "attempt": attempt + 1, "model": model,
+                               "attempt": n, "model": model,
                                "http_status": r.status_code, "elapsed_s": round(elapsed, 2),
                                "error": msg[:300]})
         if r.status_code == 429 and re.search(r"PerDay|per.?day|daily", msg, re.I):
             raise QuotaExhausted(f"daily quota hit: {msg}")
         if r.status_code in (429, 500, 503):
-            wait = int(r.headers.get("Retry-After", GEMINI_RETRY_BASE_S * 2 ** attempt))
-            if attempt + 1 < retries:
-                print(f"  Gemini HTTP {r.status_code}, waiting {wait}s...", file=sys.stderr)
-                time.sleep(wait)
+            wait = _retry_after_seconds(r, GEMINI_RETRY_BASE_S * 2 ** attempt)
+            if last:
+                print(f"  [{model}] HTTP {r.status_code} after {elapsed:.0f}s; no retries left",
+                      flush=True)
+            else:
+                print(f"  [{model}] HTTP {r.status_code} after {elapsed:.0f}s; retrying in {wait}s",
+                      flush=True)
+                _sleep_with_countdown(wait, model)
             continue
         raise RuntimeError(f"Gemini HTTP {r.status_code}: {msg}")
-    raise QuotaExhausted(f"gave up after {retries} attempts (Gemini overloaded or quota "
-                         f"limit reached; check ai.dev/usage before retrying)")
+    raise QuotaExhausted(f"gave up after {retries} attempt{'s' if retries != 1 else ''} on {model} "
+                         f"({'; '.join(history)}). Gemini overloaded or quota limit reached; "
+                         f"check ai.dev/usage before retrying")
 
 
 def call_gemini_with_fallback(session, primary, fallback, api_key, prompt, raw_dir: Path,
@@ -385,12 +456,18 @@ def call_gemini_with_fallback(session, primary, fallback, api_key, prompt, raw_d
     except QuotaExhausted as exc:
         if not fallback or fallback == primary:
             raise
-        print(f"  {primary} unavailable ({exc}); trying {fallback}", file=sys.stderr)
+        primary_err = exc
+        print(f"  {primary} unavailable: {exc}", file=sys.stderr, flush=True)
+        print(f"  trying fallback {fallback} (1 attempt)", flush=True)
     try:
         text = call_gemini(session, fallback, api_key, prompt, raw_dir, batch_no,
                            retries=GEMINI_FALLBACK_ATTEMPTS)
     except RuntimeError as exc:  # e.g. HTTP 404: model retired or not available to this key
-        raise QuotaExhausted(f"fallback {fallback} failed: {exc}") from None
+        raise QuotaExhausted(f"fallback {fallback} failed: {exc}; "
+                             f"primary {primary}: {primary_err}") from None
+    except QuotaExhausted as exc:
+        raise QuotaExhausted(f"fallback {fallback} also failed: {exc}; "
+                             f"primary {primary}: {primary_err}") from None
     return text, fallback
 
 
@@ -495,7 +572,9 @@ def cmd_generate(args):
         notify("Nothing new to generate")
         return 0
 
+    print(f"Fetching article text: {len(todo)} Wikipedia requests (one per title)...", flush=True)
     bodies, skips = fetch_bodies(client, todo, raw_dir, selected)
+    print(f"Fetched: {len(bodies)} articles with text, {len(skips)} skipped.", flush=True)
     stats = Counter()
     for title, reason in skips:
         stats[f"skip:{reason}"] += 1
@@ -507,15 +586,19 @@ def cmd_generate(args):
     articles = list(bodies.values())
     session = requests.Session()
     run_t0 = time.perf_counter()
+    n_batches = -(-len(articles) // args.batch_size)
     try:
         for batch_no, start in enumerate(range(0, len(articles), args.batch_size)):
             batch = articles[start:start + args.batch_size]
+            prompt = build_prompt(batch)
             if batch_no:
+                print(f"  pausing {args.llm_delay:g}s to stay under the Gemini rate limit", flush=True)
                 time.sleep(args.llm_delay)  # stay under free-tier RPM
-            print(f"Gemini batch {batch_no + 1}: {len(batch)} articles ...", flush=True)
+            print(f"Gemini batch {batch_no + 1}/{n_batches}: {len(batch)} articles "
+                  f"({len(prompt):,} prompt chars)", flush=True)
             t0 = time.perf_counter()
             text, model_used = call_gemini_with_fallback(
-                session, args.model, args.fallback_model, api_key, build_prompt(batch),
+                session, args.model, args.fallback_model, api_key, prompt,
                 raw_dir, batch_no)
             if model_used != args.model:
                 print(f"  (batch {batch_no + 1} used fallback model {model_used})", flush=True)
