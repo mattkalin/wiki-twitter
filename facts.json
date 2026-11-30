@@ -80,16 +80,6 @@
     "generated_at": "2026-11-28T21:37:39.057557+00:00"
   },
   {
-    "id": "iceland-3",
-    "title": "Iceland",
-    "url": "https://en.wikipedia.org/wiki/Iceland",
-    "fact": "Iceland was governed as an independent commonwealth under the native parliament, the Althing, which is one of the world's oldest functioning legislative assemblies.",
-    "source_sentence": "The island was governed as an independent commonwealth under the native parliament, the Althing, one of the world's oldest functioning legislative assemblies.",
-    "status": "approved",
-    "model": "gemini-3.8-flash",
-    "generated_at": "2026-11-28T21:37:39.060156+00:00"
-  },
-  {
     "id": "france-1",
     "title": "France",
     "url": "https://en.wikipedia.org/wiki/France",
@@ -108,26 +98,6 @@
     "status": "approved",
     "model": "gemini-3.8-flash",
     "generated_at": "2026-11-28T21:50:22.780838+00:00"
-  },
-  {
-    "id": "solomon-islands-1",
-    "title": "Solomon Islands",
-    "url": "https://en.wikipedia.org/wiki/Solomon_Islands",
-    "fact": "The islands were called \"the Solomons\" after reports of Álvaro de Mendaña's voyage were optimistically conflated with tales of the wealthy biblical King Solomon, under the belief that they were the biblical city of Ophir.",
-    "source_sentence": "Though not named by Mendaña, the islands were subsequently referred to as Islas Salomón (Solomon Islands) by others following reports of his voyage optimistically conflated with stories of the wealthy biblical King Solomon, believing them to be the Bible-mentioned city of Ophir.",
-    "status": "approved",
-    "model": "gemini-3.8-flash",
-    "generated_at": "2026-11-28T21:58:46.155063+00:00"
-  },
-  {
-    "id": "solomon-islands-2",
-    "title": "Solomon Islands",
-    "url": "https://en.wikipedia.org/wiki/Solomon_Islands",
-    "fact": "Prior to the arrival of Europeans, the people of the Solomon Islands were notorious for headhunting and cannibalism.",
-    "source_sentence": "The people of Solomon Islands were notorious for headhunting and cannibalism before the arrival of the Europeans.",
-    "status": "approved",
-    "model": "gemini-3.8-flash",
-    "generated_at": "2026-11-28T21:58:46.159388+00:00"
   },
   {
     "id": "john-adams-1",
@@ -330,16 +300,6 @@
     "generated_at": "2026-11-28T22:07:14.470089+00:00"
   },
   {
-    "id": "sunny-ozell-2",
-    "title": "Sunny Ozell",
-    "url": "https://en.wikipedia.org/wiki/Sunny_Ozell",
-    "fact": "Sunny Ozell met Sir Patrick Stewart in 2008 while working as a waitress at a New York restaurant during his run performing in Macbeth.",
-    "source_sentence": "They met in 2008 at Franny's restaurant in New York where Ozell was working as a waitress while Stewart was performing in Macbeth at the nearby Brooklyn Academy of Music.",
-    "status": "pending",
-    "model": "gemini-3.8-flash",
-    "generated_at": "2026-11-28T22:07:14.470325+00:00"
-  },
-  {
     "id": "chester-a-arthur-1",
     "title": "Chester A. Arthur",
     "url": "https://en.wikipedia.org/wiki/Chester_A._Arthur",
@@ -438,16 +398,6 @@
     "status": "pending",
     "model": "gemini-3.8-flash",
     "generated_at": "2026-11-28T22:11:25.292616+00:00"
-  },
-  {
-    "id": "chad-2",
-    "title": "Chad",
-    "url": "https://en.wikipedia.org/wiki/Chad",
-    "fact": "During the French colonial period in Chad, the administration was so understaffed that it relied on the dregs of the French civil service.",
-    "source_sentence": "The colonial administration was critically understaffed and had to rely on the dregs of the French civil service.",
-    "status": "pending",
-    "model": "gemini-3.8-flash",
-    "generated_at": "2026-11-28T22:11:25.294211+00:00"
   },
   {
     "id": "james-madison-1",
@@ -560,16 +510,6 @@
     "generated_at": "2026-11-28T22:11:25.320599+00:00"
   },
   {
-    "id": "switzerland-3",
-    "title": "Switzerland",
-    "url": "https://en.wikipedia.org/wiki/Switzerland",
-    "fact": "The toponym Schwyz may originate from the Old High German word \"Suittes\", related to a term meaning \"to burn\", referencing forest land that was cleared by fire for building.",
-    "source_sentence": "The toponym Schwyz itself was first attested in 972, as Old High German Suittes, perhaps related to swedan 'to burn' (cf. Old Norse svíða 'to singe, burn'), referring to the area of forest that was burned and cleared to build.",
-    "status": "pending",
-    "model": "gemini-3.8-flash",
-    "generated_at": "2026-11-28T22:11:25.323008+00:00"
-  },
-  {
     "id": "ilhan-omar-1",
     "title": "Ilhan Omar",
     "url": "https://en.wikipedia.org/wiki/Ilhan_Omar",
@@ -608,36 +548,6 @@
     "status": "pending",
     "model": "gemini-3.8-flash",
     "generated_at": "2026-11-28T22:11:25.331321+00:00"
-  },
-  {
-    "id": "primetime-film-1",
-    "title": "Primetime (film)",
-    "url": "https://en.wikipedia.org/wiki/Primetime_(film)",
-    "fact": "Lance Oppenheim conceived the film Primetime after his wife hired Chris Hansen to record a Cameo video for him in 2024.",
-    "source_sentence": "Oppenheim, who had previously directed documentaries, conceived Primetime as his first narrative feature film after his wife hired Hansen to record a Cameo video for him in 2024.",
-    "status": "pending",
-    "model": "gemini-3.8-flash",
-    "generated_at": "2026-11-28T22:11:25.332517+00:00"
-  },
-  {
-    "id": "primetime-film-2",
-    "title": "Primetime (film)",
-    "url": "https://en.wikipedia.org/wiki/Primetime_(film)",
-    "fact": "Cinematographer David Bolen used 12 different camera formats for Primetime to replicate the look of To Catch a Predator sting operations.",
-    "source_sentence": "Principal photography took place from February to March 2025; cinematographer David Bolen used 12 camera formats, seeking to replicate To Catch a Predator sting operations and digital recordings.",
-    "status": "pending",
-    "model": "gemini-3.8-flash",
-    "generated_at": "2026-11-28T22:11:25.333616+00:00"
-  },
-  {
-    "id": "warren-g-harding-1",
-    "title": "Warren G. Harding",
-    "url": "https://en.wikipedia.org/wiki/Warren_G._Harding",
-    "fact": "In 2015, genetic testing of Warren G. Harding's descendants determined with over 95% accuracy that Harding had no sub-Saharan African forebears within four generations.",
-    "source_sentence": "In 2015, genetic testing of Harding's descendants determined, with more than a 95% chance of accuracy, that he lacked sub-Saharan African forebears within four generations.",
-    "status": "pending",
-    "model": "gemini-3.8-flash",
-    "generated_at": "2026-11-28T22:11:25.336251+00:00"
   },
   {
     "id": "warren-g-harding-2",
@@ -730,26 +640,6 @@
     "generated_at": "2026-11-28T22:11:25.353872+00:00"
   },
   {
-    "id": "youtube-1",
-    "title": "YouTube",
-    "url": "https://en.wikipedia.org/wiki/YouTube",
-    "fact": "The original idea for YouTube was a video version of an online dating service influenced by the website Hot or Not.",
-    "source_sentence": "Hurley and Chen said that the original idea for YouTube was a video version of an online dating service and had been influenced by the website Hot or Not.",
-    "status": "pending",
-    "model": "gemini-3.8-flash",
-    "generated_at": "2026-11-28T22:16:06.464429+00:00"
-  },
-  {
-    "id": "youtube-2",
-    "title": "YouTube",
-    "url": "https://en.wikipedia.org/wiki/YouTube",
-    "fact": "YouTube's founders posted on Craigslist offering attractive women a $100 reward to upload videos of themselves to the site.",
-    "source_sentence": "They created posts on Craigslist asking attractive women to upload videos of themselves to YouTube in exchange for a $100 reward.",
-    "status": "pending",
-    "model": "gemini-3.8-flash",
-    "generated_at": "2026-11-28T22:16:06.468678+00:00"
-  },
-  {
     "id": "youtube-3",
     "title": "YouTube",
     "url": "https://en.wikipedia.org/wiki/YouTube",
@@ -828,16 +718,6 @@
     "status": "pending",
     "model": "gemini-3.8-flash",
     "generated_at": "2026-11-28T22:16:06.512208+00:00"
-  },
-  {
-    "id": "georgia-country-2",
-    "title": "Georgia (country)",
-    "url": "https://en.wikipedia.org/wiki/Georgia_(country)",
-    "fact": "In 2018, Georgia became the second country in the world, and the first former socialist state, to legalize cannabis.",
-    "source_sentence": "In 2018, Georgia became the second country to legalize cannabis, and the first former socialist state to do so.",
-    "status": "pending",
-    "model": "gemini-3.8-flash",
-    "generated_at": "2026-11-28T22:16:06.515813+00:00"
   },
   {
     "id": "tunisia-1",
@@ -980,16 +860,6 @@
     "generated_at": "2026-11-28T22:16:06.561237+00:00"
   },
   {
-    "id": "gypsy-rose-blanchard-1",
-    "title": "Gypsy-Rose Blanchard",
-    "url": "https://en.wikipedia.org/wiki/Gypsy-Rose_Blanchard",
-    "fact": "In June 2011, Gypsy-Rose Blanchard attempted to escape by shooting her mother ten times with a BB gun that Gypsy-Rose believed was a real firearm.",
-    "source_sentence": "In June 2011, Blanchard attempted another escape by shooting her mother ten times with a BB gun, which she initially believed was a real firearm.",
-    "status": "pending",
-    "model": "gemini-3.8-flash",
-    "generated_at": "2026-11-28T22:16:06.562429+00:00"
-  },
-  {
     "id": "costa-rica-1",
     "title": "Costa Rica",
     "url": "https://en.wikipedia.org/wiki/Costa_Rica",
@@ -1050,16 +920,6 @@
     "generated_at": "2026-11-28T22:17:56.189083+00:00"
   },
   {
-    "id": "italy-2",
-    "title": "Italy",
-    "url": "https://en.wikipedia.org/wiki/Italy",
-    "fact": "Some scholars suggest that the totemic animal of the ancient Italói tribe was the calf.",
-    "source_sentence": "Originally thought to be named Vituli, some scholars suggest their totemic animal to be the calf (Latin: vitulus; Umbrian: vitlo; Oscan: Víteliú).",
-    "status": "pending",
-    "model": "gemini-3.8-flash",
-    "generated_at": "2026-11-28T22:17:56.194216+00:00"
-  },
-  {
     "id": "samoa-1",
     "title": "Samoa",
     "url": "https://en.wikipedia.org/wiki/Samoa",
@@ -1100,16 +960,6 @@
     "generated_at": "2026-11-28T22:17:56.206798+00:00"
   },
   {
-    "id": "andrew-jackson-2",
-    "title": "Andrew Jackson",
-    "url": "https://en.wikipedia.org/wiki/Andrew_Jackson",
-    "fact": "As a young prisoner during the Revolutionary War, Andrew Jackson received permanent scars on his head and left hand after refusing a British officer's demand to polish boots.",
-    "source_sentence": "Andrew refused, and the officer slashed him with a sword, leaving him with scars on his left hand and head.",
-    "status": "pending",
-    "model": "gemini-3.8-flash",
-    "generated_at": "2026-11-28T22:17:56.209803+00:00"
-  },
-  {
     "id": "chile-1",
     "title": "Chile",
     "url": "https://en.wikipedia.org/wiki/Chile",
@@ -1128,16 +978,6 @@
     "status": "pending",
     "model": "gemini-3.8-flash",
     "generated_at": "2026-11-28T22:17:56.218389+00:00"
-  },
-  {
-    "id": "saint-vincent-and-the-grenadines-1",
-    "title": "Saint Vincent and the Grenadines",
-    "url": "https://en.wikipedia.org/wiki/Saint_Vincent_and_the_Grenadines",
-    "fact": "Before Spanish arrival, the indigenous Kalinago called Saint Vincent \"Youloumain\" in honor of Youlouca, their spirit of the rainbows.",
-    "source_sentence": "Before the arrival of the Spaniards, the Kalinago natives who inhabited the island of St. Vincent called it Youloumain, in honour of Youlouca, the spirit of the rainbows, whom they believed inhabited the island.",
-    "status": "pending",
-    "model": "gemini-3.8-flash",
-    "generated_at": "2026-11-28T22:17:56.219646+00:00"
   },
   {
     "id": "croatia-1",
@@ -1238,16 +1078,6 @@
     "status": "pending",
     "model": "gemini-3.8-flash",
     "generated_at": "2026-11-28T22:17:56.243737+00:00"
-  },
-  {
-    "id": "arkansas-1",
-    "title": "Arkansas",
-    "url": "https://en.wikipedia.org/wiki/Arkansas",
-    "fact": "In 1881, the Arkansas state legislature officially resolved that the pronunciation of Arkansas must feature a silent final \"s\".",
-    "source_sentence": "In 1881, the state legislature defined the official pronunciation of Arkansas as having the final \"s\" be silent (as it would be in French).",
-    "status": "pending",
-    "model": "gemini-3.8-flash",
-    "generated_at": "2026-11-28T22:17:56.248269+00:00"
   },
   {
     "id": "eswatini-1",
