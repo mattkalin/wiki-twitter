@@ -237,19 +237,19 @@ class FallbackTests(unittest.TestCase):
         self.assertEqual(self.calls, [("A", gr.GEMINI_PRIMARY_ATTEMPTS)])
 
     def test_quota_on_primary_falls_back(self):
-        self._fake([gr.QuotaExhausted("quota"), "from-B"])
+        self._fake([gr.GeminiGaveUp("quota"), "from-B"])
         text, model = gr.call_gemini_with_fallback(None, "A", "B", "k", "p", self.raw, 0)
         self.assertEqual((text, model), ("from-B", "B"))
         self.assertEqual(self.calls[1], ("B", gr.GEMINI_FALLBACK_ATTEMPTS))
 
     def test_fallback_failure_stops_run(self):
-        self._fake([gr.QuotaExhausted("a"), gr.QuotaExhausted("b")])
-        with self.assertRaises(gr.QuotaExhausted):
+        self._fake([gr.GeminiGaveUp("a"), gr.GeminiGaveUp("b")])
+        with self.assertRaises(gr.GeminiGaveUp):
             gr.call_gemini_with_fallback(None, "A", "B", "k", "p", self.raw, 0)
 
     def test_no_fallback_configured_reraises(self):
-        self._fake([gr.QuotaExhausted("a")])
-        with self.assertRaises(gr.QuotaExhausted):
+        self._fake([gr.GeminiGaveUp("a")])
+        with self.assertRaises(gr.GeminiGaveUp):
             gr.call_gemini_with_fallback(None, "A", "", "k", "p", self.raw, 0)
         self.assertEqual(len(self.calls), 1)
 
@@ -374,7 +374,7 @@ class CallGeminiLoggingTests(unittest.TestCase):
                 result = gr.call_gemini_with_fallback(session, primary, fallback, "SECRET-KEY",
                                                       prompt, self.raw, 0)
                 exc = None
-            except gr.QuotaExhausted as e:
+            except gr.GeminiGaveUp as e:
                 result, exc = None, e
         return result, exc, out.getvalue(), err.getvalue()
 
@@ -424,13 +424,13 @@ class CallGeminiLoggingTests(unittest.TestCase):
         sess = _ScriptedSession([_Resp(429, "quota PerDay"),
                                  _Resp(404, "model retired")])
         _, exc, _, _ = self._run(sess)
-        self.assertIsInstance(exc, gr.QuotaExhausted)
+        self.assertIsInstance(exc, gr.GeminiGaveUp)
         self.assertIn("fallback B failed: Gemini HTTP 404", str(exc))
         self.assertIn("primary A:", str(exc))
 
     def test_daily_quota_skips_retries(self):
         sess = _ScriptedSession([_Resp(429, "PerDayQuotaExceeded")])
-        with self.assertRaisesRegex(gr.QuotaExhausted, "daily quota hit"):
+        with self.assertRaisesRegex(gr.GeminiGaveUp, "daily quota hit"):
             gr.call_gemini(sess, "A", "k", "p", self.raw, 0, retries=2)
         self.assertEqual(sess.sent, 1)  # no retry, no wait on a per-day limit
 
@@ -493,6 +493,292 @@ class FetchBodiesProgressTests(unittest.TestCase):
         rows = [json.loads(l) for l in (self.raw / "skips.jsonl").read_text().splitlines()]
         self.assertEqual(rows[-1]["reason"], "page missing")
         self.assertEqual(rows[-1]["requested_title"], "Gone")
+
+
+class _CountingWiki(_FakeWiki):
+    def __init__(self, pages):
+        super().__init__(pages)
+        self.requests = 0
+
+    def get(self, url, params=None, retries=5):
+        self.requests += 1
+        return super().get(url, params, retries)
+
+
+class ArticleCacheTests(unittest.TestCase):
+    def setUp(self):
+        self.raw = Path(tempfile.mkdtemp())
+        self.pages = {"Alpha": {"title": "Alpha", "pageid": 1, "ns": 0, "extract": "x" * 50},
+                      "Gone": {"title": "Gone", "missing": True, "ns": 0}}
+
+    def _fetch(self, client, titles=("Alpha", "Gone"), use_cache=True):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            bodies, skips = gr.fetch_bodies(client, list(titles), self.raw,
+                                            {t: "animals" for t in titles}, use_cache=use_cache)
+        return bodies, skips, out.getvalue()
+
+    def test_first_run_writes_cache_file_with_header(self):
+        self._fetch(_CountingWiki(self.pages))
+        path = gr.article_cache_path(self.raw, "Alpha")
+        self.assertTrue(path.exists())
+        text = path.read_text(encoding="utf-8")
+        self.assertTrue(text.startswith("TITLE: Alpha\nREQUESTED: Alpha\nFETCHED: "))
+        self.assertIn("\n---\n" + "x" * 50, text)
+
+    def test_missing_page_is_not_cached(self):
+        self._fetch(_CountingWiki(self.pages))
+        self.assertFalse(gr.article_cache_path(self.raw, "Gone").exists())
+
+    def test_second_run_uses_cache_and_makes_no_request(self):
+        self._fetch(_CountingWiki(self.pages), titles=("Alpha",))
+        client = _CountingWiki(self.pages)
+        bodies, _, out = self._fetch(client, titles=("Alpha",))
+        self.assertEqual(client.requests, 0)
+        self.assertIn("cached: 50 chars (no request)", out)
+        self.assertEqual(bodies["Alpha"]["text"], "x" * 50)
+        self.assertEqual(bodies["Alpha"]["category"], "animals")
+
+    def test_refetch_ignores_cache(self):
+        self._fetch(_CountingWiki(self.pages), titles=("Alpha",))
+        client = _CountingWiki(self.pages)
+        self._fetch(client, titles=("Alpha",), use_cache=False)
+        self.assertEqual(client.requests, 1)
+
+    def test_cache_hit_is_logged(self):
+        self._fetch(_CountingWiki(self.pages), titles=("Alpha",))
+        self._fetch(_CountingWiki(self.pages), titles=("Alpha",))
+        events = [json.loads(l)["event"] for l in (self.raw / "api-log.jsonl").read_text().splitlines()]
+        self.assertIn("wiki_cache_hit", events)
+
+    def test_load_returns_none_for_corrupt_or_missing_cache(self):
+        self.assertIsNone(gr.load_cached_article(self.raw, "Nope"))
+        path = gr.article_cache_path(self.raw, "Broken")
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text("no header here", encoding="utf-8")
+        self.assertIsNone(gr.load_cached_article(self.raw, "Broken"))
+
+    def test_titles_that_slugify_alike_get_separate_files(self):
+        self.assertNotEqual(gr.article_cache_path(self.raw, "Foo Bar"),
+                            gr.article_cache_path(self.raw, "Foo-Bar"))
+
+    def test_body_containing_separator_round_trips(self):
+        text = "para one\n---\npara two"
+        gr.save_cached_article(self.raw, "Alpha", "Alpha", text)
+        self.assertEqual(gr.load_cached_article(self.raw, "Alpha"), ("Alpha", text))
+
+
+class GeminiErrorCauseTests(unittest.TestCase):
+    def setUp(self):
+        self.raw = Path(tempfile.mkdtemp())
+        self._saved = (gr.GEMINI_RETRY_BASE_S, gr.GEMINI_HEARTBEAT_S)
+        gr.GEMINI_RETRY_BASE_S, gr.GEMINI_HEARTBEAT_S = 0, 0.05
+
+    def tearDown(self):
+        gr.GEMINI_RETRY_BASE_S, gr.GEMINI_HEARTBEAT_S = self._saved
+
+    def _gave_up_message(self, script, retries=2):
+        sess = _ScriptedSession(script)
+        with contextlib.redirect_stdout(io.StringIO()):
+            with self.assertRaises(gr.GeminiGaveUp) as cm:
+                gr.call_gemini(sess, "A", "k", "p" * 40, self.raw, 0, retries=retries)
+        return str(cm.exception)
+
+    def test_503_only_is_described_as_overload_not_quota(self):
+        msg = self._gave_up_message([_Resp(503), _Resp(503)])
+        self.assertIn("503 means the Gemini server was overloaded", msg)
+        self.assertIn("not a quota problem", msg)
+        self.assertNotIn("quota limit reached", msg)
+        self.assertNotIn("429", msg)
+
+    def test_429_is_described_as_rate_or_quota_limit(self):
+        msg = self._gave_up_message([_Resp(429, "rate limit")], retries=1)
+        self.assertIn("429 means a rate or quota limit was hit", msg)
+        self.assertNotIn("503 means", msg)
+
+    def test_timeout_is_described_as_no_response(self):
+        msg = self._gave_up_message([requests.exceptions.ReadTimeout("t")], retries=1)
+        self.assertIn("ReadTimeout means no response within the client timeout", msg)
+
+    def test_mixed_failures_get_one_cause_line_per_kind(self):
+        msg = self._gave_up_message([_Resp(503), requests.exceptions.ReadTimeout("t")])
+        self.assertIn("503 means", msg)
+        self.assertIn("ReadTimeout means", msg)
+
+    def test_failed_attempts_logged_with_prompt_chars(self):
+        self._gave_up_message([_Resp(503), _Resp(503)])
+        rows = [json.loads(l) for l in (self.raw / "api-log.jsonl").read_text().splitlines()]
+        failures = [r for r in rows if r["event"] == "gemini_attempt"]
+        self.assertEqual(len(failures), 2)
+        self.assertTrue(all(r["prompt_chars"] == 40 for r in failures))
+
+
+class ParseGeminiErrorTests(unittest.TestCase):
+    def test_structured_body_parsed(self):
+        body = json.dumps({"error": {"code": 503, "status": "UNAVAILABLE",
+                                     "message": "This model is currently  experiencing\nhigh demand."}})
+        self.assertEqual(gr.parse_gemini_error(body),
+                         {"code": 503, "status": "UNAVAILABLE",
+                          "message": "This model is currently experiencing high demand."})
+
+    def test_detail_reasons_kept(self):
+        body = json.dumps({"error": {"code": 429, "status": "RESOURCE_EXHAUSTED", "message": "x",
+                                     "details": [{"@type": "Quota", "reason": "PER_DAY"}]}})
+        self.assertEqual(gr.parse_gemini_error(body)["reasons"], ["PER_DAY"])
+
+    def test_non_json_body_falls_back_to_raw_text(self):
+        self.assertEqual(gr.parse_gemini_error("<html>\nBad Gateway</html>"),
+                         {"message": "<html> Bad Gateway</html>"})
+
+    def test_json_without_error_object_falls_back(self):
+        self.assertEqual(gr.parse_gemini_error("[1, 2]"), {"message": "[1, 2]"})
+        self.assertEqual(gr.parse_gemini_error('{"error": "plain string"}'),
+                         {"message": '{"error": "plain string"}'})
+
+
+class GeminiLogFormatTests(unittest.TestCase):
+    def setUp(self):
+        self.raw = Path(tempfile.mkdtemp())
+        self._saved = (gr.GEMINI_RETRY_BASE_S, gr.GEMINI_HEARTBEAT_S)
+        gr.GEMINI_RETRY_BASE_S, gr.GEMINI_HEARTBEAT_S = 0, 0.05
+
+    def tearDown(self):
+        gr.GEMINI_RETRY_BASE_S, gr.GEMINI_HEARTBEAT_S = self._saved
+
+    def _api_rows(self):
+        return [json.loads(l) for l in (self.raw / "api-log.jsonl").read_text().splitlines()]
+
+    def test_http_failure_logged_with_parsed_fields_not_escaped_json(self):
+        body = json.dumps({"error": {"code": 503, "status": "UNAVAILABLE",
+                                     "message": "High demand. Try again later."}})
+        sess = _ScriptedSession([_Resp(503, body)])
+        with contextlib.redirect_stdout(io.StringIO()):
+            with self.assertRaises(gr.GeminiGaveUp):
+                gr.call_gemini(sess, "A", "k", "p", self.raw, 0, retries=1)
+        row = [r for r in self._api_rows() if r["event"] == "gemini_attempt"][0]
+        self.assertEqual(row["gemini_status"], "UNAVAILABLE")
+        self.assertEqual(row["gemini_message"], "High demand. Try again later.")
+        self.assertEqual(row["http_status"], 503)
+        self.assertNotIn("error", row)
+        self.assertNotIn("\\n", (self.raw / "api-log.jsonl").read_text())
+
+    def test_daily_quota_detected_from_detail_reason(self):
+        body = json.dumps({"error": {"code": 429, "status": "RESOURCE_EXHAUSTED",
+                                     "message": "You exceeded your current quota.",
+                                     "details": [{"reason": "GenerateRequestsPerDayPerProject"}]}})
+        sess = _ScriptedSession([_Resp(429, body)])
+        with contextlib.redirect_stdout(io.StringIO()):
+            with self.assertRaisesRegex(gr.GeminiGaveUp, "daily quota hit"):
+                gr.call_gemini(sess, "A", "k", "p", self.raw, 0, retries=3)
+        self.assertEqual(sess.sent, 1)
+
+
+class DefaultModelTests(unittest.TestCase):
+    def test_3_6_is_main_and_3_8_is_fallback(self):
+        self.assertEqual(gr.DEFAULT_MODEL, "gemini-3.6-flash")
+        self.assertEqual(gr.DEFAULT_FALLBACK_MODEL, "gemini-3.8-flash")
+
+
+class _CategoryWiki:
+    """Fake MediaWiki: categorymembers from a dict, honouring ns and continuation-free output."""
+    def __init__(self, tree):
+        self.tree = tree          # {category: (pages, subcats)}
+        self.requests = []
+
+    def get(self, url, params=None, retries=5):
+        cat = params["cmtitle"]
+        self.requests.append(cat)
+        pages, subs = self.tree.get(cat, ([], []))
+        members = [{"ns": 0, "title": p} for p in pages] + [{"ns": 14, "title": s} for s in subs]
+        return {"query": {"categorymembers": members}}
+
+
+TREE = {
+    "Category:A": (["P1"], ["Category:B", "Category:C"]),
+    "Category:B": (["P2", "P1"], ["Category:D"]),
+    "Category:C": (["P3"], ["Category:D"]),
+    "Category:D": (["P4"], ["Category:A"]),   # cycle back to the root
+}
+
+
+class CategoryTreeTests(unittest.TestCase):
+    def setUp(self):
+        self.raw = Path(tempfile.mkdtemp())
+
+    def _walk(self, roots, max_depth=None):
+        client = _CategoryWiki(TREE)
+        with contextlib.redirect_stdout(io.StringIO()):
+            found, n = gr.fetch_category_tree(client, roots, self.raw, max_depth=max_depth)
+        return found, n, client
+
+    def test_walks_all_subcategories_once(self):
+        found, n, client = self._walk(["Category:A"])
+        self.assertEqual(n, 4)
+        self.assertEqual(sorted(found), ["P1", "P2", "P3", "P4"])
+        self.assertEqual(len(client.requests), 4)      # D is read once, not twice
+
+    def test_page_attributed_to_first_category_found(self):
+        found, _, _ = self._walk(["Category:A"])
+        self.assertEqual(found["P1"], "Category:A")    # in A, and also in B; A is first
+        self.assertEqual(found["P2"], "Category:B")
+
+    def test_max_depth_zero_reads_only_roots(self):
+        found, n, _ = self._walk(["Category:A"], max_depth=0)
+        self.assertEqual((n, sorted(found)), (1, ["P1"]))
+
+    def test_max_depth_one_reads_direct_children(self):
+        found, n, _ = self._walk(["Category:A"], max_depth=1)
+        self.assertEqual(n, 3)
+        self.assertNotIn("P4", found)                  # P4 is under D, two levels down
+
+    def test_each_walked_category_is_logged(self):
+        self._walk(["Category:A"])
+        rows = [json.loads(l) for l in (self.raw / "api-log.jsonl").read_text().splitlines()]
+        walked = [r["category"] for r in rows if r["event"] == "category_walk"]
+        self.assertEqual(sorted(walked), ["Category:A", "Category:B", "Category:C", "Category:D"])
+
+
+class FactCategorySelectionTests(unittest.TestCase):
+    def setUp(self):
+        self.raw = Path(tempfile.mkdtemp())
+        self._saved = gr.CATEGORY_SOURCES["history"]
+        gr.CATEGORY_SOURCES["history"] = ["Category:A"]    # use the fake tree for 'history'
+
+    def tearDown(self):
+        gr.CATEGORY_SOURCES["history"] = self._saved
+
+    def _args(self, **kw):
+        class A: pass
+        a = A()
+        a.titles = a.category = a.pageviews_month = None
+        a.fact_category, a.depth, a.limit = "history", None, None
+        a.raw_dir = str(self.raw)
+        for k, v in kw.items():
+            setattr(a, k, v)
+        return a
+
+    def test_fact_category_alone_selects_whole_tree_with_no_limit(self):
+        args = self._args()
+        with contextlib.redirect_stdout(io.StringIO()):
+            selected = gr.pick_titles(args, _CategoryWiki(TREE), self.raw)
+        self.assertEqual(sorted(selected), ["P1", "P2", "P3", "P4"])
+        self.assertEqual(set(selected.values()), {"history"})
+
+    def test_depth_passed_through(self):
+        with contextlib.redirect_stdout(io.StringIO()):
+            selected = gr.pick_titles(self._args(depth=0), _CategoryWiki(TREE), self.raw)
+        self.assertEqual(sorted(selected), ["P1"])
+
+    def test_explicit_limit_still_caps(self):
+        with contextlib.redirect_stdout(io.StringIO()):
+            selected = gr.pick_titles(self._args(limit=2), _CategoryWiki(TREE), self.raw)
+        self.assertEqual(len(selected), 2)
+
+    def test_history_maps_to_both_france_categories(self):
+        # Restore the real table entry and check the names the request will use.
+        gr.CATEGORY_SOURCES["history"] = self._saved
+        self.assertEqual(gr.CATEGORY_SOURCES["history"],
+                         ["Category:Early modern history of France", "Category:Modern history of France"])
 
 
 if __name__ == "__main__":

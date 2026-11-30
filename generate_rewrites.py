@@ -26,13 +26,14 @@ Re-running `generate` is safe: titles already processed are skipped.
 """
 import argparse
 import datetime as dt
+import hashlib
 import json
 import os
 import re
 import sys
 import threading
 import time
-from collections import Counter
+from collections import Counter, deque
 from pathlib import Path
 
 import requests
@@ -44,10 +45,10 @@ from generate_facts import (ARTICLE_URL, MEDIAWIKI_URL, WikiClient,
 GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
 # Model name is a default, not a verified free-tier choice. Check Google's current
 # model list and free-tier RPM/RPD limits before a real run, and override with --model.
-DEFAULT_MODEL = "gemini-3.8-flash"
+DEFAULT_MODEL = "gemini-3.6-flash"
 GEMINI_TIMEOUT = 300  # seconds per request; a batch of 10 can be slow
 
-DEFAULT_BATCH_SIZE = 40  # articles per Gemini request; watch raw/api-log.jsonl for truncation
+DEFAULT_BATCH_SIZE = 25  # articles per Gemini request; watch raw/api-log.jsonl for truncation
 EXTRACT_CHARS = 6000
 FACTS_PER_ARTICLE = 3
 MIN_FACT_CHARS = 30
@@ -70,10 +71,10 @@ CATEGORY_SOURCES = {
     "european-capitals": ["Category:Capital cities in Europe"],
     "us-cities": ["Category:Cities in the United States"],
     "us-states": ["Category:States of the United States"],
-    "european-monarchs": ["Category:English monarchs", "Category:Monarchs of the United Kingdom", 
-                          "Category:Monarchs of Great Britain",
-                          "Category:French monarchs",
-                          "Category:Spanish monarchs", "Category:Monarchy of Spain"],
+    "european-monarchs": ["Category:English monarchs", "Category:French monarchs",
+                          "Category:Spanish monarchs", "Category:Monarchs of the United Kingdom", 
+                          "Category:Monarchs of Great Britain"],
+    "history": ["Category:Early modern history of France", "Category:Modern history of France"],
     "popes": ["Category:Popes"],
     "roman-emperors": ["Category:Roman emperors"],
     "fruits": ["Category:Fruit", "Category:Edible fruits"],
@@ -111,7 +112,7 @@ Rules:
 """ % FACTS_PER_ARTICLE
 
 
-class QuotaExhausted(Exception):
+class GeminiGaveUp(Exception):
     pass
 
 
@@ -226,18 +227,56 @@ def verify_fact(fact, source_sentence, article_text):
     return None
 
 
+def article_cache_path(raw_dir: Path, title: str) -> Path:
+    """One .txt per requested title. The hash keeps titles that slugify the same apart."""
+    digest = hashlib.sha1(title.encode("utf-8")).hexdigest()[:8]
+    return raw_dir / "articles" / f"{slugify(title)}-{digest}.txt"
+
+
+def save_cached_article(raw_dir: Path, title: str, name: str, text: str):
+    """Header lines, a '---' separator, then the plain article text."""
+    path = article_cache_path(raw_dir, title)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fetched = dt.datetime.now(dt.timezone.utc).isoformat()
+    body = (f"TITLE: {name}\nREQUESTED: {title}\nFETCHED: {fetched}\n---\n{text}")
+    tmp = path.with_suffix(".txt.tmp")
+    tmp.write_text(body, encoding="utf-8")
+    tmp.replace(path)
+
+
+def load_cached_article(raw_dir: Path, title: str):
+    """Returns (name, text) or None if there is no usable cache file."""
+    path = article_cache_path(raw_dir, title)
+    if not path.exists():
+        return None
+    head, sep, text = path.read_text(encoding="utf-8").partition("\n---\n")
+    name = next((ln[len("TITLE: "):] for ln in head.splitlines() if ln.startswith("TITLE: ")), None)
+    if not sep or not name:
+        return None
+    return name, text
+
+
 # ---------- Wikipedia body text ----------
 
-def fetch_bodies(client, titles, raw_dir: Path, categories: dict):
+def fetch_bodies(client, titles, raw_dir: Path, categories: dict, use_cache: bool = True):
     """One title per request. Full-article extracts (no exintro) return only one
     extract per request; with several titles the rest come back empty.
     Every request and every skip is logged with enough detail to diagnose it.
     categories maps each requested title to its category; redirects can change
-    the returned page title, so the lookup uses the requested title."""
+    the returned page title, so the lookup uses the requested title.
+    Successful extracts are cached in raw/articles/; with use_cache, a cached title
+    makes no request at all. Missing and disambiguation pages are not cached."""
     bodies, skips, raw = {}, [], []
     api_log = raw_dir / API_LOG_NAME
     for i, title in enumerate(titles, 1):
         print(f"  [{i}/{len(titles)}] Wikipedia: {title}", flush=True)
+        cached = load_cached_article(raw_dir, title) if use_cache else None
+        if cached:
+            name, text = cached
+            print(f"      cached: {len(text):,} chars (no request)", flush=True)
+            append_jsonl(api_log, {"event": "wiki_cache_hit", "title": title, "chars": len(text)})
+            bodies[name] = {"title": name, "text": text, "category": categories[title]}
+            continue
         params = {
             "action": "query",
             "prop": "extracts|pageprops",
@@ -281,6 +320,7 @@ def fetch_bodies(client, titles, raw_dir: Path, categories: dict):
                 print(f"      ok in {elapsed:.1f}s: {len(extract):,} chars", flush=True)
                 bodies[name] = {"title": name, "text": extract,
                                 "category": categories[title]}
+                save_cached_article(raw_dir, title, name, extract)
                 continue
             print(f"      skipped: {reason}", flush=True)
             skips.append((name, reason))
@@ -318,11 +358,22 @@ def build_prompt(batch):
 
 GEMINI_MAX_ATTEMPTS = 3       # per batch; each attempt may count against the daily quota
 GEMINI_RETRY_BASE_S = 60     # first wait after a 429/500/503; doubles on each retry
-# gemini-3.7-flash is deprecated and silently routed to 3.8, so it is not a real fallback.
-DEFAULT_FALLBACK_MODEL = "gemini-3.6-flash"  # used once per batch if the main model fails
+# gemini-3.7-flash is routed to 3.8, so it is not a separate fallback.
+# 3.6 was the faster model in the logs, so it is the main model; 3.8 is the fallback.
+DEFAULT_FALLBACK_MODEL = "gemini-3.8-flash"  # used once per batch if the main model fails
 GEMINI_PRIMARY_ATTEMPTS = 2   # main model: first try + one retry
 GEMINI_FALLBACK_ATTEMPTS = 1  # fallback model: one try. Max 3 requests per batch.
 
+
+# What each failure kind means. Used in the final error so the message says the actual cause.
+GEMINI_CAUSES = {
+    "503": "503 means the Gemini server was overloaded or temporarily unavailable. "
+           "This is not a quota problem.",
+    "429": "429 means a rate or quota limit was hit (see ai.dev/usage).",
+    "500": "500 means an internal error on Google's side.",
+    "ReadTimeout": "ReadTimeout means no response within the client timeout; "
+                   "the request may have stalled, or the prompt may be too large to finish in time.",
+}
 
 GEMINI_HEARTBEAT_S = 30  # progress line this often while a request or a retry wait is open
 
@@ -373,6 +424,24 @@ def _retry_after_seconds(r, default):
         return default
 
 
+def parse_gemini_error(text: str) -> dict:
+    """Pull code, status, message and detail reasons out of a Gemini error body.
+    Falls back to the trimmed raw text when the body is not the usual JSON shape."""
+    try:
+        err = json.loads(text)["error"]
+        if not isinstance(err, dict):
+            raise TypeError("error is not an object")
+    except (ValueError, KeyError, TypeError):
+        return {"message": " ".join(text.split())[:300]}
+    out = {"code": err.get("code"), "status": err.get("status"),
+           "message": " ".join(str(err.get("message", "")).split())[:300]}
+    reasons = [d["reason"] for d in (err.get("details") or [])
+               if isinstance(d, dict) and "reason" in d]
+    if reasons:
+        out["reasons"] = reasons
+    return out
+
+
 def call_gemini(session, model, api_key, prompt, raw_dir: Path, batch_no,
                 retries=GEMINI_MAX_ATTEMPTS):
     body = {
@@ -382,6 +451,7 @@ def call_gemini(session, model, api_key, prompt, raw_dir: Path, batch_no,
     url = GEMINI_URL.format(model=model)
     api_log = raw_dir / API_LOG_NAME
     history = []  # one entry per attempt, included in the final error message
+    kinds = set()  # failure kinds seen, e.g. "503", "ReadTimeout"; picks the cause text
     for attempt in range(retries):
         n = attempt + 1
         last = n == retries
@@ -394,8 +464,10 @@ def call_gemini(session, model, api_key, prompt, raw_dir: Path, batch_no,
             kind = type(exc).__name__
             wait = GEMINI_RETRY_BASE_S * 2 ** attempt
             history.append(f"attempt {n}: {kind} after {elapsed:.0f}s")
+            kinds.add(kind)
             append_jsonl(api_log, {"event": "gemini_attempt", "batch": batch_no,
                                    "attempt": n, "model": model,
+                                   "prompt_chars": len(prompt),
                                    "elapsed_s": round(elapsed, 2),
                                    "error": f"{kind}: {exc}"[:300],
                                    "retry_wait_s": wait})
@@ -422,14 +494,21 @@ def call_gemini(session, model, api_key, prompt, raw_dir: Path, batch_no,
             print(f"  [{model}] attempt {n} OK in {elapsed:.1f}s: {len(text):,} chars, "
                   f"finish={cand.get('finishReason')}", flush=True)
             return text
-        msg = r.text[:500]
+        err = parse_gemini_error(r.text)
+        msg = err["message"]
         history.append(f"attempt {n}: HTTP {r.status_code} after {elapsed:.0f}s")
+        kinds.add(str(r.status_code))
         append_jsonl(api_log, {"event": "gemini_attempt", "batch": batch_no,
                                "attempt": n, "model": model,
-                               "http_status": r.status_code, "elapsed_s": round(elapsed, 2),
-                               "error": msg[:300]})
-        if r.status_code == 429 and re.search(r"PerDay|per.?day|daily", msg, re.I):
-            raise QuotaExhausted(f"daily quota hit: {msg}")
+                               "prompt_chars": len(prompt),
+                               "http_status": r.status_code,
+                               "gemini_status": err.get("status"),
+                               "gemini_message": msg,
+                               "gemini_reasons": err.get("reasons"),
+                               "elapsed_s": round(elapsed, 2)})
+        daily_text = r.text + " " + " ".join(err.get("reasons", []))
+        if r.status_code == 429 and re.search(r"PerDay|per.?day|daily", daily_text, re.I):
+            raise GeminiGaveUp(f"daily quota hit: {msg}")
         if r.status_code in (429, 500, 503):
             wait = _retry_after_seconds(r, GEMINI_RETRY_BASE_S * 2 ** attempt)
             if last:
@@ -441,9 +520,9 @@ def call_gemini(session, model, api_key, prompt, raw_dir: Path, batch_no,
                 _sleep_with_countdown(wait, model)
             continue
         raise RuntimeError(f"Gemini HTTP {r.status_code}: {msg}")
-    raise QuotaExhausted(f"gave up after {retries} attempt{'s' if retries != 1 else ''} on {model} "
-                         f"({'; '.join(history)}). Gemini overloaded or quota limit reached; "
-                         f"check ai.dev/usage before retrying")
+    causes = " ".join(GEMINI_CAUSES.get(k, f"{k} is a request failure.") for k in sorted(kinds))
+    raise GeminiGaveUp(f"gave up after {retries} attempt{'s' if retries != 1 else ''} on {model} "
+                       f"({'; '.join(history)}). {causes}".rstrip())
 
 
 def call_gemini_with_fallback(session, primary, fallback, api_key, prompt, raw_dir: Path,
@@ -454,7 +533,7 @@ def call_gemini_with_fallback(session, primary, fallback, api_key, prompt, raw_d
     try:
         return (call_gemini(session, primary, api_key, prompt, raw_dir, batch_no,
                             retries=GEMINI_PRIMARY_ATTEMPTS), primary)
-    except QuotaExhausted as exc:
+    except GeminiGaveUp as exc:
         if not fallback or fallback == primary:
             raise
         primary_err = exc
@@ -464,10 +543,10 @@ def call_gemini_with_fallback(session, primary, fallback, api_key, prompt, raw_d
         text = call_gemini(session, fallback, api_key, prompt, raw_dir, batch_no,
                            retries=GEMINI_FALLBACK_ATTEMPTS)
     except RuntimeError as exc:  # e.g. HTTP 404: model retired or not available to this key
-        raise QuotaExhausted(f"fallback {fallback} failed: {exc}; "
+        raise GeminiGaveUp(f"fallback {fallback} failed: {exc}; "
                              f"primary {primary}: {primary_err}") from None
-    except QuotaExhausted as exc:
-        raise QuotaExhausted(f"fallback {fallback} also failed: {exc}; "
+    except GeminiGaveUp as exc:
+        raise GeminiGaveUp(f"fallback {fallback} also failed: {exc}; "
                              f"primary {primary}: {primary_err}") from None
     return text, fallback
 
@@ -504,6 +583,50 @@ def fetch_direct_categories(client, titles):
     return out
 
 
+def fetch_category_members(client, category):
+    """(page titles, subcategory titles) directly inside one category."""
+    pages, subcats, cont = [], [], {}
+    while True:
+        params = {"action": "query", "list": "categorymembers", "cmtitle": category,
+                  "cmtype": "page|subcat", "cmlimit": 500, "maxlag": 5,
+                  "format": "json", "formatversion": 2, **cont}
+        data = client.get(MEDIAWIKI_URL, params)
+        for m in data.get("query", {}).get("categorymembers", []):
+            if m.get("ns") == 14:      # Category namespace
+                subcats.append(m["title"])
+            elif m.get("ns") == 0:     # article namespace
+                pages.append(m["title"])
+        if "continue" not in data:
+            break
+        cont = data["continue"]
+    return pages, subcats
+
+
+def fetch_category_tree(client, roots, raw_dir: Path, max_depth=None):
+    """Pages in each root category and in all of its subcategories, breadth-first.
+    max_depth=None walks every level; 0 means only the roots themselves.
+    Each category is read once, even if it sits under several parents.
+    Returns ({title: first category it was found in}, number of categories read)."""
+    found, seen = {}, set()
+    queue = deque((c, 0) for c in roots)
+    while queue:
+        cat, depth = queue.popleft()
+        if cat in seen:
+            continue
+        seen.add(cat)
+        pages, subcats = fetch_category_members(client, cat)
+        print(f"  category {len(seen)}: {cat} ({len(pages)} pages, {len(subcats)} subcategories)",
+              flush=True)
+        append_jsonl(raw_dir / API_LOG_NAME, {"event": "category_walk", "category": cat,
+                                              "depth": depth, "pages": len(pages),
+                                              "subcategories": len(subcats)})
+        for title in pages:
+            found.setdefault(title, cat)
+        if max_depth is None or depth < max_depth:
+            queue.extend((s, depth + 1) for s in subcats if s not in seen)
+    return found, len(seen)
+
+
 # ---------- Commands ----------
 
 def pick_titles(args, client, raw_dir: Path):
@@ -515,11 +638,19 @@ def pick_titles(args, client, raw_dir: Path):
         cat = args.category if args.category.startswith("Category:") else "Category:" + args.category
         titles = fetch_category_titles(client, cat, raw_dir)
         pairs = [(t, args.fact_category) for t in titles]
-    else:
+    elif args.pageviews_month:
         year, month = map(int, args.pageviews_month.split("-"))
         articles = fetch_pageviews(client, year, month, raw_dir)
         titles, _ = select_pageviews_titles(articles, args.limit)
         pairs = [(t, args.fact_category) for t in titles]
+    else:
+        # No source flag: every page in the fact category's Wikipedia categories,
+        # including all their subcategories (see CATEGORY_SOURCES).
+        roots = CATEGORY_SOURCES[args.fact_category]
+        found, n_cats = fetch_category_tree(client, roots, raw_dir, max_depth=args.depth)
+        print(f"Read {n_cats} categories under {args.fact_category}: {len(found)} pages found.",
+              flush=True)
+        pairs = [(t, args.fact_category) for t in found]
 
     selected = {}
     for title, cat in pairs:
@@ -547,7 +678,14 @@ def cmd_generate(args):
     skips_path = raw_dir / "skips.jsonl"
     rejects_path = raw_dir / "rejections.jsonl"
 
-    if not args.titles:
+    has_source = args.titles or args.category or args.pageviews_month
+    if not has_source and not args.fact_category:
+        sys.exit("Give --fact-category (it selects the Wikipedia categories), or one of "
+                 "--titles, --category, --pageviews-month.")
+    if args.limit is None:
+        # Fact-category runs take every page unless --limit says otherwise; other sources keep 100.
+        args.limit = 100 if has_source else None
+    if not args.titles and args.fact_category:
         try:
             check_category(args.fact_category)
         except ValueError as exc:
@@ -574,7 +712,8 @@ def cmd_generate(args):
         return 0
 
     print(f"Fetching article text: {len(todo)} Wikipedia requests (one per title)...", flush=True)
-    bodies, skips = fetch_bodies(client, todo, raw_dir, selected)
+    bodies, skips = fetch_bodies(client, todo, raw_dir, selected,
+                                 use_cache=not args.refetch)
     print(f"Fetched: {len(bodies)} articles with text, {len(skips)} skipped.", flush=True)
     stats = Counter()
     for title, reason in skips:
@@ -665,7 +804,7 @@ def cmd_generate(args):
             stats["articles_processed"] += len(batch)
             write_json_atomic(review, candidates)
             write_json_atomic(processed_path, sorted(processed))
-    except QuotaExhausted as exc:
+    except GeminiGaveUp as exc:
         write_json_atomic(review, candidates)
         write_json_atomic(processed_path, sorted(processed))
         print(f"\nStopped: {exc}\nProgress saved. Rerun later to resume.", file=sys.stderr)
@@ -832,7 +971,7 @@ def main():
 
     g = sub.add_parser("generate", parents=[common])
     g.add_argument("--contact", default=os.environ.get("WIKI_CONTACT"))
-    src = g.add_mutually_exclusive_group(required=True)
+    src = g.add_mutually_exclusive_group(required=False)
     src.add_argument("--titles", help="file with 'Title<TAB>category' per line "
                                       "(a line with no tab uses --fact-category)")
     src.add_argument("--category", help="Wikipedia category, e.g. 'Category:Popes'; "
@@ -840,8 +979,14 @@ def main():
     src.add_argument("--pageviews-month", help="completed month, YYYY-MM; needs --fact-category")
     g.add_argument("--fact-category", choices=sorted(ALLOWED_CATEGORIES),
                    help="category for every title from --category, --pageviews-month, "
-                        "or a --titles line with no tab")
-    g.add_argument("--limit", type=int, default=10, help="max articles to process (default 10)")
+                        "or a --titles line with no tab. On its own (no source flag) it selects "
+                        "every page in that fact category's CATEGORY_SOURCES, subcategories included")
+    g.add_argument("--depth", type=int, default=None,
+                   help="fact-category runs only: subcategory levels to walk "
+                        "(default: all levels; 0 = only the listed categories)")
+    g.add_argument("--limit", type=int, default=None,
+                   help="max articles to process (default: 100 for --titles, --category, "
+                        "--pageviews-month; no limit for a fact-category run)")
     g.add_argument("--model", default=DEFAULT_MODEL)
     g.add_argument("--fallback-model", default=DEFAULT_FALLBACK_MODEL,
                    help="tried once per batch if --model fails (quota or 503). "
@@ -852,6 +997,8 @@ def main():
     g.add_argument("--llm-delay", type=float, default=13.0,
                    help="seconds between Gemini requests (default 13: free tier allows 5 RPM)")
     g.add_argument("--raw-dir", default="raw")
+    g.add_argument("--refetch", action="store_true",
+                   help="ignore raw/articles/ cache and fetch every article from Wikipedia again")
     g.set_defaults(func=cmd_generate)
 
     l = sub.add_parser("list", parents=[common])
