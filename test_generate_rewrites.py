@@ -708,7 +708,7 @@ class CategoryTreeTests(unittest.TestCase):
     def _walk(self, roots, max_depth=None):
         client = _CategoryWiki(TREE)
         with contextlib.redirect_stdout(io.StringIO()):
-            found, n = gr.fetch_category_tree(client, roots, self.raw, max_depth=max_depth)
+            found, n, _ = gr.fetch_category_tree(client, roots, self.raw, max_depth=max_depth)
         return found, n, client
 
     def test_walks_all_subcategories_once(self):
@@ -731,6 +731,23 @@ class CategoryTreeTests(unittest.TestCase):
         self.assertEqual(n, 3)
         self.assertNotIn("P4", found)                  # P4 is under D, two levels down
 
+    def test_category_cap_stops_walk_and_reports_truncation(self):
+        client = _CategoryWiki(TREE)
+        with contextlib.redirect_stdout(io.StringIO()):
+            found, n, truncated = gr.fetch_category_tree(client, ["Category:A"], self.raw,
+                                                         max_categories=2)
+        self.assertEqual(n, 2)                         # A and B only
+        self.assertEqual(sorted(found), ["P1", "P2"])
+        self.assertTrue(truncated)
+
+    def test_cap_not_reached_is_not_truncated(self):
+        client = _CategoryWiki(TREE)
+        with contextlib.redirect_stdout(io.StringIO()):
+            _, n, truncated = gr.fetch_category_tree(client, ["Category:A"], self.raw,
+                                                     max_categories=4)
+        self.assertEqual(n, 4)
+        self.assertFalse(truncated)
+
     def test_each_walked_category_is_logged(self):
         self._walk(["Category:A"])
         rows = [json.loads(l) for l in (self.raw / "api-log.jsonl").read_text().splitlines()]
@@ -752,6 +769,7 @@ class FactCategorySelectionTests(unittest.TestCase):
         a = A()
         a.titles = a.category = a.pageviews_month = None
         a.fact_category, a.depth, a.limit = "history", None, None
+        a.max_categories = 100
         a.raw_dir = str(self.raw)
         for k, v in kw.items():
             setattr(a, k, v)
@@ -768,6 +786,25 @@ class FactCategorySelectionTests(unittest.TestCase):
         with contextlib.redirect_stdout(io.StringIO()):
             selected = gr.pick_titles(self._args(depth=0), _CategoryWiki(TREE), self.raw)
         self.assertEqual(sorted(selected), ["P1"])
+
+    def test_default_category_cap_is_100(self):
+        self.assertEqual(self._args().max_categories, 100)
+
+    def test_zero_max_categories_means_no_cap(self):
+        big = {f"Category:C{i}": ([f"P{i}"], [f"Category:C{i+1}"]) for i in range(150)}
+        gr.CATEGORY_SOURCES["history"] = ["Category:C0"]
+        with contextlib.redirect_stdout(io.StringIO()):
+            selected = gr.pick_titles(self._args(max_categories=0), _CategoryWiki(big), self.raw)
+        self.assertEqual(len(selected), 150)
+
+    def test_default_cap_limits_pick_titles(self):
+        big = {f"Category:C{i}": ([f"P{i}"], [f"Category:C{i+1}"]) for i in range(150)}
+        gr.CATEGORY_SOURCES["history"] = ["Category:C0"]
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            selected = gr.pick_titles(self._args(), _CategoryWiki(big), self.raw)
+        self.assertEqual(len(selected), 100)
+        self.assertIn("stopped at --max-categories 100", out.getvalue())
 
     def test_explicit_limit_still_caps(self):
         with contextlib.redirect_stdout(io.StringIO()):

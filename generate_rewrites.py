@@ -602,17 +602,22 @@ def fetch_category_members(client, category):
     return pages, subcats
 
 
-def fetch_category_tree(client, roots, raw_dir: Path, max_depth=None):
+def fetch_category_tree(client, roots, raw_dir: Path, max_depth=None, max_categories=None):
     """Pages in each root category and in all of its subcategories, breadth-first.
     max_depth=None walks every level; 0 means only the roots themselves.
+    max_categories=None has no cap; otherwise stop after reading that many categories.
     Each category is read once, even if it sits under several parents.
-    Returns ({title: first category it was found in}, number of categories read)."""
+    Returns ({title: first category it was found in}, categories read, truncated?)."""
     found, seen = {}, set()
     queue = deque((c, 0) for c in roots)
+    truncated = False
     while queue:
         cat, depth = queue.popleft()
         if cat in seen:
             continue
+        if max_categories is not None and len(seen) >= max_categories:
+            truncated = True
+            break
         seen.add(cat)
         pages, subcats = fetch_category_members(client, cat)
         print(f"  category {len(seen)}: {cat} ({len(pages)} pages, {len(subcats)} subcategories)",
@@ -624,7 +629,7 @@ def fetch_category_tree(client, roots, raw_dir: Path, max_depth=None):
             found.setdefault(title, cat)
         if max_depth is None or depth < max_depth:
             queue.extend((s, depth + 1) for s in subcats if s not in seen)
-    return found, len(seen)
+    return found, len(seen), truncated
 
 
 # ---------- Commands ----------
@@ -647,9 +652,15 @@ def pick_titles(args, client, raw_dir: Path):
         # No source flag: every page in the fact category's Wikipedia categories,
         # including all their subcategories (see CATEGORY_SOURCES).
         roots = CATEGORY_SOURCES[args.fact_category]
-        found, n_cats = fetch_category_tree(client, roots, raw_dir, max_depth=args.depth)
+        found, n_cats, truncated = fetch_category_tree(
+            client, roots, raw_dir, max_depth=args.depth,
+            max_categories=args.max_categories or None)
         print(f"Read {n_cats} categories under {args.fact_category}: {len(found)} pages found.",
               flush=True)
+        if truncated:
+            print(f"  stopped at --max-categories {args.max_categories}; more categories exist "
+                  f"under {args.fact_category}. Rerun to continue, use --depth, or raise "
+                  f"--max-categories (0 = no cap).", flush=True)
         pairs = [(t, args.fact_category) for t in found]
 
     selected = {}
@@ -984,6 +995,10 @@ def main():
     g.add_argument("--depth", type=int, default=None,
                    help="fact-category runs only: subcategory levels to walk "
                         "(default: all levels; 0 = only the listed categories)")
+    g.add_argument("--max-categories", type=int, default=100,
+                   help="fact-category runs only: stop the category walk after this many "
+                        "categories (default 100; 0 = no cap). Breadth-first, so the cap keeps "
+                        "the top levels first.")
     g.add_argument("--limit", type=int, default=None,
                    help="max articles to process (default: 100 for --titles, --category, "
                         "--pageviews-month; no limit for a fact-category run)")
