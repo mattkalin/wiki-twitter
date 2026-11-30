@@ -252,5 +252,73 @@ class FallbackTests(unittest.TestCase):
         self.assertEqual(gr.GEMINI_PRIMARY_ATTEMPTS + gr.GEMINI_FALLBACK_ATTEMPTS, 3)
 
 
+class AssignCategoryTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+        self._orig = gr.fetch_direct_categories
+
+    def tearDown(self):
+        gr.fetch_direct_categories = self._orig
+
+    def test_allowed_categories_match_table(self):
+        self.assertEqual(gr.ALLOWED_CATEGORIES, set(gr.CATEGORY_SOURCES))
+        self.assertIn("us-states", gr.ALLOWED_CATEGORIES)
+
+    def test_match_single_multiple_none(self):
+        self.assertEqual(gr.match_categories({"Category:States of the United States"}),
+                         ["us-states"])
+        self.assertEqual(gr.match_categories({"Category:Popes", "Category:Roman emperors"}),
+                         ["popes", "roman-emperors"])
+        self.assertEqual(gr.match_categories({"Category:Living people"}), [])
+
+    def test_empty_source_list_never_matches(self):
+        self.assertEqual(gr.match_categories({"Category:Cities in Italy"}), [])
+
+    def _cand(self, cid, title, fact, category=None):
+        c = {"id": cid, "title": title, "fact": fact, "source_sentence": fact,
+             "status": "pending", "url": "u"}
+        if category:
+            c["category"] = category
+        return c
+
+    def _args(self, path, write):
+        class A: pass
+        a = A()
+        a.file, a.contact, a.delay, a.write = [str(path)], "x@y.z", 0.0, write
+        return a
+
+    def test_dry_run_writes_nothing(self):
+        path = self.tmp / "candidates.json"
+        gr.write_json_atomic(path, [self._cand("w-1", "Wisconsin", "Wisconsin has lakes.")])
+        gr.fetch_direct_categories = lambda c, titles: {"Wisconsin": {"Category:States of the United States"}}
+        gr.cmd_assign_categories(self._args(path, write=False))
+        self.assertNotIn("category", json.loads(path.read_text())[0])
+
+    def test_write_assigns_only_unambiguous_matches(self):
+        path = self.tmp / "candidates.json"
+        gr.write_json_atomic(path, [
+            self._cand("w-1", "Wisconsin", "Wisconsin has lakes."),
+            self._cand("q-1", "Qatar", "Qatar is a country."),
+            self._cand("p-1", "Pope X", "Pope X lived long.", category="popes"),
+        ])
+        gr.fetch_direct_categories = lambda c, titles: {
+            "Wisconsin": {"Category:States of the United States"},
+            "Qatar": {"Category:Countries in Asia"},
+        }
+        gr.cmd_assign_categories(self._args(path, write=True))
+        items = {c["id"]: c for c in json.loads(path.read_text())}
+        self.assertEqual(items["w-1"]["category"], "us-states")
+        self.assertNotIn("category", items["q-1"])
+        self.assertEqual(items["p-1"]["category"], "popes")
+        self.assertEqual(items["w-1"]["status"], "pending")
+
+    def test_banned_fact_not_assigned(self):
+        path = self.tmp / "candidates.json"
+        gr.write_json_atomic(path, [self._cand("w-2", "Wisconsin", "Wisconsin had a drug trade.")])
+        gr.fetch_direct_categories = lambda c, titles: {"Wisconsin": {"Category:States of the United States"}}
+        gr.cmd_assign_categories(self._args(path, write=True))
+        self.assertNotIn("category", json.loads(path.read_text())[0])
+
+
 if __name__ == "__main__":
     unittest.main()

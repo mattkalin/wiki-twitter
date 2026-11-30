@@ -58,18 +58,27 @@ PERMANENT_SKIPS = {"page missing", "disambiguation page"}
 
 # Every fact belongs to exactly one category. The category comes from the input
 # (titles file, or --fact-category), never from Gemini. Edit this list here only.
-ALLOWED_CATEGORIES = frozenset({
-    "animals",
-    "european-cities",
-    "us-cities",
-    "european-monarchs",
-    "popes",
-    "roman-emperors",
-    "fruits",
-    "vegetables",
-    "astronomy",
-    "chemistry",
-})
+# Each allowed category, with the Wikipedia categories that place an article in it.
+# An article is in a category if it sits directly in one of these. Used only by
+# assign-categories, which makes no Gemini requests. An empty list means the category
+# can only come from a titles file. These names are starting points: check the
+# dry-run output before using --write.
+CATEGORY_SOURCES = {
+    "animals": ["Category:Animals", "Category:Mammals", "Category:Birds", "Category:Fish",
+                "Category:Reptiles", "Category:Amphibians", "Category:Insects"],
+    "european-cities": [],
+    "us-cities": [],
+    "us-states": ["Category:States of the United States"],
+    "european-monarchs": ["Category:English monarchs", "Category:French monarchs",
+                          "Category:Spanish monarchs"],
+    "popes": ["Category:Popes"],
+    "roman-emperors": ["Category:Roman emperors"],
+    "fruits": ["Category:Fruit", "Category:Edible fruits"],
+    "vegetables": ["Category:Vegetables"],
+    "astronomy": ["Category:Planets of the Solar System", "Category:Moons"],
+    "chemistry": ["Category:Chemical elements"],
+}
+ALLOWED_CATEGORIES = frozenset(CATEGORY_SOURCES)
 
 # Case-insensitive patterns checked against the fact text. Edit this list here only.
 # Open question for Matt: "\bkill" also rejects "killed in battle" (many war facts).
@@ -302,7 +311,8 @@ def build_prompt(batch):
 
 GEMINI_MAX_ATTEMPTS = 3       # per batch; each attempt may count against the daily quota
 GEMINI_RETRY_BASE_S = 60     # first wait after a 429/500/503; doubles on each retry
-DEFAULT_FALLBACK_MODEL = "gemini-3.7-flash"  # used once per batch if the main model fails
+# gemini-3.7-flash is deprecated and silently routed to 3.8, so it is not a real fallback.
+DEFAULT_FALLBACK_MODEL = "gemini-3.6-flash"  # used once per batch if the main model fails
 GEMINI_PRIMARY_ATTEMPTS = 2   # main model: first try + one retry
 GEMINI_FALLBACK_ATTEMPTS = 1  # fallback model: one try. Max 3 requests per batch.
 
@@ -311,7 +321,7 @@ def call_gemini(session, model, api_key, prompt, raw_dir: Path, batch_no,
                 retries=GEMINI_MAX_ATTEMPTS):
     body = {
         "contents": [{"role": "user", "parts": [{"text": prompt}]}],
-        "generationConfig": {"temperature": 0.2, "responseMimeType": "application/json"},
+        "generationConfig": {"responseMimeType": "application/json"},  # no temperature: deprecated on Gemini 3.5+
     }
     url = GEMINI_URL.format(model=model)
     api_log = raw_dir / API_LOG_NAME
@@ -382,6 +392,38 @@ def call_gemini_with_fallback(session, primary, fallback, api_key, prompt, raw_d
     except RuntimeError as exc:  # e.g. HTTP 404: model retired or not available to this key
         raise QuotaExhausted(f"fallback {fallback} failed: {exc}") from None
     return text, fallback
+
+
+def match_categories(article_cats):
+    """article_cats: the Wikipedia categories an article sits directly in.
+    Returns the sorted allowed slugs it matches (empty, one, or several)."""
+    return sorted(slug for slug, names in CATEGORY_SOURCES.items()
+                  if article_cats & set(names))
+
+
+def fetch_direct_categories(client, titles):
+    """{title: set of Wikipedia categories} via prop=categories, 50 titles per request.
+    Redirects are followed, so a redirected title gets its target's categories."""
+    out = {}
+    for i in range(0, len(titles), 50):
+        batch = titles[i:i + 50]
+        cont = {}
+        while True:
+            params = {"action": "query", "prop": "categories", "titles": "|".join(batch),
+                      "cllimit": "max", "clshow": "!hidden", "redirects": 1,
+                      "maxlag": 5, "format": "json", "formatversion": 2, **cont}
+            data = client.get(MEDIAWIKI_URL, params)
+            query = data.get("query", {})
+            for page in query.get("pages", []):
+                out.setdefault(page["title"], set()).update(
+                    c["title"] for c in page.get("categories", []))
+            for red in query.get("redirects", []) + query.get("normalized", []):
+                if red["to"] in out:
+                    out[red["from"]] = out[red["to"]]
+            if "continue" not in data:
+                break
+            cont = data["continue"]
+    return out
 
 
 # ---------- Commands ----------
@@ -565,6 +607,66 @@ def _print_stats(stats, run_seconds=None):
         print(f"  {k}: {stats.get(k, 0)}")
 
 
+def cmd_assign_categories(args):
+    """Give a category to items that lack one, using Wikipedia category membership.
+    No Gemini requests. Dry run unless --write. Items that match zero or several
+    categories are left alone, and so are items whose fact text hits a banned word."""
+    paths = [Path(f) for f in args.file]
+    files = {p: json.loads(p.read_text(encoding="utf-8")) for p in paths}
+    needing = sorted({it["title"] for items in files.values() for it in items
+                      if not it.get("category")})
+    if not needing:
+        print("Nothing lacks a category.")
+        return 0
+
+    client = WikiClient(args.contact, args.delay)
+    cats = fetch_direct_categories(client, needing)
+    matches = {t: match_categories(cats.get(t, set())) for t in needing}
+
+    counts, ambiguous, unmatched = Counter(), [], []
+    for t, slugs in matches.items():
+        if len(slugs) == 1:
+            counts[slugs[0]] += 1
+        elif len(slugs) > 1:
+            ambiguous.append((t, slugs))
+        else:
+            unmatched.append(t)
+
+    def banned(text):
+        return any(pat.search(text or "") for pat in BANNED_PATTERNS)
+
+    print("Titles needing a category:", len(needing))
+    for slug in sorted(counts):
+        print(f"  {slug}: {counts[slug]}")
+    print(f"  ambiguous (left alone): {len(ambiguous)}")
+    for t, slugs in ambiguous[:20]:
+        print(f"    {t}: {slugs}")
+    print(f"  no match (left alone): {len(unmatched)}")
+    for t in unmatched[:20]:
+        print(f"    {t}")
+
+    if not args.write:
+        print("\nDry run. Nothing written. Check the lists above, then rerun with --write.")
+        return 0
+
+    for p, items in files.items():
+        assigned = skipped_banned = 0
+        for it in items:
+            if it.get("category"):
+                continue
+            slugs = matches.get(it["title"], [])
+            if len(slugs) != 1:
+                continue
+            if banned(it.get("fact")):
+                skipped_banned += 1
+                continue
+            it["category"] = slugs[0]
+            assigned += 1
+        write_json_atomic(p, items)
+        print(f"{p}: assigned {assigned}, skipped for banned words {skipped_banned}")
+    return 0
+
+
 def cmd_list(args):
     for c in load_candidates(Path(args.review)):
         if args.status and c["status"] != args.status:
@@ -678,6 +780,15 @@ def main():
     a.add_argument("--max-per-category", type=int, default=None,
                    help="stop approving a category once facts.json has this many of it")
     a.set_defaults(func=cmd_approve)
+
+    ac = sub.add_parser("assign-categories", parents=[common],
+                        help="fill in missing categories from Wikipedia (no Gemini calls)")
+    ac.add_argument("--file", action="append", required=True,
+                    help="candidates or facts file to update (repeat for several)")
+    ac.add_argument("--contact", default=os.environ.get("WIKI_CONTACT"))
+    ac.add_argument("--delay", type=float, default=1.0)
+    ac.add_argument("--write", action="store_true", help="save changes (default: dry run)")
+    ac.set_defaults(func=cmd_assign_categories)
 
     r = sub.add_parser("reject", parents=[common])
     r.add_argument("ids", nargs="*")
