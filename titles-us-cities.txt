@@ -1,0 +1,128 @@
+New York City	us-cities
+Los Angeles	us-cities
+Chicago	us-cities
+Houston	us-cities
+Phoenix, Arizona	us-cities
+Philadelphia	us-cities
+San Antonio	us-cities
+San Diego	us-cities
+Dallas	us-cities
+Fort Worth, Texas	us-cities
+Jacksonville, Florida	us-cities
+Austin, Texas	us-cities
+San Jose, California	us-cities
+Charlotte, North Carolina	us-cities
+Columbus, Ohio	us-cities
+Indianapolis	us-cities
+San Francisco	us-cities
+Seattle	us-cities
+Denver	us-cities
+Nashville, Tennessee	us-cities
+Oklahoma City	us-cities
+Washington, D.C.	us-cities
+El Paso, Texas	us-cities
+Las Vegas	us-cities
+Boston	us-cities
+Detroit	us-cities
+Louisville, Kentucky	us-cities
+Portland, Oregon	us-cities
+Memphis, Tennessee	us-cities
+Baltimore	us-cities
+Milwaukee	us-cities
+Albuquerque, New Mexico	us-cities
+Fresno, California	us-cities
+Tucson, Arizona	us-cities
+Sacramento, California	us-cities
+Atlanta	us-cities
+History of the Kansas City metropolitan area	us-cities
+Mesa, Arizona	us-cities
+Raleigh, North Carolina	us-cities
+Colorado Springs, Colorado	us-cities
+Miami	us-cities
+Omaha, Nebraska	us-cities
+Virginia Beach, Virginia	us-cities
+Long Beach, California	us-cities
+Oakland, California	us-cities
+Minneapolis	us-cities
+Bakersfield, California	us-cities
+Tulsa, Oklahoma	us-cities
+Tampa, Florida	us-cities
+Aurora, Colorado	us-cities
+Arlington, Texas	us-cities
+Wichita, Kansas	us-cities
+Cleveland	us-cities
+New Orleans	us-cities
+Henderson, Nevada	us-cities
+Honolulu	us-cities
+Anaheim, California	us-cities
+Orlando, Florida	us-cities
+Lexington, Kentucky	us-cities
+Stockton, California	us-cities
+Newark, New Jersey	us-cities
+Riverside, California	us-cities
+Irvine, California	us-cities
+Corpus Christi, Texas	us-cities
+Santa Ana, California	us-cities
+Cincinnati	us-cities
+Greensboro, North Carolina	us-cities
+Pittsburgh	us-cities
+Saint Paul, Minnesota	us-cities
+Durham, North Carolina	us-cities
+Jersey City, New Jersey	us-cities
+Lincoln, Nebraska	us-cities
+North Las Vegas, Nevada	us-cities
+Plano, Texas	us-cities
+Gilbert, Arizona	us-cities
+Anchorage, Alaska	us-cities
+Madison, Wisconsin	us-cities
+Reno, Nevada	us-cities
+Chandler, Arizona	us-cities
+St. Louis	us-cities
+Chula Vista, California	us-cities
+Fort Wayne, Indiana	us-cities
+Buffalo, New York	us-cities
+Lubbock, Texas	us-cities
+Laredo, Texas	us-cities
+Port St. Lucie, Florida	us-cities
+St. Petersburg, Florida	us-cities
+Toledo, Ohio	us-cities
+Glendale, Arizona	us-cities
+Winston-Salem, North Carolina	us-cities
+Irving, Texas	us-cities
+Chesapeake, Virginia	us-cities
+Garland, Texas	us-cities
+Scottsdale, Arizona	us-cities
+Boise, Idaho	us-cities
+Richmond, Virginia	us-cities
+Frisco, Texas	us-cities
+Cape Coral, Florida	us-cities
+McKinney, Texas	us-cities
+Huntsville, Alabama	us-cities
+Norfolk, Virginia	us-cities
+Hialeah, Florida	us-cities
+Spokane, Washington	us-cities
+Tacoma, Washington	us-cities
+Santa Clarita, California	us-cities
+Fremont, California	us-cities
+Baton Rouge, Louisiana	us-cities
+San Bernardino, California	us-cities
+Fontana, California	us-cities
+Modesto, California	us-cities
+Salt Lake City	us-cities
+Moreno Valley, California	us-cities
+Worcester, Massachusetts	us-cities
+Sioux Falls, South Dakota	us-cities
+Yonkers, New York	us-cities
+Des Moines, Iowa	us-cities
+Grand Prairie, Texas	us-cities
+Fayetteville, North Carolina	us-cities
+Little Rock, Arkansas	us-cities
+Rochester, New York	us-cities
+Amarillo, Texas	us-cities
+Tallahassee, Florida	us-cities
+Overland Park, Kansas	us-cities
+Columbus, Georgia	us-cities
+Knoxville, Tennessee	us-cities
+Augusta, Georgia	us-cities
+Grand Rapids, Michigan	us-cities
+Peoria, Arizona	us-cities
