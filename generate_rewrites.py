@@ -66,8 +66,8 @@ PERMANENT_SKIPS = {"page missing", "disambiguation page"}
 CATEGORY_SOURCES = {
     "animals": ["Category:Animals", "Category:Mammals", "Category:Birds", "Category:Fish",
                 "Category:Reptiles", "Category:Amphibians", "Category:Insects"],
-    "european-cities": [],
-    "us-cities": [],
+    "european-capitals": ["Category:Capital cities in Europe"],
+    "us-cities": ["Category:Cities in the United States"],
     "us-states": ["Category:States of the United States"],
     "european-monarchs": ["Category:English monarchs", "Category:French monarchs",
                           "Category:Spanish monarchs"],
