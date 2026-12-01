@@ -74,7 +74,9 @@ CATEGORY_SOURCES = {
     "european-monarchs": ["Category:English monarchs", "Category:French monarchs",
                           "Category:Spanish monarchs", "Category:Monarchs of the United Kingdom", 
                           "Category:Monarchs of Great Britain"],
-    "history": ["Category:Early modern history of France", "Category:Modern history of France"],
+    "european-history": ["Category:Early modern history of France", "Category:Modern history of France",
+                         "Category:United Kingdom in World War I", "Category:United Kingdom in World War II"],
+    "american-history": ["Category:United States in World War I", "Category:United States in World War II"],
     "popes": ["Category:Popes"],
     "roman-emperors": ["Category:Roman emperors"],
     "fruits": ["Category:Fruit", "Category:Edible fruits"],
@@ -995,9 +997,9 @@ def main():
     g.add_argument("--depth", type=int, default=None,
                    help="fact-category runs only: subcategory levels to walk "
                         "(default: all levels; 0 = only the listed categories)")
-    g.add_argument("--max-categories", type=int, default=100,
+    g.add_argument("--max-categories", type=int, default=50,
                    help="fact-category runs only: stop the category walk after this many "
-                        "categories (default 100; 0 = no cap). Breadth-first, so the cap keeps "
+                        "categories (default 50; 0 = no cap). Breadth-first, so the cap keeps "
                         "the top levels first.")
     g.add_argument("--limit", type=int, default=None,
                    help="max articles to process (default: 100 for --titles, --category, "
