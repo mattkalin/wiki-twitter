@@ -523,7 +523,7 @@ class ArticleCacheTests(unittest.TestCase):
         path = gr.article_cache_path(self.raw, "Alpha")
         self.assertTrue(path.exists())
         text = path.read_text(encoding="utf-8")
-        self.assertTrue(text.startswith("TITLE: Alpha\nREQUESTED: Alpha\nFETCHED: "))
+        self.assertTrue(text.startswith("TITLE: Alpha\nREQUESTED: Alpha\nCATEGORY: animals\nFETCHED: "))
         self.assertIn("\n---\n" + "x" * 50, text)
 
     def test_missing_page_is_not_cached(self):
@@ -679,6 +679,14 @@ class DefaultModelTests(unittest.TestCase):
         self.assertEqual(gr.DEFAULT_FALLBACK_MODEL, "gemini-3.8-flash")
 
 
+def _restore_history(value):
+    """Put back the 'history' test entry; remove it again if it was not there before."""
+    if value is None:
+        gr.CATEGORY_SOURCES.pop("history", None)
+    else:
+        gr.CATEGORY_SOURCES["history"] = value
+
+
 class _CategoryWiki:
     """Fake MediaWiki: categorymembers from a dict, honouring ns and continuation-free output."""
     def __init__(self, tree):
@@ -758,11 +766,11 @@ class CategoryTreeTests(unittest.TestCase):
 class FactCategorySelectionTests(unittest.TestCase):
     def setUp(self):
         self.raw = Path(tempfile.mkdtemp())
-        self._saved = gr.CATEGORY_SOURCES["history"]
+        self._saved = gr.CATEGORY_SOURCES.get("history")
         gr.CATEGORY_SOURCES["history"] = ["Category:A"]    # use the fake tree for 'history'
 
     def tearDown(self):
-        gr.CATEGORY_SOURCES["history"] = self._saved
+        _restore_history(self._saved)
 
     def _args(self, **kw):
         class A: pass
@@ -770,13 +778,14 @@ class FactCategorySelectionTests(unittest.TestCase):
         a.titles = a.category = a.pageviews_month = None
         a.fact_category, a.depth, a.limit = "history", None, None
         a.max_categories = 100
+        a.subcategories = False
         a.raw_dir = str(self.raw)
         for k, v in kw.items():
             setattr(a, k, v)
         return a
 
     def test_fact_category_alone_selects_whole_tree_with_no_limit(self):
-        args = self._args()
+        args = self._args(subcategories=True)
         with contextlib.redirect_stdout(io.StringIO()):
             selected = gr.pick_titles(args, _CategoryWiki(TREE), self.raw)
         self.assertEqual(sorted(selected), ["P1", "P2", "P3", "P4"])
@@ -794,7 +803,8 @@ class FactCategorySelectionTests(unittest.TestCase):
         big = {f"Category:C{i}": ([f"P{i}"], [f"Category:C{i+1}"]) for i in range(150)}
         gr.CATEGORY_SOURCES["history"] = ["Category:C0"]
         with contextlib.redirect_stdout(io.StringIO()):
-            selected = gr.pick_titles(self._args(max_categories=0), _CategoryWiki(big), self.raw)
+            selected = gr.pick_titles(self._args(max_categories=0, subcategories=True),
+                                      _CategoryWiki(big), self.raw)
         self.assertEqual(len(selected), 150)
 
     def test_default_cap_limits_pick_titles(self):
@@ -802,20 +812,193 @@ class FactCategorySelectionTests(unittest.TestCase):
         gr.CATEGORY_SOURCES["history"] = ["Category:C0"]
         out = io.StringIO()
         with contextlib.redirect_stdout(out):
-            selected = gr.pick_titles(self._args(), _CategoryWiki(big), self.raw)
+            selected = gr.pick_titles(self._args(subcategories=True), _CategoryWiki(big), self.raw)
         self.assertEqual(len(selected), 100)
         self.assertIn("stopped at --max-categories 100", out.getvalue())
 
     def test_explicit_limit_still_caps(self):
         with contextlib.redirect_stdout(io.StringIO()):
-            selected = gr.pick_titles(self._args(limit=2), _CategoryWiki(TREE), self.raw)
+            selected = gr.pick_titles(self._args(limit=2, subcategories=True),
+                                      _CategoryWiki(TREE), self.raw)
         self.assertEqual(len(selected), 2)
 
-    def test_history_maps_to_both_france_categories(self):
-        # Restore the real table entry and check the names the request will use.
-        gr.CATEGORY_SOURCES["history"] = self._saved
-        self.assertEqual(gr.CATEGORY_SOURCES["history"],
+    def test_european_history_maps_to_france_and_uk_war_categories(self):
+        self.assertEqual(gr.CATEGORY_SOURCES["european-history"][:2],
                          ["Category:Early modern history of France", "Category:Modern history of France"])
+
+
+class RedirectBodyTests(unittest.TestCase):
+    """Two requested titles that redirect to the same page keep one body, and both are recorded."""
+    def test_redirect_pair_stored_once_with_both_titles(self):
+        pages = {"17th-century French art": {"title": "17th-century French art", "pageid": 2,
+                                             "ns": 0, "extract": "y" * 50}}
+        class Wiki:
+            def get(self, url, params=None, retries=5):
+                # Both titles resolve to the same page, as with a redirect.
+                page = dict(pages["17th-century French art"])
+                return {"query": {"pages": [page]}}
+        raw = Path(tempfile.mkdtemp())
+        cats = {"French Baroque": "history", "17th-century French art": "history"}
+        with contextlib.redirect_stdout(io.StringIO()):
+            bodies, _ = gr.fetch_bodies(Wiki(), ["French Baroque", "17th-century French art"],
+                                        raw, cats)
+        self.assertEqual(list(bodies), ["17th-century French art"])
+        self.assertEqual(sorted(bodies["17th-century French art"]["requested"]),
+                         ["17th-century French art", "French Baroque"])
+
+    def test_cached_redirect_keeps_requested_title(self):
+        raw = Path(tempfile.mkdtemp())
+        gr.save_cached_article(raw, "French Baroque", "17th-century French art", "y" * 50)
+        with contextlib.redirect_stdout(io.StringIO()):
+            bodies, _ = gr.fetch_bodies(_CountingWiki({}), ["French Baroque"], raw,
+                                        {"French Baroque": "history"})
+        self.assertEqual(bodies["17th-century French art"]["requested"], ["French Baroque"])
+
+
+class SubcategoryFlagTests(unittest.TestCase):
+    def setUp(self):
+        self.raw = Path(tempfile.mkdtemp())
+        self._saved = gr.CATEGORY_SOURCES.get("history")
+        gr.CATEGORY_SOURCES["history"] = ["Category:A"]
+
+    def tearDown(self):
+        _restore_history(self._saved)
+
+    def _args(self, **kw):
+        class A: pass
+        a = A()
+        a.titles = a.category = a.pageviews_month = None
+        a.fact_category, a.depth, a.limit = "history", None, None
+        a.max_categories, a.subcategories, a.raw_dir = 100, False, str(self.raw)
+        for k, v in kw.items():
+            setattr(a, k, v)
+        return a
+
+    def test_default_off_reads_only_listed_category(self):
+        with contextlib.redirect_stdout(io.StringIO()):
+            selected = gr.pick_titles(self._args(), _CategoryWiki(TREE), self.raw)
+        self.assertEqual(sorted(selected), ["P1"])
+
+    def test_flag_on_walks_subcategories(self):
+        with contextlib.redirect_stdout(io.StringIO()):
+            selected = gr.pick_titles(self._args(subcategories=True), _CategoryWiki(TREE), self.raw)
+        self.assertEqual(sorted(selected), ["P1", "P2", "P3", "P4"])
+
+    def test_depth_alone_enables_walk(self):
+        with contextlib.redirect_stdout(io.StringIO()):
+            selected = gr.pick_titles(self._args(depth=1), _CategoryWiki(TREE), self.raw)
+        self.assertEqual(sorted(selected), ["P1", "P2", "P3"])
+
+    def test_category_flag_on_walks_subcategories(self):
+        with contextlib.redirect_stdout(io.StringIO()):
+            selected = gr.pick_titles(self._args(category="Category:A", subcategories=True),
+                                      _CategoryWiki(TREE), self.raw)
+        self.assertEqual(sorted(selected), ["P1", "P2", "P3", "P4"])
+
+
+class CacheStatusTests(unittest.TestCase):
+    def setUp(self):
+        self.raw = Path(tempfile.mkdtemp())
+
+    def _run(self):
+        class A: pass
+        a = A()
+        a.raw_dir = str(self.raw)
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            gr.cmd_cache_status(a)
+        return out.getvalue()
+
+    def _processed(self, titles):
+        gr.write_json_atomic(self.raw / "processed.json", sorted(titles))
+
+    def test_counts_unprocessed_cached_articles_by_category(self):
+        gr.save_cached_article(self.raw, "A1", "A1", "x" * 40, "popes")
+        gr.save_cached_article(self.raw, "A2", "A2", "x" * 40, "popes")
+        gr.save_cached_article(self.raw, "B1", "B1", "x" * 40, "monarchs")
+        gr.save_cached_article(self.raw, "C1", "C1", "x" * 40, "popes")
+        self._processed(["C1"])
+        out = self._run()
+        self.assertIn("4 cached articles, 3 with no successful Gemini run.", out)
+        self.assertIn("popes", out)
+        self.assertIn("monarchs", out)
+        self.assertRegex(out, r"popes\s+2")
+        self.assertRegex(out, r"monarchs\s+1")
+
+    def test_redirect_counted_as_processed_via_requested_title(self):
+        gr.save_cached_article(self.raw, "French Baroque", "17th-century French art", "x" * 40, "history")
+        self._processed(["French Baroque"])
+        self.assertIn("0 with no successful Gemini run.", self._run())
+
+    def test_legacy_file_without_category_shows_as_unknown(self):
+        gr.save_cached_article(self.raw, "Old", "Old", "x" * 40)   # no category, as before
+        self._processed([])
+        self.assertRegex(self._run(), r"unknown\s+1")
+
+    def test_no_cache_folder_reports_zero(self):
+        self._processed([])
+        self.assertIn("0 cached articles, 0 with no successful Gemini run.", self._run())
+
+
+class CategoryMergeTests(unittest.TestCase):
+    def setUp(self):
+        self.raw = Path(tempfile.mkdtemp())
+
+    def _header(self, title):
+        return gr.article_cache_path(self.raw, title).read_text(encoding="utf-8").partition("\n---\n")
+
+    def test_legacy_file_gets_category_on_cache_hit(self):
+        path = gr.article_cache_path(self.raw, "Old")
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text("TITLE: Old\nREQUESTED: Old\nFETCHED: 2026-01-01T00:00:00+00:00\n---\nbody",
+                        encoding="utf-8")
+        with contextlib.redirect_stdout(io.StringIO()):
+            gr.fetch_bodies(_CountingWiki({}), ["Old"], self.raw, {"Old": "european-history"})
+        head, sep, body = self._header("Old")
+        self.assertIn("CATEGORY: european-history", head)
+        self.assertEqual((sep, body), ("\n---\n", "body"))
+        self.assertIn("FETCHED: 2026-01-01T00:00:00+00:00", head)   # fetch time untouched
+
+    def test_second_category_appended_not_replaced(self):
+        gr.save_cached_article(self.raw, "X", "X", "t", "european-history")
+        gr.add_cache_category(self.raw, "X", "american-history")
+        gr.add_cache_category(self.raw, "X", "american-history")      # no duplicate
+        head, _, _ = self._header("X")
+        self.assertIn("CATEGORY: european-history, american-history", head)
+
+    def test_refetch_keeps_earlier_categories(self):
+        gr.save_cached_article(self.raw, "X", "X", "old text", "european-history")
+        gr.save_cached_article(self.raw, "X", "X", "new text", "american-history")
+        head, _, body = self._header("X")
+        self.assertIn("CATEGORY: european-history, american-history", head)
+        self.assertEqual(body, "new text")
+
+    def test_article_counted_under_each_of_its_categories(self):
+        gr.save_cached_article(self.raw, "X", "X", "t", "european-history")
+        gr.add_cache_category(self.raw, "X", "american-history")
+        gr.write_json_atomic(self.raw / "processed.json", [])
+        class A: pass
+        a = A(); a.raw_dir = str(self.raw)
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            gr.cmd_cache_status(a)
+        text = out.getvalue()
+        self.assertIn("1 cached articles, 1 with no successful Gemini run.", text)
+        self.assertRegex(text, r"european-history\s+1")
+        self.assertRegex(text, r"american-history\s+1")
+
+    def test_unknown_hint_printed_for_legacy_files(self):
+        path = gr.article_cache_path(self.raw, "Old")
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text("TITLE: Old\nREQUESTED: Old\nFETCHED: x\n---\nbody", encoding="utf-8")
+        gr.write_json_atomic(self.raw / "processed.json", [])
+        class A: pass
+        a = A(); a.raw_dir = str(self.raw)
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            gr.cmd_cache_status(a)
+        self.assertIn("unknown", out.getvalue())
+        self.assertIn("Rerun a fact-category generate", out.getvalue())
 
 
 if __name__ == "__main__":

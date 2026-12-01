@@ -75,7 +75,7 @@ CATEGORY_SOURCES = {
                           "Category:Spanish monarchs", "Category:Monarchs of the United Kingdom", 
                           "Category:Monarchs of Great Britain"],
     "european-history": ["Category:Early modern history of France", "Category:Modern history of France",
-                         "Category:United Kingdom in World War I", "Category:United Kingdom in World War II"],
+                             "Category:United Kingdom in World War I", "Category:United Kingdom in World War II"],
     "american-history": ["Category:United States in World War I", "Category:United States in World War II"],
     "popes": ["Category:Popes"],
     "roman-emperors": ["Category:Roman emperors"],
@@ -235,15 +235,80 @@ def article_cache_path(raw_dir: Path, title: str) -> Path:
     return raw_dir / "articles" / f"{slugify(title)}-{digest}.txt"
 
 
-def save_cached_article(raw_dir: Path, title: str, name: str, text: str):
-    """Header lines, a '---' separator, then the plain article text."""
+def parse_categories(value: str):
+    """'a, b' -> ['a', 'b']. Empty and the legacy 'unknown' marker are dropped."""
+    return [c.strip() for c in value.split(",") if c.strip() and c.strip() != "unknown"]
+
+
+def _split_header(text: str):
+    head, sep, body = text.partition("\n---\n")
+    return head.splitlines(), sep, body
+
+
+def _header_categories(lines):
+    for line in lines:
+        if line.startswith("CATEGORY: "):
+            return parse_categories(line[len("CATEGORY: "):])
+    return []
+
+
+def _write_cache_file(path: Path, title, name, categories, fetched, body):
+    cat_line = [f"CATEGORY: {', '.join(categories)}"] if categories else []
+    text = "\n".join([f"TITLE: {name}", f"REQUESTED: {title}", *cat_line,
+                      f"FETCHED: {fetched}"]) + "\n---\n" + body
+    tmp = path.with_suffix(".txt.tmp")
+    tmp.write_text(text, encoding="utf-8")
+    tmp.replace(path)
+
+
+def save_cached_article(raw_dir: Path, title: str, name: str, text: str, category=None):
+    """Header lines, a '---' separator, then the plain article text. If the file already
+    exists (a --refetch), its categories are kept and the new one is added."""
     path = article_cache_path(raw_dir, title)
     path.parent.mkdir(parents=True, exist_ok=True)
     fetched = dt.datetime.now(dt.timezone.utc).isoformat()
-    body = (f"TITLE: {name}\nREQUESTED: {title}\nFETCHED: {fetched}\n---\n{text}")
-    tmp = path.with_suffix(".txt.tmp")
-    tmp.write_text(body, encoding="utf-8")
-    tmp.replace(path)
+    cats = []
+    if path.exists():
+        cats = _header_categories(_split_header(path.read_text(encoding="utf-8"))[0])
+    if category and category not in cats:
+        cats.append(category)
+    _write_cache_file(path, title, name, cats, fetched, text)
+
+
+def add_cache_category(raw_dir: Path, title: str, category: str):
+    """Record that a cached article is also wanted by this category. The article body and
+    the fetch time are left alone; only the CATEGORY line changes."""
+    path = article_cache_path(raw_dir, title)
+    if not path.exists() or not category:
+        return
+    lines, sep, body = _split_header(path.read_text(encoding="utf-8"))
+    fields = {ln.partition(": ")[0]: ln.partition(": ")[2] for ln in lines if ": " in ln}
+    cats = _header_categories(lines)
+    if category in cats:
+        return
+    cats.append(category)
+    _write_cache_file(path, fields.get("REQUESTED", title), fields.get("TITLE", title),
+                      cats, fields.get("FETCHED", ""), body)
+
+
+def read_cache_entries(raw_dir: Path):
+    """One dict per cached article file. Files saved before CATEGORY was recorded
+    report their category as 'unknown'."""
+    entries = []
+    for path in sorted((raw_dir / "articles").glob("*.txt")):
+        head = path.read_text(encoding="utf-8").partition("\n---\n")[0]
+        fields = {}
+        for line in head.splitlines():
+            key, sep, value = line.partition(": ")
+            if sep:
+                fields[key] = value
+        if "TITLE" not in fields:
+            continue
+        entries.append({"title": fields["TITLE"],
+                        "requested": fields.get("REQUESTED", fields["TITLE"]),
+                        "categories": parse_categories(fields.get("CATEGORY", "")) or ["unknown"],
+                        "fetched": fields.get("FETCHED", "")})
+    return entries
 
 
 def load_cached_article(raw_dir: Path, title: str):
@@ -259,6 +324,16 @@ def load_cached_article(raw_dir: Path, title: str):
 
 
 # ---------- Wikipedia body text ----------
+
+def store_body(bodies, name, text, category, requested):
+    """Keyed by the page's real title. Several requested titles can redirect to one page
+    (e.g. 'French Baroque' -> '17th-century French art'); all of them are kept in
+    'requested' so every one gets marked processed, not just the page name."""
+    entry = bodies.setdefault(name, {"title": name, "text": text, "category": category,
+                                     "requested": []})
+    if requested not in entry["requested"]:
+        entry["requested"].append(requested)
+
 
 def fetch_bodies(client, titles, raw_dir: Path, categories: dict, use_cache: bool = True):
     """One title per request. Full-article extracts (no exintro) return only one
@@ -277,7 +352,8 @@ def fetch_bodies(client, titles, raw_dir: Path, categories: dict, use_cache: boo
             name, text = cached
             print(f"      cached: {len(text):,} chars (no request)", flush=True)
             append_jsonl(api_log, {"event": "wiki_cache_hit", "title": title, "chars": len(text)})
-            bodies[name] = {"title": name, "text": text, "category": categories[title]}
+            add_cache_category(raw_dir, title, categories[title])
+            store_body(bodies, name, text, categories[title], title)
             continue
         params = {
             "action": "query",
@@ -320,9 +396,8 @@ def fetch_bodies(client, titles, raw_dir: Path, categories: dict, use_cache: boo
                 reason = "no extract"
             else:
                 print(f"      ok in {elapsed:.1f}s: {len(extract):,} chars", flush=True)
-                bodies[name] = {"title": name, "text": extract,
-                                "category": categories[title]}
-                save_cached_article(raw_dir, title, name, extract)
+                store_body(bodies, name, extract, categories[title], title)
+                save_cached_article(raw_dir, title, name, extract, categories[title])
                 continue
             print(f"      skipped: {reason}", flush=True)
             skips.append((name, reason))
@@ -636,6 +711,29 @@ def fetch_category_tree(client, roots, raw_dir: Path, max_depth=None, max_catego
 
 # ---------- Commands ----------
 
+def walks_subcategories(args) -> bool:
+    """Subcategories are read only when --subcategories is set, or --depth asks for levels."""
+    return bool(args.subcategories) or args.depth is not None
+
+
+def walk_pairs(client, roots, raw_dir: Path, args):
+    """(title, fact category) for every page under roots, respecting --subcategories,
+    --depth and --max-categories. With the flag off, only the roots themselves are read."""
+    if args.depth is not None:
+        depth = args.depth
+    else:
+        depth = None if args.subcategories else 0
+    found, n_cats, truncated = fetch_category_tree(
+        client, roots, raw_dir, max_depth=depth, max_categories=args.max_categories or None)
+    print(f"Read {n_cats} categories under {args.fact_category}: {len(found)} pages found.",
+          flush=True)
+    if truncated:
+        print(f"  stopped at --max-categories {args.max_categories}; more categories exist "
+              f"under {args.fact_category}. Rerun to continue, use --depth, or raise "
+              f"--max-categories (0 = no cap).", flush=True)
+    return [(t, args.fact_category) for t in found]
+
+
 def pick_titles(args, client, raw_dir: Path):
     """Return {title: category} in order, de-duplicated, at most args.limit items."""
     if args.titles:
@@ -643,27 +741,19 @@ def pick_titles(args, client, raw_dir: Path):
                                   args.fact_category)
     elif args.category:
         cat = args.category if args.category.startswith("Category:") else "Category:" + args.category
-        titles = fetch_category_titles(client, cat, raw_dir)
-        pairs = [(t, args.fact_category) for t in titles]
+        if walks_subcategories(args):
+            pairs = walk_pairs(client, [cat], raw_dir, args)
+        else:
+            titles = fetch_category_titles(client, cat, raw_dir)
+            pairs = [(t, args.fact_category) for t in titles]
     elif args.pageviews_month:
         year, month = map(int, args.pageviews_month.split("-"))
         articles = fetch_pageviews(client, year, month, raw_dir)
         titles, _ = select_pageviews_titles(articles, args.limit)
         pairs = [(t, args.fact_category) for t in titles]
     else:
-        # No source flag: every page in the fact category's Wikipedia categories,
-        # including all their subcategories (see CATEGORY_SOURCES).
-        roots = CATEGORY_SOURCES[args.fact_category]
-        found, n_cats, truncated = fetch_category_tree(
-            client, roots, raw_dir, max_depth=args.depth,
-            max_categories=args.max_categories or None)
-        print(f"Read {n_cats} categories under {args.fact_category}: {len(found)} pages found.",
-              flush=True)
-        if truncated:
-            print(f"  stopped at --max-categories {args.max_categories}; more categories exist "
-                  f"under {args.fact_category}. Rerun to continue, use --depth, or raise "
-                  f"--max-categories (0 = no cap).", flush=True)
-        pairs = [(t, args.fact_category) for t in found]
+        # No source flag: the fact category's Wikipedia categories from CATEGORY_SOURCES.
+        pairs = walk_pairs(client, CATEGORY_SOURCES[args.fact_category], raw_dir, args)
 
     selected = {}
     for title, cat in pairs:
@@ -814,6 +904,7 @@ def cmd_generate(args):
                     append_jsonl(skips_path, {"title": art["title"],
                                               "reason": "no entry in model response"})
                 processed.add(art["title"])
+                processed.update(art.get("requested", []))
             stats["articles_processed"] += len(batch)
             write_json_atomic(review, candidates)
             write_json_atomic(processed_path, sorted(processed))
@@ -970,6 +1061,31 @@ def cmd_approve(args):
     _set_status_and_maybe_publish(args, approve=True)
 
 
+def cmd_cache_status(args):
+    """Cached article bodies that have never been through a successful Gemini batch,
+    counted by fact category."""
+    raw_dir = Path(args.raw_dir)
+    processed = load_processed(raw_dir / "processed.json")
+    entries = read_cache_entries(raw_dir)
+    waiting = Counter()
+    unwaiting = 0
+    for e in entries:
+        if e["title"] in processed or e["requested"] in processed:
+            continue
+        unwaiting += 1
+        for category in e["categories"]:
+            waiting[category] += 1
+    print(f"{len(entries)} cached articles, {unwaiting} with no successful Gemini run.")
+    if not waiting:
+        return
+    width = max(len(c) for c in waiting)
+    for category, count in waiting.most_common():
+        print(f"  {category:<{width}}  {count}")
+    if "unknown" in waiting:
+        print("  'unknown': cached before categories were recorded. Rerun a fact-category "
+              "generate that includes these pages to label them.")
+
+
 def cmd_reject(args):
     _set_status_and_maybe_publish(args, approve=False)
 
@@ -993,13 +1109,17 @@ def main():
     g.add_argument("--fact-category", choices=sorted(ALLOWED_CATEGORIES),
                    help="category for every title from --category, --pageviews-month, "
                         "or a --titles line with no tab. On its own (no source flag) it selects "
-                        "every page in that fact category's CATEGORY_SOURCES, subcategories included")
+                        "every page in that fact category's CATEGORY_SOURCES (add --subcategories for subcategories too)")
+    g.add_argument("--subcategories", action="store_true",
+                   help="fact-category runs and --category: also read subcategories, "
+                        "down to --depth if given (default: off, read only the listed categories)")
     g.add_argument("--depth", type=int, default=None,
-                   help="fact-category runs only: subcategory levels to walk "
-                        "(default: all levels; 0 = only the listed categories)")
-    g.add_argument("--max-categories", type=int, default=50,
+                   help="subcategory levels to walk, for fact-category runs and --category "
+                        "(default: all levels with --subcategories, otherwise 0; giving --depth "
+                        "turns the walk on)")
+    g.add_argument("--max-categories", type=int, default=100,
                    help="fact-category runs only: stop the category walk after this many "
-                        "categories (default 50; 0 = no cap). Breadth-first, so the cap keeps "
+                        "categories (default 100; 0 = no cap). Breadth-first, so the cap keeps "
                         "the top levels first.")
     g.add_argument("--limit", type=int, default=None,
                    help="max articles to process (default: 100 for --titles, --category, "
@@ -1042,6 +1162,11 @@ def main():
     r.add_argument("ids", nargs="*")
     r.add_argument("--all", action="store_true", help="reject every pending candidate")
     r.set_defaults(func=cmd_reject)
+
+    cs = sub.add_parser("cache-status", parents=[common],
+                        help="count cached articles with no successful Gemini run, by category")
+    cs.add_argument("--raw-dir", default="raw")
+    cs.set_defaults(func=cmd_cache_status)
 
     args = p.parse_args()
     rc = args.func(args)
