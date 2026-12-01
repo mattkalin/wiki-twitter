@@ -235,6 +235,12 @@ def article_cache_path(raw_dir: Path, title: str) -> Path:
     return raw_dir / "articles" / f"{slugify(title)}-{digest}.txt"
 
 
+def category_cache_path(raw_dir: Path, category: str) -> Path:
+    """One .json per category: its direct pages and subcategories."""
+    digest = hashlib.sha1(category.encode("utf-8")).hexdigest()[:8]
+    return raw_dir / "categories" / f"{slugify(category)}-{digest}.json"
+
+
 def parse_categories(value: str):
     """'a, b' -> ['a', 'b']. Empty and the legacy 'unknown' marker are dropped."""
     return [c.strip() for c in value.split(",") if c.strip() and c.strip() != "unknown"]
@@ -660,8 +666,17 @@ def fetch_direct_categories(client, titles):
     return out
 
 
-def fetch_category_members(client, category):
-    """(page titles, subcategory titles) directly inside one category."""
+def fetch_category_members(client, category, raw_dir: Path = None, use_cache=False):
+    """(page titles, subcategory titles) directly inside one category.
+    With use_cache, a saved listing in raw/categories/ is used and no request is made;
+    otherwise the listing is fetched and saved there."""
+    path = category_cache_path(raw_dir, category) if raw_dir is not None else None
+    if use_cache and path is not None and path.exists():
+        saved = json.loads(path.read_text(encoding="utf-8"))
+        append_jsonl(raw_dir / API_LOG_NAME, {"event": "category_cache_hit", "category": category,
+                                              "pages": len(saved["pages"]),
+                                              "subcategories": len(saved["subcategories"])})
+        return saved["pages"], saved["subcategories"]
     pages, subcats, cont = [], [], {}
     while True:
         params = {"action": "query", "list": "categorymembers", "cmtitle": category,
@@ -676,10 +691,13 @@ def fetch_category_members(client, category):
         if "continue" not in data:
             break
         cont = data["continue"]
+    if path is not None:
+        write_json_atomic(path, {"category": category, "pages": pages, "subcategories": subcats})
     return pages, subcats
 
 
-def fetch_category_tree(client, roots, raw_dir: Path, max_depth=None, max_categories=None):
+def fetch_category_tree(client, roots, raw_dir: Path, max_depth=None, max_categories=None,
+                        use_cache=False):
     """Pages in each root category and in all of its subcategories, breadth-first.
     max_depth=None walks every level; 0 means only the roots themselves.
     max_categories=None has no cap; otherwise stop after reading that many categories.
@@ -696,7 +714,7 @@ def fetch_category_tree(client, roots, raw_dir: Path, max_depth=None, max_catego
             truncated = True
             break
         seen.add(cat)
-        pages, subcats = fetch_category_members(client, cat)
+        pages, subcats = fetch_category_members(client, cat, raw_dir, use_cache)
         print(f"  category {len(seen)}: {cat} ({len(pages)} pages, {len(subcats)} subcategories)",
               flush=True)
         append_jsonl(raw_dir / API_LOG_NAME, {"event": "category_walk", "category": cat,
@@ -724,7 +742,8 @@ def walk_pairs(client, roots, raw_dir: Path, args):
     else:
         depth = None if args.subcategories else 0
     found, n_cats, truncated = fetch_category_tree(
-        client, roots, raw_dir, max_depth=depth, max_categories=args.max_categories or None)
+        client, roots, raw_dir, max_depth=depth, max_categories=args.max_categories or None,
+        use_cache=not getattr(args, "refetch", False))
     print(f"Read {n_cats} categories under {args.fact_category}: {len(found)} pages found.",
           flush=True)
     if truncated:
@@ -816,7 +835,7 @@ def cmd_generate(args):
 
     print(f"Fetching article text: {len(todo)} Wikipedia requests (one per title)...", flush=True)
     bodies, skips = fetch_bodies(client, todo, raw_dir, selected,
-                                 use_cache=not args.refetch)
+                                 use_cache=not getattr(args, "refetch", False))
     print(f"Fetched: {len(bodies)} articles with text, {len(skips)} skipped.", flush=True)
     stats = Counter()
     for title, reason in skips:
@@ -1135,7 +1154,7 @@ def main():
                    help="seconds between Gemini requests (default 13: free tier allows 5 RPM)")
     g.add_argument("--raw-dir", default="raw")
     g.add_argument("--refetch", action="store_true",
-                   help="ignore raw/articles/ cache and fetch every article from Wikipedia again")
+                   help="ignore raw/articles/ and raw/categories/ caches and fetch from Wikipedia again")
     g.set_defaults(func=cmd_generate)
 
     l = sub.add_parser("list", parents=[common])

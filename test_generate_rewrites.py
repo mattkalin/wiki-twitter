@@ -1001,5 +1001,57 @@ class CategoryMergeTests(unittest.TestCase):
         self.assertIn("Rerun a fact-category generate", out.getvalue())
 
 
+class CategoryCacheTests(unittest.TestCase):
+    """raw/categories/ keeps each category listing so reruns make no request for it."""
+    def setUp(self):
+        self.raw = Path(tempfile.mkdtemp())
+
+    def _tree(self, client, roots=("Category:A",), use_cache=False):
+        with contextlib.redirect_stdout(io.StringIO()):
+            return gr.fetch_category_tree(client, list(roots), self.raw, use_cache=use_cache)
+
+    def test_cache_file_written_with_pages_and_subcategories(self):
+        self._tree(_CategoryWiki(TREE), use_cache=True)
+        path = gr.category_cache_path(self.raw, "Category:A")
+        self.assertTrue(path.exists())
+        self.assertEqual(path.parent.name, "categories")
+        saved = json.loads(path.read_text(encoding="utf-8"))
+        self.assertEqual(saved["pages"], ["P1"])
+        self.assertEqual(saved["subcategories"], ["Category:B", "Category:C"])
+
+    def test_rerun_with_cache_makes_no_requests_and_same_result(self):
+        first_found, first_n, _ = self._tree(_CategoryWiki(TREE), use_cache=True)
+        client = _CategoryWiki(TREE)
+        found, n, _ = self._tree(client, use_cache=True)
+        self.assertEqual(client.requests, [])
+        self.assertEqual((found, n), (first_found, first_n))
+
+    def test_without_cache_flag_always_fetches(self):
+        self._tree(_CategoryWiki(TREE), use_cache=True)     # populate the cache
+        client = _CategoryWiki(TREE)
+        self._tree(client, use_cache=False)                 # what --refetch does
+        self.assertEqual(len(client.requests), 4)
+
+    def test_refetch_overwrites_cache_with_new_listing(self):
+        self._tree(_CategoryWiki(TREE), use_cache=True)
+        changed = dict(TREE)
+        changed["Category:A"] = (["P1", "P9"], ["Category:B", "Category:C"])
+        self._tree(_CategoryWiki(changed), use_cache=False)
+        saved = json.loads(gr.category_cache_path(self.raw, "Category:A").read_text(encoding="utf-8"))
+        self.assertEqual(saved["pages"], ["P1", "P9"])
+
+    def test_cache_hit_is_logged(self):
+        self._tree(_CategoryWiki(TREE), use_cache=True)
+        self._tree(_CategoryWiki(TREE), use_cache=True)
+        events = [json.loads(l)["event"] for l in
+                  (self.raw / gr.API_LOG_NAME).read_text(encoding="utf-8").splitlines()]
+        self.assertEqual(events.count("category_cache_hit"), 4)   # A, B, C, D on the second walk
+
+    def test_cache_is_per_category(self):
+        self._tree(_CategoryWiki(TREE), roots=["Category:A"], use_cache=True)
+        self.assertNotEqual(gr.category_cache_path(self.raw, "Category:A"),
+                            gr.category_cache_path(self.raw, "Category:B"))
+
+
 if __name__ == "__main__":
     unittest.main()
