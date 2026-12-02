@@ -77,13 +77,15 @@ CATEGORY_SOURCES = {
     "history": [],
     "european-history": ["Category:Early modern history of France", "Category:Modern history of France",
                              "Category:United Kingdom in World War I", "Category:United Kingdom in World War II"],
-    "american-history": ["Category:United States in World War I", "Category:United States in World War II"],
+    "american-history": ["Category:United States in World War I", "Category:United States in World War II",
+                         "Category:Aftermath of World War II in the United States"],
     "popes": ["Category:Popes"],
     "roman-emperors": ["Category:Roman emperors"],
     "fruits": ["Category:Fruit", "Category:Edible fruits"],
     "vegetables": ["Category:Vegetables"],
     "astronomy": ["Category:Planets of the Solar System", "Category:Moons"],
     "chemistry": ["Category:Chemical elements"],
+    "geography": ["Category:Rivers of the United States"],
 }
 ALLOWED_CATEGORIES = frozenset(CATEGORY_SOURCES)
 
