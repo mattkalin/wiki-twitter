@@ -1,0 +1,34 @@
+"""Which Wikipedia categories feed each fact category.
+
+Edit this file to change category sources. generate_rewrites.py imports
+CATEGORY_SOURCES from here and derives ALLOWED_CATEGORIES from its keys.
+
+Each allowed category maps to the Wikipedia categories that place an article in it.
+An article is in a category if it sits directly in one of these. Used by
+assign-categories (no Gemini requests) and by `generate --fact-category` with no
+source flag. An empty list means the category can only come from a titles file.
+These names are starting points: check the dry-run output before using --write.
+"""
+
+CATEGORY_SOURCES = {
+    "animals": ["Category:Animals", "Category:Mammals", "Category:Birds", "Category:Fish",
+                "Category:Reptiles", "Category:Amphibians", "Category:Insects"],
+    "european-capitals": ["Category:Capital cities in Europe"],
+    "us-cities": ["Category:Cities in the United States"],
+    "us-states": ["Category:States of the United States"],
+    "european-monarchs": ["Category:English monarchs", "Category:French monarchs",
+                          "Category:Spanish monarchs", "Category:Monarchs of the United Kingdom",
+                          "Category:Monarchs of Great Britain"],
+    "history": [],
+    "european-history": ["Category:Early modern history of France", "Category:Modern history of France",
+                         "Category:United Kingdom in World War I", "Category:United Kingdom in World War II"],
+    "american-history": ["Category:United States in World War I", "Category:United States in World War II",
+                         "Category:Aftermath of World War II in the United States"],
+    "popes": ["Category:Popes"],
+    "roman-emperors": ["Category:Roman emperors"],
+    "fruits": ["Category:Fruit", "Category:Edible fruits"],
+    "vegetables": ["Category:Vegetables"],
+    "astronomy": ["Category:Planets of the Solar System", "Category:Moons"],
+    "chemistry": ["Category:Chemical elements"],
+    "geography": ["Category:Rivers of the United States"],
+}

@@ -38,6 +38,7 @@ from pathlib import Path
 
 import requests
 
+from category_sources import CATEGORY_SOURCES
 from generate_facts import (ARTICLE_URL, MEDIAWIKI_URL, WikiClient,
                             fetch_category_titles, fetch_pageviews, notify,
                             select_pageviews_titles)
@@ -59,34 +60,8 @@ EXTRACT_LIMIT = 20  # TextExtracts max titles per request
 PERMANENT_SKIPS = {"page missing", "disambiguation page"}
 
 # Every fact belongs to exactly one category. The category comes from the input
-# (titles file, or --fact-category), never from Gemini. Edit this list here only.
-# Each allowed category, with the Wikipedia categories that place an article in it.
-# An article is in a category if it sits directly in one of these. Used only by
-# assign-categories, which makes no Gemini requests. An empty list means the category
-# can only come from a titles file. These names are starting points: check the
-# dry-run output before using --write.
-CATEGORY_SOURCES = {
-    "animals": ["Category:Animals", "Category:Mammals", "Category:Birds", "Category:Fish",
-                "Category:Reptiles", "Category:Amphibians", "Category:Insects"],
-    "european-capitals": ["Category:Capital cities in Europe"],
-    "us-cities": ["Category:Cities in the United States"],
-    "us-states": ["Category:States of the United States"],
-    "european-monarchs": ["Category:English monarchs", "Category:French monarchs",
-                          "Category:Spanish monarchs", "Category:Monarchs of the United Kingdom", 
-                          "Category:Monarchs of Great Britain"],
-    "history": [],
-    "european-history": ["Category:Early modern history of France", "Category:Modern history of France",
-                             "Category:United Kingdom in World War I", "Category:United Kingdom in World War II"],
-    "american-history": ["Category:United States in World War I", "Category:United States in World War II",
-                         "Category:Aftermath of World War II in the United States"],
-    "popes": ["Category:Popes"],
-    "roman-emperors": ["Category:Roman emperors"],
-    "fruits": ["Category:Fruit", "Category:Edible fruits"],
-    "vegetables": ["Category:Vegetables"],
-    "astronomy": ["Category:Planets of the Solar System", "Category:Moons"],
-    "chemistry": ["Category:Chemical elements"],
-    "geography": ["Category:Rivers of the United States"],
-}
+# (titles file, or --fact-category), never from Gemini. Edit CATEGORY_SOURCES in
+# category_sources.py, not here.
 ALLOWED_CATEGORIES = frozenset(CATEGORY_SOURCES)
 
 # Case-insensitive patterns checked against the fact text. Edit this list here only.
