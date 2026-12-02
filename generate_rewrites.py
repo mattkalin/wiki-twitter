@@ -74,6 +74,7 @@ CATEGORY_SOURCES = {
     "european-monarchs": ["Category:English monarchs", "Category:French monarchs",
                           "Category:Spanish monarchs", "Category:Monarchs of the United Kingdom", 
                           "Category:Monarchs of Great Britain"],
+    "history": [],
     "european-history": ["Category:Early modern history of France", "Category:Modern history of France",
                              "Category:United Kingdom in World War I", "Category:United Kingdom in World War II"],
     "american-history": ["Category:United States in World War I", "Category:United States in World War II"],

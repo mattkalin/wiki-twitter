@@ -7134,5 +7134,53 @@
     "source_sentence": "In 1851 the Ban of Croatia, Josip Jelačić, united Gradec and Kaptol; the name of the main city square, Ban Jelačić Square honors him.",
     "title": "Zagreb",
     "url": "https://en.wikipedia.org/wiki/Zagreb"
+  },
+  {
+    "id": "gueules-cass-es-1",
+    "category": "european-history",
+    "fact": "The development of new facial prosthetics for disfigured soldiers during World War I led to the creation of the scientific discipline of anaplastology.",
+    "source_sentence": "Some of the latter were helped by all kinds of new prosthetics to make them look more or less 'normal', which spawned the new scientific discipline of anaplastology.",
+    "title": "Gueules cassées",
+    "url": "https://en.wikipedia.org/wiki/Gueules_cassées"
+  },
+  {
+    "id": "french-army-in-world-war-i-7",
+    "category": "european-history",
+    "fact": "Despite an initial shortage of soldiers and outdated uniforms, the French Army was described by some sources in the war's later stages as the most modern army in the world because of its vast numbers of airplanes and tanks.",
+    "source_sentence": "Despite the messy start the French saw, with outdated uniforms and a scarce number of soldiers, by the later stages of the war, some sources described the French Army as “the most modern army in the world,” due to its large number of tanks and airplanes.",
+    "title": "French Army in World War I",
+    "url": "https://en.wikipedia.org/wiki/French_Army_in_World_War_I"
+  },
+  {
+    "id": "jean-auriac-2",
+    "category": "history",
+    "fact": "Jean Auriac considered continuing his studies at the École Polytechnique, but was advised against it due to severe myopia.",
+    "source_sentence": "He considered continuing his studies at the École Polytechnique, but was advised against it on medical grounds due to his severe myopia.",
+    "title": "Jean Auriac",
+    "url": "https://en.wikipedia.org/wiki/Jean_Auriac"
+  },
+  {
+    "id": "loir-et-cher-departmental-asylum-2",
+    "category": "history",
+    "fact": "Patients at the Loir-et-Cher Departmental Asylum participated in activities such as singing, gymnastics, and magic-lantern shows.",
+    "source_sentence": "Recreational activities such as walks, gymnastics, singing, and theatrical or magic-lantern performances were also organized.",
+    "title": "Loir-et-Cher Departmental Asylum",
+    "url": "https://en.wikipedia.org/wiki/Loir-et-Cher_Departmental_Asylum"
+  },
+  {
+    "id": "pension-belhomme-2",
+    "category": "history",
+    "fact": "Jacques Belhomme was arrested for supplying wine to inmates and was imprisoned in another pension, where the Marquis de Sade was also held.",
+    "source_sentence": "Belhomme was arrested for supplying wine to the inmates and was imprisoned in another pension, at Coignard, where the Marquis de Sade was also held.",
+    "title": "Pension Belhomme",
+    "url": "https://en.wikipedia.org/wiki/Pension_Belhomme"
+  },
+  {
+    "id": "french-army-in-world-war-i-2",
+    "category": "history",
+    "fact": "French industry supplied weapons or munitions to all the Allies, providing the Americans with more than three-quarters of all the tanks, field artillery, and airplanes used by American troops in France.",
+    "source_sentence": "With production rates continuously increasing, French industry supplied weapons or munitions to all the allies at one time or another, but it provided the Americans the most—more than three-quarters of all the tanks, field artillery, and airplanes used by the Doughboys in France.",
+    "title": "French Army in World War I",
+    "url": "https://en.wikipedia.org/wiki/French_Army_in_World_War_I"
   }
 ]
