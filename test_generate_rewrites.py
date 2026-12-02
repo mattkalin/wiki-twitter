@@ -1132,3 +1132,87 @@ class ResolveFactCategoryTests(unittest.TestCase):
                 gr.cmd_generate(args)
         self.assertEqual(args.fact_category, "popes")
         pick.assert_called_once()
+
+def _art(title, n):
+    return {"title": title, "text": "x" * n, "category": "popes", "requested": [title]}
+
+
+class MakeBatchesTests(unittest.TestCase):
+    def test_fills_batches_in_order_up_to_char_limit(self):
+        arts = [_art(t, 4000) for t in "abcd"]
+        batches = gr.make_batches(arts, max_articles=100, max_chars=10000)
+        self.assertEqual([[a["title"] for a in b] for b in batches], [["a", "b"], ["c", "d"]])
+
+    def test_total_exactly_at_limit_stays_in_one_batch(self):
+        arts = [_art("a", 5000), _art("b", 5000)]
+        self.assertEqual(len(gr.make_batches(arts, 100, 10000)), 1)
+
+    def test_article_that_would_exceed_starts_next_batch(self):
+        # 4000 + 4000 fits; adding 3000 would reach 11000, so "c" starts the next batch.
+        arts = [_art("a", 4000), _art("b", 4000), _art("c", 3000)]
+        batches = gr.make_batches(arts, 100, 10000)
+        self.assertEqual([[a["title"] for a in b] for b in batches], [["a", "b"], ["c"]])
+        # A small article after "c" still fits in c's batch (3000 + 1 is under the limit).
+        arts = [_art("a", 4000), _art("b", 4000), _art("c", 3000), _art("d", 1)]
+        batches = gr.make_batches(arts, 100, 10000)
+        self.assertEqual([[a["title"] for a in b] for b in batches], [["a", "b"], ["c", "d"]])
+
+    def test_max_articles_caps_a_batch(self):
+        arts = [_art(t, 10) for t in "abc"]
+        batches = gr.make_batches(arts, max_articles=2, max_chars=100000)
+        self.assertEqual([[a["title"] for a in b] for b in batches], [["a", "b"], ["c"]])
+
+    def test_oversize_article_gets_its_own_batch_and_nothing_is_dropped(self):
+        arts = [_art("a", 6000), _art("b", 100)]
+        batches = gr.make_batches(arts, 100, 5000)
+        self.assertEqual([[a["title"] for a in b] for b in batches], [["a"], ["b"]])
+
+    def test_size_counts_text_as_sent_to_prompt(self):
+        # 6000-char text is cut to EXTRACT_CHARS before it goes into the prompt.
+        arts = [_art("a", 50000), _art("b", 50000)]
+        self.assertEqual(len(gr.make_batches(arts, 100, 100000)), 1)
+        self.assertEqual(len(gr.make_batches(arts, 100, 11000)), 2)
+
+    def test_empty_input(self):
+        self.assertEqual(gr.make_batches([], 100, 100000), [])
+
+
+class BatchReportTests(unittest.TestCase):
+    def _run_report(self, events):
+        raw = Path(tempfile.mkdtemp())
+        (raw / "api-log.jsonl").write_text("\n".join(json.dumps(e) for e in events) + "\n",
+                                           encoding="utf-8")
+        import argparse
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            gr.cmd_batch_report(argparse.Namespace(raw_dir=str(raw)))
+        return out.getvalue()
+
+    def test_buckets_outcomes_by_prompt_size(self):
+        events = [
+            {"event": "run_start"},
+            {"event": "gemini_attempt", "batch": 0, "prompt_chars": 20000, "http_status": 503},
+            {"event": "gemini_ok", "batch": 0, "prompt_chars": 20000},
+            {"event": "batch_done", "batch": 0, "titles": ["a", "b"],
+             "titles_with_response": ["a", "b"]},
+            {"event": "gemini_ok", "batch": 1, "prompt_chars": 90000},
+            {"event": "batch_done", "batch": 1, "titles": ["c", "d"],
+             "titles_with_response": ["c"]},
+            {"event": "gemini_attempt", "batch": 2, "prompt_chars": 90000, "http_status": 500},
+        ]
+        out = self._run_report(events)
+        rows = {line.split()[0]: line.split() for line in out.splitlines()
+                if line.split() and line.split()[0][-1:] == "k" and "-" in line.split()[0]}
+        low = rows["0k-25k"]
+        self.assertEqual(low[1:], ["1", "1", "0", "0", "2", "1", "50%", "100%"])
+        high = rows["75k-100k"]
+        self.assertEqual(high[1:], ["2", "1", "0", "1", "2", "1", "50%", "50%"])
+        self.assertIn("Runs in log: 1", out)
+
+    def test_small_samples_are_flagged_not_estimated(self):
+        events = [{"event": "run_start"}, {"event": "gemini_ok", "batch": 0, "prompt_chars": 5000},
+                  {"event": "batch_done", "batch": 0, "titles": ["a"], "titles_with_response": ["a"]}]
+        self.assertIn("too few for a useful estimate", self._run_report(events))
+
+    def test_empty_log_reports_no_batches(self):
+        self.assertIn("No Gemini batches", self._run_report([{"event": "run_start"}]))

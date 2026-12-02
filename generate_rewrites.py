@@ -30,6 +30,7 @@ import hashlib
 import json
 import os
 import re
+import statistics
 import sys
 import threading
 import time
@@ -49,7 +50,9 @@ GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:ge
 DEFAULT_MODEL = "gemini-3.6-flash"
 GEMINI_TIMEOUT = 300  # seconds per request; a batch of 10 can be slow
 
-DEFAULT_BATCH_SIZE = 25  # articles per Gemini request; watch raw/api-log.jsonl for truncation
+DEFAULT_BATCH_SIZE = 100  # most articles per Gemini request
+DEFAULT_BATCH_CHARS = 100_000  # article text per request; batches fill in order up to this
+SIZE_BIN = 25_000  # bin width for batch-report
 EXTRACT_CHARS = 6000
 FACTS_PER_ARTICLE = 3
 MIN_FACT_CHARS = 30
@@ -432,6 +435,28 @@ def skips_path_for(raw_dir: Path) -> Path:
 
 
 # ---------- Gemini ----------
+
+def batch_chars_of(art):
+    """Article text as build_prompt sends it (capped at EXTRACT_CHARS)."""
+    return len(art["text"][:EXTRACT_CHARS])
+
+
+def make_batches(articles, max_articles, max_chars):
+    """Group articles in order. A batch takes articles until the next one would push its
+    text total over max_chars, or it reaches max_articles. That article starts the next batch.
+    An article larger than max_chars on its own still gets a batch, so none are dropped."""
+    batches, current, total = [], [], 0
+    for art in articles:
+        size = batch_chars_of(art)
+        if current and (len(current) >= max_articles or total + size > max_chars):
+            batches.append(current)
+            current, total = [], 0
+        current.append(art)
+        total += size
+    if current:
+        batches.append(current)
+    return batches
+
 
 def build_prompt(batch):
     parts = [PROMPT_RULES, "\nARTICLES:\n"]
@@ -830,7 +855,7 @@ def cmd_generate(args):
     append_jsonl(raw_dir / API_LOG_NAME, {
         "event": "run_start", "argv": sys.argv[1:], "selected": len(selected),
         "model": args.model, "fallback_model": args.fallback_model or None,
-        "batch_size": args.batch_size, "delay": args.delay,
+        "batch_size": args.batch_size, "batch_chars": args.batch_chars, "delay": args.delay,
         "llm_delay": args.llm_delay})
 
     candidates = load_candidates(review)
@@ -857,10 +882,10 @@ def cmd_generate(args):
     articles = list(bodies.values())
     session = requests.Session()
     run_t0 = time.perf_counter()
-    n_batches = -(-len(articles) // args.batch_size)
+    batches = make_batches(articles, args.batch_size, args.batch_chars)
+    n_batches = len(batches)
     try:
-        for batch_no, start in enumerate(range(0, len(articles), args.batch_size)):
-            batch = articles[start:start + args.batch_size]
+        for batch_no, batch in enumerate(batches):
             prompt = build_prompt(batch)
             if batch_no:
                 print(f"  pausing {args.llm_delay:g}s to stay under the Gemini rate limit", flush=True)
@@ -1119,6 +1144,108 @@ def cmd_cache_status(args):
               "generate that includes these pages to label them.")
 
 
+def cmd_batch_report(args):
+    """Gemini batch outcomes by prompt size, from raw/api-log.jsonl. Reads the log only."""
+    log_path = Path(args.raw_dir) / API_LOG_NAME
+    if not log_path.exists():
+        sys.exit(f"No log at {log_path}")
+    attempts = []  # (prompt_chars, succeeded) for each Gemini attempt
+    batches = {}   # (run number, batch number) -> outcome
+    run_no = 0
+    for line in log_path.read_text(encoding="utf-8").splitlines():
+        if not line.strip():
+            continue
+        ev = json.loads(line)
+        kind = ev.get("event")
+        if kind == "run_start":
+            run_no += 1
+            continue
+        if "batch" not in ev:
+            continue
+        b = batches.setdefault((run_no, ev["batch"]),
+                               {"prompt_chars": None, "outcome": None, "response_rate": None})
+        if kind in ("gemini_attempt", "gemini_ok"):
+            attempts.append((ev.get("prompt_chars"), kind == "gemini_ok"))
+            if b["prompt_chars"] is None:
+                b["prompt_chars"] = ev.get("prompt_chars")
+        elif kind == "batch_done":
+            b["outcome"] = "done"
+            titles = ev.get("titles") or []
+            if titles:
+                b["response_rate"] = len(ev.get("titles_with_response") or []) / len(titles)
+        elif kind == "batch_bad_json":
+            b["outcome"] = "bad JSON"
+
+    usable = [b for b in batches.values() if b["prompt_chars"] is not None]
+    print(f"Runs in log: {run_no}. Batches: {len(usable)}. Gemini attempts: {len(attempts)}.")
+    if not usable:
+        print("No Gemini batches in the log yet.")
+        return
+
+    rows = {}
+    def row(prompt_chars):
+        lo = (prompt_chars // SIZE_BIN) * SIZE_BIN
+        return rows.setdefault(lo, {"batches": 0, "done": 0, "bad_json": 0, "no_result": 0,
+                                    "attempts": 0, "failed": 0, "rates": []})
+    for b in usable:
+        r = row(b["prompt_chars"])
+        r["batches"] += 1
+        if b["outcome"] == "done":
+            r["done"] += 1
+            if b["response_rate"] is not None:
+                r["rates"].append(b["response_rate"])
+        elif b["outcome"] == "bad JSON":
+            r["bad_json"] += 1
+        else:
+            r["no_result"] += 1
+    for chars, ok in attempts:
+        if chars is None:
+            continue
+        r = row(chars)
+        r["attempts"] += 1
+        if not ok:
+            r["failed"] += 1
+
+    print()
+    print(f"{'prompt size':<13}{'batches':>8}{'done':>6}{'bad JSON':>10}{'no result':>11}"
+          f"{'attempts':>10}{'failed':>8}{'fail %':>8}{'response':>10}")
+    for lo in sorted(rows):
+        r = rows[lo]
+        label = f"{lo // 1000}k-{(lo + SIZE_BIN) // 1000}k"
+        fail = f"{100 * r['failed'] / r['attempts']:.0f}%" if r["attempts"] else "-"
+        resp = f"{100 * statistics.mean(r['rates']):.0f}%" if r["rates"] else "-"
+        print(f"{label:<13}{r['batches']:>8}{r['done']:>6}{r['bad_json']:>10}{r['no_result']:>11}"
+              f"{r['attempts']:>10}{r['failed']:>8}{fail:>8}{resp:>10}")
+    print("response = share of a batch's articles that got an entry back, averaged over done batches.")
+
+    def corr(xs, ys, label):
+        if len(xs) < 30:
+            print(f"{label}: n={len(xs)}, too few for a useful estimate (aim for 30+)")
+            return
+        try:
+            r = statistics.correlation(xs, ys)
+        except statistics.StatisticsError:
+            print(f"{label}: no variation to correlate")
+            return
+        print(f"{label}: r = {r:+.2f} (n={len(xs)})")
+
+    print()
+    a_pts = [(c, 0 if ok else 1) for c, ok in attempts if c is not None]
+    corr([c for c, _ in a_pts], [f for _, f in a_pts],
+         "prompt size vs failed attempt (Pearson r; 0 = none, +1 = strong)")
+    corr([b["prompt_chars"] for b in usable],
+         [0 if b["outcome"] == "done" else 1 for b in usable],
+         "prompt size vs batch with no usable result")
+    done = [b for b in usable if b["outcome"] == "done" and b["response_rate"] is not None]
+    corr([b["prompt_chars"] for b in done], [b["response_rate"] for b in done],
+         "prompt size vs response rate (done batches)")
+    print()
+    print("Read with care: a fixed --batch-chars makes nearly every batch the same size, so the")
+    print("correlations have little to work with. Vary --batch-chars across runs (for example")
+    print("25k, 50k, 100k) to get a real range. 503s also come in bursts, so a run that hit an")
+    print("overloaded period can look like a size effect. Compare runs made at similar times.")
+
+
 def cmd_reject(args):
     _set_status_and_maybe_publish(args, approve=False)
 
@@ -1162,7 +1289,10 @@ def main():
                    help="tried once per batch if --model fails (quota or 503). "
                         "Pass '' to disable.")
     g.add_argument("--batch-size", type=int, default=DEFAULT_BATCH_SIZE,
-                   help=f"articles per Gemini request (default {DEFAULT_BATCH_SIZE})")
+                   help=f"most articles per Gemini request (default {DEFAULT_BATCH_SIZE})")
+    g.add_argument("--batch-chars", type=int, default=DEFAULT_BATCH_CHARS,
+                   help=f"article text per Gemini request; articles are added in order until "
+                        f"the next would exceed this (default {DEFAULT_BATCH_CHARS:,})")
     g.add_argument("--delay", type=float, default=1.0, help="seconds between Wikipedia requests")
     g.add_argument("--llm-delay", type=float, default=13.0,
                    help="seconds between Gemini requests (default 13: free tier allows 5 RPM)")
@@ -1201,6 +1331,11 @@ def main():
                         help="count cached articles with no successful Gemini run, by category")
     cs.add_argument("--raw-dir", default="raw")
     cs.set_defaults(func=cmd_cache_status)
+
+    br = sub.add_parser("batch-report", parents=[common],
+                        help="Gemini success rate by batch prompt size, from raw/api-log.jsonl")
+    br.add_argument("--raw-dir", default="raw")
+    br.set_defaults(func=cmd_batch_report)
 
     args = p.parse_args()
     rc = args.func(args)
