@@ -11494,5 +11494,933 @@
     "source_sentence": "Scandium is only the 50th most common element on Earth (35th most abundant element in the crust), but it is the 23rd most common element in the Sun and the 26th most abundant element in the stars.",
     "title": "Scandium",
     "url": "https://en.wikipedia.org/wiki/Scandium"
+  },
+  {
+    "id": "list-of-gravitationally-rounded-objects-of-the-solar-system-1",
+    "category": "astronomy",
+    "fact": "The Sun contains almost 99.9% of all the mass in the Solar System.",
+    "source_sentence": "It contains almost 99.9% of all the mass in the Solar System.",
+    "title": "List of gravitationally rounded objects of the Solar System",
+    "url": "https://en.wikipedia.org/wiki/List_of_gravitationally_rounded_objects_of_the_Solar_System"
+  },
+  {
+    "id": "list-of-gravitationally-rounded-objects-of-the-solar-system-2",
+    "category": "astronomy",
+    "fact": "When excluding the Sun, the four giant planets account for more than 99% of the mass of the Solar System.",
+    "source_sentence": "When excluding the Sun, the four giant planets account for more than 99% of the mass of the Solar System.",
+    "title": "List of gravitationally rounded objects of the Solar System",
+    "url": "https://en.wikipedia.org/wiki/List_of_gravitationally_rounded_objects_of_the_Solar_System"
+  },
+  {
+    "id": "classical-planet-1",
+    "category": "astronomy",
+    "fact": "In Mandaeism, each planet is said to be carried in a ship.",
+    "source_sentence": "Each planet is said to be carried in a ship.",
+    "title": "Classical planet",
+    "url": "https://en.wikipedia.org/wiki/Classical_planet"
+  },
+  {
+    "id": "classical-planet-2",
+    "category": "astronomy",
+    "fact": "Modern Latin-based cultures directly inherited days of the week named after classical planets from the Romans, such as Miércoles for Mercury in Spanish and mardi for Mars in French.",
+    "source_sentence": "Modern Latin-based cultures, in general, directly inherited the days of the week from the Romans and they were named after the classical planets; for example, in Spanish Miércoles is Mercury, and in French mardi is Mars-day.",
+    "title": "Classical planet",
+    "url": "https://en.wikipedia.org/wiki/Classical_planet"
+  },
+  {
+    "id": "definition-of-planet-1",
+    "category": "astronomy",
+    "fact": "The discovery of the trans-Neptunian object Eris in 2005 brought the definition of a planet to a head because Eris was more massive than Pluto.",
+    "source_sentence": "The issue of a clear definition for planet came to a head in January 2005 with the discovery of the trans-Neptunian object Eris, a body more massive than the smallest then-accepted planet, Pluto.",
+    "title": "Definition of planet",
+    "url": "https://en.wikipedia.org/wiki/Definition_of_planet"
+  },
+  {
+    "id": "inferior-and-superior-planets-1",
+    "category": "astronomy",
+    "fact": "From the perspective of Earth, Mercury and Venus are categorized as inferior planets, while Mars, Jupiter, Saturn, Uranus, and Neptune are superior planets.",
+    "source_sentence": "In the reference frame of the Earth, where the terms were originally used, the inferior planets are Mercury and Venus, while the superior planets are Mars, Jupiter, Saturn, Uranus and Neptune.",
+    "title": "Inferior and superior planets",
+    "url": "https://en.wikipedia.org/wiki/Inferior_and_superior_planets"
+  },
+  {
+    "id": "inferior-and-superior-planets-2",
+    "category": "astronomy",
+    "fact": "Dwarf planets like Ceres or Pluto and most asteroids are considered superior bodies because almost all of them orbit outside Earth's orbit.",
+    "source_sentence": "Dwarf planets like Ceres or Pluto and most asteroids are 'superior' in the sense that they almost all orbit outside the orbit of Earth.",
+    "title": "Inferior and superior planets",
+    "url": "https://en.wikipedia.org/wiki/Inferior_and_superior_planets"
+  },
+  {
+    "id": "planetary-mnemonic-1",
+    "category": "astronomy",
+    "fact": "A simple visual mnemonic for the Solar System involves holding out both hands side-by-side with thumbs pointing in the same direction.",
+    "source_sentence": "One simple visual mnemonic is to hold out both hands side-by-side with thumbs in the same direction (typically left-hand facing palm down, and right-hand palm up).",
+    "title": "Planetary mnemonic",
+    "url": "https://en.wikipedia.org/wiki/Planetary_mnemonic"
+  },
+  {
+    "id": "planetary-mnemonic-2",
+    "category": "astronomy",
+    "fact": "A winning 11-planet mnemonic was featured in a song by singer-songwriter Lisa Loeb and in a book by David Aguilar.",
+    "source_sentence": "The phrase was featured in the song 11 Planets by Grammy-nominated singer and songwriter Lisa Loeb and in the book 11 Planets: A New View of the Solar System by David Aguilar (ISBN 978-1426302367).",
+    "title": "Planetary mnemonic",
+    "url": "https://en.wikipedia.org/wiki/Planetary_mnemonic"
+  },
+  {
+    "id": "fictional-planets-of-the-solar-system-1",
+    "category": "astronomy",
+    "fact": "Vulcan was a planet hypothesized between 1859 and 1915 to explain anomalies in Mercury's orbit, continuing to appear in fiction long after general relativity resolved the issue.",
+    "source_sentence": "Vulcan was a planet hypothesized to exist inside the orbit of Mercury between 1859 and 1915 to explain anomalies in Mercury's orbit until Einstein's theory of general relativity resolved the matter; it continued to appear in fiction as late as the 1960s.",
+    "title": "Fictional planets of the Solar System",
+    "url": "https://en.wikipedia.org/wiki/Fictional_planets_of_the_Solar_System"
+  },
+  {
+    "id": "planets-beyond-neptune-1",
+    "category": "astronomy",
+    "fact": "Astronomer Johann Gottfried Galle and his student Heinrich d'Arrest discovered Neptune on September 23, 1846, exactly where Urbain Le Verrier had mathematically predicted.",
+    "source_sentence": "On 23 September 1846, the night following his receipt of the letter, Galle and his student Heinrich d'Arrest discovered Neptune, exactly where Le Verrier had predicted.",
+    "title": "Planets beyond Neptune",
+    "url": "https://en.wikipedia.org/wiki/Planets_beyond_Neptune"
+  },
+  {
+    "id": "earth-1",
+    "category": "astronomy",
+    "fact": "Earth is the densest planet in the Solar System.",
+    "source_sentence": "It is the densest planet in the Solar System.",
+    "title": "Earth",
+    "url": "https://en.wikipedia.org/wiki/Earth"
+  },
+  {
+    "id": "earth-2",
+    "category": "astronomy",
+    "fact": "The Moon's gravity helps stabilize Earth's axis, causes ocean tides, and gradually slows Earth's rotation.",
+    "source_sentence": "The Moon's gravity helps stabilize Earth's axis, causes tides, and gradually slows Earth's rotation.",
+    "title": "Earth",
+    "url": "https://en.wikipedia.org/wiki/Earth"
+  },
+  {
+    "id": "jupiter-1",
+    "category": "astronomy",
+    "fact": "Jupiter's magnetic field is the strongest and second-largest contiguous structure in the Solar System.",
+    "source_sentence": "Jupiter's magnetic field is the strongest and second-largest contiguous structure in the Solar System, generated by eddy currents within the fluid, metallic hydrogen core.",
+    "title": "Jupiter",
+    "url": "https://en.wikipedia.org/wiki/Jupiter"
+  },
+  {
+    "id": "jupiter-2",
+    "category": "astronomy",
+    "fact": "Jupiter's moon Ganymede is larger than the planet Mercury.",
+    "source_sentence": "Ganymede, the largest of the four, is larger than the planet Mercury.",
+    "title": "Jupiter",
+    "url": "https://en.wikipedia.org/wiki/Jupiter"
+  },
+  {
+    "id": "mars-1",
+    "category": "astronomy",
+    "fact": "A 2023 study suggests that Mars may once have had a ring system 3.5 billion to 4 billion years ago based on the orbit of its moon Deimos.",
+    "source_sentence": "A 2023 study shows evidence, based on the orbital inclination of Deimos (a small moon of Mars), that Mars may once have had a ring system 3.5 billion years to 4 billion years ago.",
+    "title": "Mars",
+    "url": "https://en.wikipedia.org/wiki/Mars"
+  },
+  {
+    "id": "mars-2",
+    "category": "astronomy",
+    "fact": "Mars's surface gravity is roughly a third of Earth's or double that of the Moon.",
+    "source_sentence": "Its surface gravity is roughly a third of Earth's or double that of the Moon.",
+    "title": "Mars",
+    "url": "https://en.wikipedia.org/wiki/Mars"
+  },
+  {
+    "id": "mercury-planet-1",
+    "category": "astronomy",
+    "fact": "Despite being the closest planet to the Sun, Mercury is only the second hottest planet after Venus because Mercury lacks an atmosphere to trap heat.",
+    "source_sentence": "Despite being the closest planet to the Sun, it is only the second hottest, after Venus, because it lacks an atmosphere that traps heat.",
+    "title": "Mercury (planet)",
+    "url": "https://en.wikipedia.org/wiki/Mercury_(planet)"
+  },
+  {
+    "id": "mercury-planet-2",
+    "category": "astronomy",
+    "fact": "One solar day from sunrise to sunrise on Mercury lasts for around 176 Earth days.",
+    "source_sentence": "Consequently, one solar day (sunrise to sunrise) on Mercury lasts for around 176 Earth days, or twice Mercury's sidereal year.",
+    "title": "Mercury (planet)",
+    "url": "https://en.wikipedia.org/wiki/Mercury_(planet)"
+  },
+  {
+    "id": "neptune-1",
+    "category": "astronomy",
+    "fact": "Because of its great distance from the Sun, Neptune's outer atmosphere is one of the coldest places in the Solar System.",
+    "source_sentence": "Because of its great distance from the Sun, Neptune's outer atmosphere is one of the coldest places in the Solar System, with temperatures at its cloud tops approaching 55 K (−218 °C; −361 °F).",
+    "title": "Neptune",
+    "url": "https://en.wikipedia.org/wiki/Neptune"
+  },
+  {
+    "id": "neptune-2",
+    "category": "astronomy",
+    "fact": "At the time of the Voyager 2 flyby in 1989, Neptune's southern hemisphere had a Great Dark Spot comparable to the Great Red Spot on Jupiter.",
+    "source_sentence": "At the time of the Voyager 2 flyby in 1989, the planet's southern hemisphere had a Great Dark Spot comparable to the Great Red Spot on Jupiter.",
+    "title": "Neptune",
+    "url": "https://en.wikipedia.org/wiki/Neptune"
+  },
+  {
+    "id": "saturn-1",
+    "category": "astronomy",
+    "fact": "Saturn is the only planet in the Solar System that is less dense than water.",
+    "source_sentence": "Saturn is the only planet of the Solar System that is less dense than water—about 30% less.",
+    "title": "Saturn",
+    "url": "https://en.wikipedia.org/wiki/Saturn"
+  },
+  {
+    "id": "saturn-2",
+    "category": "astronomy",
+    "fact": "Rainfalls of diamonds have been suggested to occur within Saturn, Jupiter, Uranus, and Neptune.",
+    "source_sentence": "Rainfalls of diamonds have been suggested to occur within Saturn, as well as in Jupiter and ice giants Uranus and Neptune.",
+    "title": "Saturn",
+    "url": "https://en.wikipedia.org/wiki/Saturn"
+  },
+  {
+    "id": "uranus-1",
+    "category": "astronomy",
+    "fact": "During Uranus's 84-Earth-year orbit around the Sun, its poles experience about 42 years of continuous sunlight followed by 42 years of continuous darkness.",
+    "source_sentence": "This means that in an 84-Earth-year orbital period around the Sun, its poles get around 42 years of continuous sunlight, followed by 42 years of continuous darkness.",
+    "title": "Uranus",
+    "url": "https://en.wikipedia.org/wiki/Uranus"
+  },
+  {
+    "id": "uranus-2",
+    "category": "astronomy",
+    "fact": "The discovery of Uranus effectively doubled the size of the known Solar System because Uranus is around twice as far from the Sun as Saturn.",
+    "source_sentence": "The discovery of Uranus also effectively doubled the size of the known Solar System because Uranus is around twice as far from the Sun as the planet Saturn.",
+    "title": "Uranus",
+    "url": "https://en.wikipedia.org/wiki/Uranus"
+  },
+  {
+    "id": "venus-1",
+    "category": "astronomy",
+    "fact": "Venus is the hottest planet in the Solar System, with surface temperatures reaching 464 °C (867 °F) and atmospheric pressure 92 times greater than Earth's at sea level.",
+    "source_sentence": "At the mean surface level, the atmosphere reaches a temperature of 737 K (464 °C; 867 °F), making it the hottest planet in the solar system and also a pressure 92 times greater than Earth's at sea level, turning the lowest layer of the atmosphere into a supercritical fluid.",
+    "title": "Venus",
+    "url": "https://en.wikipedia.org/wiki/Venus"
+  },
+  {
+    "id": "venus-2",
+    "category": "astronomy",
+    "fact": "A day on Venus lasts 116.75 Earth days, which is about half of a Venusian solar year.",
+    "source_sentence": "As a result, a Venusian day is 116.75 Earth days long, about half a Venusian solar year, which is 224.7 Earth days long.",
+    "title": "Venus",
+    "url": "https://en.wikipedia.org/wiki/Venus"
+  },
+  {
+    "id": "planetary-nomenclature-1",
+    "category": "astronomy",
+    "fact": "Names given to planetary features cannot have political, military, or modern religious significance, except for names of political figures from before the 19th century.",
+    "source_sentence": "No names having political, military or (modern) religious significance may be used, except for names of political figures prior to the 19th century.",
+    "title": "Planetary nomenclature",
+    "url": "https://en.wikipedia.org/wiki/Planetary_nomenclature"
+  },
+  {
+    "id": "planetary-nomenclature-2",
+    "category": "astronomy",
+    "fact": "People honored with names on planetary bodies must have been deceased for at least three years.",
+    "source_sentence": "Persons being so honored must have been deceased for at least three years.",
+    "title": "Planetary nomenclature",
+    "url": "https://en.wikipedia.org/wiki/Planetary_nomenclature"
+  },
+  {
+    "id": "seven-summits-1",
+    "category": "geography",
+    "fact": "On 30 April 1985, Richard Bass became the first climber to reach the summit of all Seven Summits.",
+    "source_sentence": "On 30 April 1985, Richard Bass became the first climber to reach the summit of all seven.",
+    "title": "Seven Summits",
+    "url": "https://en.wikipedia.org/wiki/Seven_Summits"
+  },
+  {
+    "id": "seven-summits-2",
+    "category": "geography",
+    "fact": "Mount Kosciuszko is considerably easier to climb, requiring only a four-hour, grade 3 return walk from the nearest car park, while Puncak Jaya requires a mountaineering expedition with technical climbing, an approach through dense jungle and the need to charter an aircraft.",
+    "source_sentence": "Mount Kosciuszko is considerably easier to climb, requiring only a four-hour, grade 3 return walk from the nearest car park, while Puncak Jaya requires a mountaineering expedition with technical climbing, an approach through dense jungle and the need to charter an aircraft.",
+    "title": "Seven Summits",
+    "url": "https://en.wikipedia.org/wiki/Seven_Summits"
+  },
+  {
+    "id": "seven-second-summits-1",
+    "category": "geography",
+    "fact": "The Seven Second Summits are considered a harder challenge than the traditional Seven Summits.",
+    "source_sentence": "The Seven Second Summits are considered a harder challenge than the traditional Seven Summits.",
+    "title": "Seven Second Summits",
+    "url": "https://en.wikipedia.org/wiki/Seven_Second_Summits"
+  },
+  {
+    "id": "seven-second-summits-2",
+    "category": "geography",
+    "fact": "In Africa, the summit of Mount Kenya (5,199 m (17,057 ft)) is a rock climb, while Mount Kilimanjaro (5,895 m (19,341 ft)) can be ascended without any technical difficulty.",
+    "source_sentence": "In Africa, the summit of Mount Kenya (5,199 m (17,057 ft)) is a rock climb, while Mount Kilimanjaro (5,895 m (19,341 ft)) can be ascended without any technical difficulty.",
+    "title": "Seven Second Summits",
+    "url": "https://en.wikipedia.org/wiki/Seven_Second_Summits"
+  },
+  {
+    "id": "seven-second-summits-3",
+    "category": "geography",
+    "fact": "In 2024, Jenn Drummond became the first woman to complete the Seven Second Summits with her ascent of Sumantri on October 9, 2024.",
+    "source_sentence": "In 2024, Jenn Drummond became the first woman to complete the Seven Second Summits with her ascent of Sumantri on October 9, 2024.",
+    "title": "Seven Second Summits",
+    "url": "https://en.wikipedia.org/wiki/Seven_Second_Summits"
+  },
+  {
+    "id": "seven-third-summits-1",
+    "category": "geography",
+    "fact": "Christian Stangl from Austria became the first person to reach the summit of all seven third summit mountains after climbing Puncak Mandala and Puncak Trikora.",
+    "source_sentence": "Christian Stangl from Austria became the first person to reach the summit of all seven third summit mountains after climbing Puncak Mandala and Puncak Trikora.",
+    "title": "Seven Third Summits",
+    "url": "https://en.wikipedia.org/wiki/Seven_Third_Summits"
+  },
+  {
+    "id": "aconcagua-1",
+    "category": "geography",
+    "fact": "From the north via the normal route, Aconcagua is considered technically straightforward and is often described as the highest non-technical mountain in the world, requiring no ropes or specialized equipment.",
+    "source_sentence": "From the north via the normal route, Aconcagua is considered technically straightforward and is often described as the highest non-technical mountain in the world, requiring no ropes or specialized equipment.",
+    "title": "Aconcagua",
+    "url": "https://en.wikipedia.org/wiki/Aconcagua"
+  },
+  {
+    "id": "aconcagua-2",
+    "category": "geography",
+    "fact": "Aconcagua was formed by the subduction of the Nazca Plate beneath the South American Plate and was once an active stratovolcano, before tectonic shifts during the Miocene halted volcanic activity.",
+    "source_sentence": "Aconcagua was formed by the subduction of the Nazca Plate beneath the South American Plate and was once an active stratovolcano, before tectonic shifts during the Miocene halted volcanic activity.",
+    "title": "Aconcagua",
+    "url": "https://en.wikipedia.org/wiki/Aconcagua"
+  },
+  {
+    "id": "go-ter-route-1",
+    "category": "geography",
+    "fact": "Usually reckoned as the easiest route up Mont Blanc, the Goûter Route is extremely popular with mountaineers, seeing thousands of ascents per year.",
+    "source_sentence": "Usually reckoned as the easiest route up Mont Blanc, it is extremely popular with mountaineers, seeing thousands of ascents per year.",
+    "title": "Goûter Route",
+    "url": "https://en.wikipedia.org/wiki/Goûter_Route"
+  },
+  {
+    "id": "go-ter-route-2",
+    "category": "geography",
+    "fact": "The first attempt of the Goûter Route was completed on 17 September 1784 by Jean Marie Couttet and François Cuidet.",
+    "source_sentence": "The first attempt of this route (from the Aiguille du Goûter up to the Col du Dôme, but not further), was completed on 17 September 1784 by Jean Marie Couttet and François Cuidet.",
+    "title": "Goûter Route",
+    "url": "https://en.wikipedia.org/wiki/Goûter_Route"
+  },
+  {
+    "id": "mont-blanc-1",
+    "category": "geography",
+    "fact": "The 11.6 km (7+1⁄4 mi) Mont Blanc Tunnel, constructed between 1957 and 1965, runs beneath Mont Blanc and is a major transalpine transport route.",
+    "source_sentence": "The 11.6 km (7+1⁄4 mi) Mont Blanc Tunnel, constructed between 1957 and 1965, runs beneath the mountain and is a major transalpine transport route.",
+    "title": "Mont Blanc",
+    "url": "https://en.wikipedia.org/wiki/Mont_Blanc"
+  },
+  {
+    "id": "mont-blanc-2",
+    "category": "geography",
+    "fact": "The first recorded ascent of Mont Blanc (at the time neither within Italy nor France) was on 8 August 1786 by Jacques Balmat and the doctor Michel-Gabriel Paccard.",
+    "source_sentence": "The first recorded ascent of Mont Blanc (at the time neither within Italy nor France) was on 8 August 1786 by Jacques Balmat and the doctor Michel-Gabriel Paccard.",
+    "title": "Mont Blanc",
+    "url": "https://en.wikipedia.org/wiki/Mont_Blanc"
+  },
+  {
+    "id": "denali-1",
+    "category": "geography",
+    "fact": "Measured from base to peak at some 18,000 ft (5,500 m), Denali is among the largest mountains situated entirely above sea level.",
+    "source_sentence": "Measured from base to peak at some 18,000 ft (5,500 m), it is among the largest mountains situated entirely above sea level.",
+    "title": "Denali",
+    "url": "https://en.wikipedia.org/wiki/Denali"
+  },
+  {
+    "id": "denali-2",
+    "category": "geography",
+    "fact": "With a length of 44 mi (71 km), the Kahiltna Glacier is the longest glacier in the Alaska Range.",
+    "source_sentence": "With a length of 44 mi (71 km), the Kahiltna Glacier is the longest glacier in the Alaska Range.",
+    "title": "Denali",
+    "url": "https://en.wikipedia.org/wiki/Denali"
+  },
+  {
+    "id": "eight-summits-1",
+    "category": "geography",
+    "fact": "The Eight Summits is the collective name for the eight highest mountain peaks on each of the seven continents (Australia has two entries).",
+    "source_sentence": "The Eight Summits is the collective name for the eight highest mountain peaks on each of the seven continents (Australia has two entries).",
+    "title": "Eight Summits",
+    "url": "https://en.wikipedia.org/wiki/Eight_Summits"
+  },
+  {
+    "id": "mount-elbrus-1",
+    "category": "geography",
+    "fact": "Mount Elbrus is situated in the northwest of the Caucasus, 100 kilometres from the Black Sea and 370 kilometres from the Caspian Sea, which is visible from Mount Elbrus on exceptionally clear days.",
+    "source_sentence": "Elbrus is situated in the northwest of the Caucasus, 100 kilometres from the Black Sea and 370 kilometres from the Caspian Sea, which is visible from Elbrus on exceptionally clear days.",
+    "title": "Mount Elbrus",
+    "url": "https://en.wikipedia.org/wiki/Mount_Elbrus"
+  },
+  {
+    "id": "mount-elbrus-2",
+    "category": "geography",
+    "fact": "The crater, 300 to 400 metres in diameter, located at the top of the eastern peak of Mount Elbrus, was gradually filled with snow and ice.",
+    "source_sentence": "The crater, 300 to 400 metres in diameter, located at the top of the eastern peak, was gradually filled with snow and ice.",
+    "title": "Mount Elbrus",
+    "url": "https://en.wikipedia.org/wiki/Mount_Elbrus"
+  },
+  {
+    "id": "mount-everest-1",
+    "category": "geography",
+    "fact": "The closest sea to Mount Everest's summit is the Bay of Bengal, almost 700 km (430 mi) away.",
+    "source_sentence": "The closest sea to Mount Everest's summit is the Bay of Bengal, almost 700 km (430 mi) away.",
+    "title": "Mount Everest",
+    "url": "https://en.wikipedia.org/wiki/Mount_Everest"
+  },
+  {
+    "id": "mount-everest-2",
+    "category": "geography",
+    "fact": "On the Tibetan side, most climbers drive directly to the North Base Camp.",
+    "source_sentence": "On the Tibetan side, most climbers drive directly to the North Base Camp.",
+    "title": "Mount Everest",
+    "url": "https://en.wikipedia.org/wiki/Mount_Everest"
+  },
+  {
+    "id": "explorer-s-grand-slam-1",
+    "category": "geography",
+    "fact": "On April 12, 2017, Marin Minamiya became the youngest person to complete the Explorers' Grand Slam (Last Degree) at 20 years old.",
+    "source_sentence": "On April 12, 2017, Marin Minamiya became the youngest person to complete the Explorers' Grand Slam (Last Degree) at 20 years old.",
+    "title": "Explorer's Grand Slam",
+    "url": "https://en.wikipedia.org/wiki/Explorer's_Grand_Slam"
+  },
+  {
+    "id": "indonesia-seven-summits-expedition-1",
+    "category": "geography",
+    "fact": "The Indonesian Seven Summits Expedition Mahitala Unpar (ISSEMU) was a team of four mountaineers from Indonesia that successfully climbed the Seven Summits (the Messner version) between 2009 and 2011.",
+    "source_sentence": "The Indonesian Seven Summits Expedition Mahitala Unpar (ISSEMU) was a team of four mountaineers from Indonesia that successfully climbed the Seven Summits (the Messner version) between 2009 and 2011.",
+    "title": "Indonesia Seven Summits Expedition",
+    "url": "https://en.wikipedia.org/wiki/Indonesia_Seven_Summits_Expedition"
+  },
+  {
+    "id": "indonesia-women-seven-summits-expedition-1",
+    "category": "geography",
+    "fact": "The mission of the Indonesia Women Seven Summits Expedition was to express to the world that Indonesian women are no less capable than their male counterparts.",
+    "source_sentence": "The mission of the expedition was to express to the world that Indonesian women are no less capable than their male counterparts.",
+    "title": "Indonesia Women Seven Summits Expedition",
+    "url": "https://en.wikipedia.org/wiki/Indonesia_Women_Seven_Summits_Expedition"
+  },
+  {
+    "id": "mount-kilimanjaro-1",
+    "category": "geography",
+    "fact": "Mount Kilimanjaro is the highest mountain in Africa and the highest free-standing mountain above sea level in the world, at 5,895 m (19,341 ft) above sea level and 4,900 m (16,100 ft) above its plateau base.",
+    "source_sentence": "It is the highest mountain in Africa and the highest free-standing mountain above sea level in the world, at 5,895 m (19,341 ft) above sea level and 4,900 m (16,100 ft) above its plateau base.",
+    "title": "Mount Kilimanjaro",
+    "url": "https://en.wikipedia.org/wiki/Mount_Kilimanjaro"
+  },
+  {
+    "id": "mount-kilimanjaro-2",
+    "category": "geography",
+    "fact": "Although Mount Kilimanjaro is described in classical sources, German missionary Johannes Rebmann is credited as the first European to report the mountain's existence, in 1848.",
+    "source_sentence": "Although it is described in classical sources, German missionary Johannes Rebmann is credited as the first European to report the mountain's existence, in 1848.",
+    "title": "Mount Kilimanjaro",
+    "url": "https://en.wikipedia.org/wiki/Mount_Kilimanjaro"
+  },
+  {
+    "id": "mount-kosciuszko-1",
+    "category": "geography",
+    "fact": "Mount Kosciuszko was named by the Polish explorer Paweł (Paul) Edmund Strzelecki in 1840, in honour of Tadeusz Kościuszko, a general of the Kościuszko Uprising and American Revolutionary War, because of its perceived resemblance to the Kościuszko Mound in Kraków, Poland.",
+    "source_sentence": "The mountain was named by the Polish explorer Paweł (Paul) Edmund Strzelecki in 1840, in honour of Tadeusz Kościuszko, a general of the Kościuszko Uprising and American Revolutionary War, because of its perceived resemblance to the Kościuszko Mound in Kraków, Poland.",
+    "title": "Mount Kosciuszko",
+    "url": "https://en.wikipedia.org/wiki/Mount_Kosciuszko"
+  },
+  {
+    "id": "puncak-jaya-1",
+    "category": "geography",
+    "fact": "Puncak Jaya was named \"Carstensz Pyramid\" after Dutch explorer Jan Carstenszoon, who was the first European to sight the glaciers on the peak of the mountain on a rare clear day in 1623.",
+    "source_sentence": "Puncak Jaya was named \"Carstensz Pyramid\" after Dutch explorer Jan Carstenszoon, who was the first European to sight the glaciers on the peak of the mountain on a rare clear day in 1623.",
+    "title": "Puncak Jaya",
+    "url": "https://en.wikipedia.org/wiki/Puncak_Jaya"
+  },
+  {
+    "id": "puncak-jaya-2",
+    "category": "geography",
+    "fact": "The sighting of snow on Puncak Jaya went unverified for over two centuries, and Jan Carstenszoon was ridiculed in Europe when he said he had seen snow near the equator.",
+    "source_sentence": "The sighting went unverified for over two centuries, and Carstensz was ridiculed in Europe when he said he had seen snow near the equator.",
+    "title": "Puncak Jaya",
+    "url": "https://en.wikipedia.org/wiki/Puncak_Jaya"
+  },
+  {
+    "id": "vinson-massif-1",
+    "category": "geography",
+    "fact": "During the summer season on Mount Vinson, November through January, there are 24 hours of sunlight.",
+    "source_sentence": "During the summer season, November through January, there are 24 hours of sunlight.",
+    "title": "Vinson Massif",
+    "url": "https://en.wikipedia.org/wiki/Vinson_Massif"
+  },
+  {
+    "id": "volcanic-seven-summits-1",
+    "category": "geography",
+    "fact": "In 2011, Mario Trimeri became the first person to summit all 12 (Kilimanjaro and Mount Elbrus are on both lists) of the Volcanic Seven Summits and the Seven Summits.",
+    "source_sentence": "In 2011, Mario Trimeri became the first person to summit all 12 (Kilimanjaro and Mount Elbrus are on both lists) of the Volcanic Seven Summits and the Seven Summits.",
+    "title": "Volcanic Seven Summits",
+    "url": "https://en.wikipedia.org/wiki/Volcanic_Seven_Summits"
+  },
+  {
+    "id": "natural-satellite-1",
+    "category": "astronomy",
+    "fact": "Johannes Kepler derived the term satellite from the Latin word satelles, meaning \"guard\", \"attendant\", or \"companion\", because the satellites accompanied their primary planet in their journey through the heavens.",
+    "source_sentence": "He derived the term from the Latin word satelles, meaning \"guard\", \"attendant\", or \"companion\", because the satellites accompanied their primary planet in their journey through the heavens.",
+    "title": "Natural satellite",
+    "url": "https://en.wikipedia.org/wiki/Natural_satellite"
+  },
+  {
+    "id": "natural-satellite-2",
+    "category": "astronomy",
+    "fact": "Small asteroid moons, such as Dactyl, have also been called moonlets.",
+    "source_sentence": "Small asteroid moons (natural satellites of asteroids), such as Dactyl, have also been called moonlets.",
+    "title": "Natural satellite",
+    "url": "https://en.wikipedia.org/wiki/Natural_satellite"
+  },
+  {
+    "id": "natural-satellite-3",
+    "category": "astronomy",
+    "fact": "Although Triton is large and in a close, circular orbit, its motion is retrograde and Triton is thought to be a captured dwarf planet.",
+    "source_sentence": "Triton is another exception; although large and in a close, circular orbit, its motion is retrograde and it is thought to be a captured dwarf planet.",
+    "title": "Natural satellite",
+    "url": "https://en.wikipedia.org/wiki/Natural_satellite"
+  },
+  {
+    "id": "list-of-natural-satellites-2",
+    "category": "astronomy",
+    "fact": "Mercury, the smallest and innermost planet, has no moons, or at least none that can be detected to a diameter of 1.6 kilometers (1.0 mile).",
+    "source_sentence": "Mercury, the smallest and innermost planet, has no moons, or at least none that can be detected to a diameter of 1.6 km (1.0 mi).",
+    "title": "List of natural satellites",
+    "url": "https://en.wikipedia.org/wiki/List_of_natural_satellites"
+  },
+  {
+    "id": "list-of-natural-satellites-3",
+    "category": "astronomy",
+    "fact": "Triton, the largest moon of Neptune, accounts for more than 99.5 percent of all the mass orbiting Neptune.",
+    "source_sentence": "Neptune has 16 known moons announced; the largest, Triton, accounts for more than 99.5 percent of all the mass orbiting the planet.",
+    "title": "List of natural satellites",
+    "url": "https://en.wikipedia.org/wiki/List_of_natural_satellites"
+  },
+  {
+    "id": "moon-1",
+    "category": "astronomy",
+    "fact": "The Moon's apparent size in Earth's sky is about the same as that of the Sun, which causes the Moon to cover the Sun completely during a total solar eclipse.",
+    "source_sentence": "The Moon's apparent size in Earth's sky is about the same as that of the Sun, which causes it to cover the Sun completely during a total solar eclipse.",
+    "title": "Moon",
+    "url": "https://en.wikipedia.org/wiki/Moon"
+  },
+  {
+    "id": "moon-2",
+    "category": "astronomy",
+    "fact": "The Moon is the brightest celestial object in Earth's night sky because of its large apparent size, while the reflectance (albedo) of the Moon's surface is comparable to that of asphalt.",
+    "source_sentence": "The Moon is the brightest celestial object in Earth's night sky because of its large apparent size, while the reflectance (albedo) of its surface is comparable to that of asphalt.",
+    "title": "Moon",
+    "url": "https://en.wikipedia.org/wiki/Moon"
+  },
+  {
+    "id": "moon-3",
+    "category": "astronomy",
+    "fact": "The Ancient Greek word selēnē referred to the Moon as a celestial body, and also to the moon goddess Selene.",
+    "source_sentence": "The Ancient Greek word selḗnē referred to the Moon as a celestial body, and also to the moon goddess Selene .",
+    "title": "Moon",
+    "url": "https://en.wikipedia.org/wiki/Moon"
+  },
+  {
+    "id": "asteroid-capture-1",
+    "category": "astronomy",
+    "fact": "An ion thruster used for electric propulsion in space has an efficiency of 90 percent, while chemical propulsion's efficiency is around 35 percent.",
+    "source_sentence": "An ion thruster, for example, has an efficiency of 90 percent whilst chemical propulsion's efficiency is around 35 percent.",
+    "title": "Asteroid capture",
+    "url": "https://en.wikipedia.org/wiki/Asteroid_capture"
+  },
+  {
+    "id": "asteroid-capture-2",
+    "category": "astronomy",
+    "fact": "Considering the asteroid belt between Mars and Jupiter contains around 1.9 million asteroids, astronomers estimated that modest-sized asteroids collide with each other about once a year.",
+    "source_sentence": "Considering the asteroid belt between Mars and Jupiter contains around 1.9 million asteroids, astronomers estimated that modest-sized asteroids collide with each other about once a year.",
+    "title": "Asteroid capture",
+    "url": "https://en.wikipedia.org/wiki/Asteroid_capture"
+  },
+  {
+    "id": "asteroid-capture-3",
+    "category": "astronomy",
+    "fact": "A relatively resource-poor LL chondrite asteroid contains 20% iron, as well as a significant quantity of volatiles in the form of water, minerals and oxygen.",
+    "source_sentence": "A relatively resource-poor LL chondrite asteroid contains 20% iron, as well as a significant quantity of volatiles in the form of water, minerals and oxygen.",
+    "title": "Asteroid capture",
+    "url": "https://en.wikipedia.org/wiki/Asteroid_capture"
+  },
+  {
+    "id": "habitability-of-natural-satellites-1",
+    "category": "astronomy",
+    "fact": "All planetary mass moons of the Solar System are tidally locked, which is the most significant difference in comparison to the planetary habitability of bodies that have cleared their neighbourhood.",
+    "source_sentence": "All planetary mass moons of the Solar System are tidally locked, the most significant difference in comparison to the planetary habitability of bodies that have \"cleared their neighbourhood.\"",
+    "title": "Habitability of natural satellites",
+    "url": "https://en.wikipedia.org/wiki/Habitability_of_natural_satellites"
+  },
+  {
+    "id": "habitability-of-natural-satellites-2",
+    "category": "astronomy",
+    "fact": "NASA's Galileo measurements suggest that large moons can have magnetic fields, finding that Ganymede has its own magnetosphere even though Ganymede's mass is only 2.5% of Earth's.",
+    "source_sentence": "NASA's Galileo's measurements suggest that large moons can have magnetic fields; it found Ganymede has its own magnetosphere, even though its mass is only 2.5% of Earth's.",
+    "title": "Habitability of natural satellites",
+    "url": "https://en.wikipedia.org/wiki/Habitability_of_natural_satellites"
+  },
+  {
+    "id": "habitability-of-natural-satellites-3",
+    "category": "astronomy",
+    "fact": "Most natural satellites in the Solar System lack significant atmospheres, the sole exception being Saturn's moon Titan.",
+    "source_sentence": "Most natural satellites in the Solar System lack significant atmospheres, the sole exception being Saturn's moon Titan.",
+    "title": "Habitability of natural satellites",
+    "url": "https://en.wikipedia.org/wiki/Habitability_of_natural_satellites"
+  },
+  {
+    "id": "icy-moon-1",
+    "category": "astronomy",
+    "fact": "Icy moons warmed by tides may be the most common type of celestial body in the galaxy to have liquid water, and thus the most likely type of object to possibly have water-based life.",
+    "source_sentence": "Icy moons warmed by tides may be the most common type of celestial body in the galaxy to have liquid water, and thus the most likely type of object to possibly have water-based life.",
+    "title": "Icy moon",
+    "url": "https://en.wikipedia.org/wiki/Icy_moon"
+  },
+  {
+    "id": "icy-moon-2",
+    "category": "astronomy",
+    "fact": "Saturn's moon Titan looks and behaves more like Earth than any other body in the Solar System.",
+    "source_sentence": "Saturn's moon Titan looks and behaves more like Earth than any other body in the Solar System.",
+    "title": "Icy moon",
+    "url": "https://en.wikipedia.org/wiki/Icy_moon"
+  },
+  {
+    "id": "icy-moon-3",
+    "category": "astronomy",
+    "fact": "Europa is thought to contain 8% ice and water by mass with the remainder rock.",
+    "source_sentence": "Europa is thought to contain 8% ice and water by mass with the remainder rock.",
+    "title": "Icy moon",
+    "url": "https://en.wikipedia.org/wiki/Icy_moon"
+  },
+  {
+    "id": "icy-moonquakes-1",
+    "category": "astronomy",
+    "fact": "Ganymede is estimated to experience roughly twice as many impacts as Europa, though these impacts typically occur at lower velocities—about 30% less—potentially reducing their seismic effectiveness.",
+    "source_sentence": "Ganymede, for example, is estimated to experience roughly twice as many impacts as Europa, though these typically occur at lower velocities—about 30% less—potentially reducing their seismic effectiveness.",
+    "title": "Icy moonquakes",
+    "url": "https://en.wikipedia.org/wiki/Icy_moonquakes"
+  },
+  {
+    "id": "icy-moonquakes-2",
+    "category": "astronomy",
+    "fact": "Informally described as \"tiger stripes,\" features in the south-polar region of Enceladus are likely associated with thermal anomalies and active plumes of water vapor.",
+    "source_sentence": "Informally described as \"tiger stripes,\" these features are likely associated with thermal anomalies and active plumes of water vapor.",
+    "title": "Icy moonquakes",
+    "url": "https://en.wikipedia.org/wiki/Icy_moonquakes"
+  },
+  {
+    "id": "icy-moonquakes-3",
+    "category": "astronomy",
+    "fact": "High-resolution imagery from the Galileo mission suggests that Ganymede's surface has undergone significant modification through tectonic resurfacing, where older features are disrupted or replaced by fault-induced activity.",
+    "source_sentence": "High-resolution imagery from the Galileo mission suggests that Ganymede's surface has undergone significant modification through tectonic resurfacing, where older features are disrupted or replaced by fault-induced activity—an interpretation that has also been proposed for Enceladus.",
+    "title": "Icy moonquakes",
+    "url": "https://en.wikipedia.org/wiki/Icy_moonquakes"
+  },
+  {
+    "id": "inner-moon-1",
+    "category": "astronomy",
+    "fact": "If a pebble were placed on the part of an innermost satellite furthest away from its parent planet, the outward tidal force is stronger than the satellite's gravity planetward, causing the pebble to fall upward.",
+    "source_sentence": "This means that, if a pebble were placed in the part of the satellite furthest away from the planet, the tidal force outward is stronger than the satellite's gravity planetward, so the pebble would fall upward.",
+    "title": "Inner moon",
+    "url": "https://en.wikipedia.org/wiki/Inner_moon"
+  },
+  {
+    "id": "inner-moon-2",
+    "category": "astronomy",
+    "fact": "Saturn's moon Pan orbits within the planet's rings at only 70% of its fluid Roche limit.",
+    "source_sentence": "The most extreme cases are Saturn's moon Pan, which orbits within the rings at only 70% of its fluid Roche limit, as well as Neptune's moon Naiad.",
+    "title": "Inner moon",
+    "url": "https://en.wikipedia.org/wiki/Inner_moon"
+  },
+  {
+    "id": "inner-moon-3",
+    "category": "astronomy",
+    "fact": "By far the largest of the inner satellites is Proteus, which is about 440 km across in its longest dimension and close to spherical, but not spherical enough to be considered a gravitationally collapsed shape.",
+    "source_sentence": "By far the largest of the inner satellites is Proteus, which is about 440 km across in its longest dimension and close to spherical, but not spherical enough to be considered a gravitationally collapsed shape.",
+    "title": "Inner moon",
+    "url": "https://en.wikipedia.org/wiki/Inner_moon"
+  },
+  {
+    "id": "irregular-moon-1",
+    "category": "astronomy",
+    "fact": "As of April 2026, 383 irregular moons are known, orbiting all four of the outer planets (Jupiter, Saturn, Uranus, and Neptune).",
+    "source_sentence": "As of April 2026, 383 irregular moons are known, orbiting all four of the outer planets (Jupiter, Saturn, Uranus, and Neptune).",
+    "title": "Irregular moon",
+    "url": "https://en.wikipedia.org/wiki/Irregular_moon"
+  },
+  {
+    "id": "irregular-moon-2",
+    "category": "astronomy",
+    "fact": "Triton is rather unusual for an irregular moon because Triton is a planetary-mass moon.",
+    "source_sentence": "Triton is rather unusual for an irregular moon because it is a planetary-mass moon; if it is excluded, then Nereid is the largest irregular moon around Neptune.",
+    "title": "Irregular moon",
+    "url": "https://en.wikipedia.org/wiki/Irregular_moon"
+  },
+  {
+    "id": "irregular-moon-3",
+    "category": "astronomy",
+    "fact": "Unlike regular satellites, irregular satellites have orbits that are too distant, eccentric, and inclined to have formed in the circumplanetary disk around their planets, so it is generally accepted that irregular satellites were captured from heliocentric orbits.",
+    "source_sentence": "Unlike regular satellites, the irregular satellites have orbits that are too distant, eccentric, and inclined to have formed in the circumplanetary disk around their planets, so it is generally accepted that irregular satellites were captured from heliocentric orbits.",
+    "title": "Irregular moon",
+    "url": "https://en.wikipedia.org/wiki/Irregular_moon"
+  },
+  {
+    "id": "minor-planet-moon-1",
+    "category": "astronomy",
+    "fact": "The largest known minor-planet moon in absolute size is Pluto's moon Charon, which has about half the diameter of Pluto.",
+    "source_sentence": "The largest known minor-planet moon in absolute size is Pluto's moon Charon, which has about half the diameter of Pluto.",
+    "title": "Minor-planet moon",
+    "url": "https://en.wikipedia.org/wiki/Minor-planet_moon"
+  },
+  {
+    "id": "minor-planet-moon-2",
+    "category": "astronomy",
+    "fact": "In 2021, asteroid 130 Elektra was discovered to have three moons, making 130 Elektra the only known quadruple asteroid.",
+    "source_sentence": "In 2021, 130 Elektra was discovered to have three moons, making it the only known quadruple asteroid.",
+    "title": "Minor-planet moon",
+    "url": "https://en.wikipedia.org/wiki/Minor-planet_moon"
+  },
+  {
+    "id": "minor-planet-moon-3",
+    "category": "astronomy",
+    "fact": "In 1993, the first asteroid moon was confirmed when the Galileo probe discovered the small Dactyl orbiting 243 Ida in the asteroid belt.",
+    "source_sentence": "In 1993, the first asteroid moon was confirmed when the Galileo probe discovered the small Dactyl orbiting 243 Ida in the asteroid belt.",
+    "title": "Minor-planet moon",
+    "url": "https://en.wikipedia.org/wiki/Minor-planet_moon"
+  },
+  {
+    "id": "moonlet-1",
+    "category": "astronomy",
+    "fact": "Up until 1995, moonlets were only hypothetical components of Saturn's F-ring structure, but in that year, Earth passed through Saturn's ring plane.",
+    "source_sentence": "Up until 1995, moonlets were only hypothetical components of Saturn's F-ring structure, but in that year, the Earth passed through Saturn's ring plane.",
+    "title": "Moonlet",
+    "url": "https://en.wikipedia.org/wiki/Moonlet"
+  },
+  {
+    "id": "moonlet-2",
+    "category": "astronomy",
+    "fact": "In 2004, the Cassini spacecraft caught an object 4–5 kilometers in diameter on the outer ring of Saturn's F-ring and then 5 hours later on the inner F-ring, showing that the object had orbited.",
+    "source_sentence": "In 2004, Cassini caught an object 4–5 kilometers in diameter on the outer ring of the F-ring and then 5 hours later on the inner F-ring, showing that the object had orbited.",
+    "title": "Moonlet",
+    "url": "https://en.wikipedia.org/wiki/Moonlet"
+  },
+  {
+    "id": "moonlet-3",
+    "category": "astronomy",
+    "fact": "A moonlet, minor moon, minor natural satellite, or minor satellite is a particularly small natural satellite orbiting a planet, dwarf planet, or minor planet.",
+    "source_sentence": "A moonlet, minor moon, minor natural satellite, or minor satellite is a particularly small natural satellite orbiting a planet, dwarf planet, or minor planet.",
+    "title": "Moonlet",
+    "url": "https://en.wikipedia.org/wiki/Moonlet"
+  },
+  {
+    "id": "naming-of-moons-1",
+    "category": "astronomy",
+    "fact": "Titan was discovered by Huygens in 1655, but Titan was not named until 1847, almost two centuries later.",
+    "source_sentence": "The choice of names is often determined by a satellite's discoverer; however, historically some satellites were not given names for many years after their discovery; for instance, Titan was discovered by Huygens in 1655, but was not named until 1847, almost two centuries later.",
+    "title": "Naming of moons",
+    "url": "https://en.wikipedia.org/wiki/Naming_of_moons"
+  },
+  {
+    "id": "naming-of-moons-2",
+    "category": "astronomy",
+    "fact": "The moons of Mars, Phobos and Deimos, are named after the sons of the god Ares (the Greek equivalent of the Roman god Mars).",
+    "source_sentence": "They are named after the sons of the god Ares (the Greek equivalent of the Roman god Mars).",
+    "title": "Naming of moons",
+    "url": "https://en.wikipedia.org/wiki/Naming_of_moons"
+  },
+  {
+    "id": "naming-of-moons-3",
+    "category": "astronomy",
+    "fact": "In the 17th century, Earth's Moon was sometimes referred to as Proserpina.",
+    "source_sentence": "In the 17th century, the Moon was sometimes referred to as Proserpina.",
+    "title": "Naming of moons",
+    "url": "https://en.wikipedia.org/wiki/Naming_of_moons"
+  },
+  {
+    "id": "planetary-mass-moon-1",
+    "category": "astronomy",
+    "fact": "Two moons in the Solar System, Ganymede and Titan, are larger than the terrestrial planet Mercury, and a third, Callisto, is just slightly smaller than Mercury.",
+    "source_sentence": "Two moons in the Solar System, Ganymede and Titan, are larger than the terrestrial planet Mercury, and a third, Callisto, is just slightly smaller than it, although all three are less massive than Mercury.",
+    "title": "Planetary-mass moon",
+    "url": "https://en.wikipedia.org/wiki/Planetary-mass_moon"
+  },
+  {
+    "id": "planetary-mass-moon-2",
+    "category": "astronomy",
+    "fact": "When in 1610 Galileo discovered the first satellites of another planet, the four Galilean moons of Jupiter, Galileo referred to them as \"four planets flying around the star of Jupiter at unequal intervals and periods, with wonderful swiftness.\"",
+    "source_sentence": "When in 1610 Galileo discovered the first satellites of another planet (the four Galilean moons of Jupiter), he referred to them as \"four planets flying around the star of Jupiter at unequal intervals and periods, with wonderful swiftness.\"",
+    "title": "Planetary-mass moon",
+    "url": "https://en.wikipedia.org/wiki/Planetary-mass_moon"
+  },
+  {
+    "id": "planetary-mass-moon-3",
+    "category": "astronomy",
+    "fact": "Seven moons—Ganymede, Titan, Callisto, Io, Luna, Europa, and Triton—are larger and more massive than the largest and most massive dwarf planets Pluto and Eris.",
+    "source_sentence": "Additionally, seven moons — Ganymede, Titan, Callisto, Io, Luna (Earth's Moon), Europa, and Triton — are larger and more massive than the largest and most massive dwarf planets Pluto and Eris.",
+    "title": "Planetary-mass moon",
+    "url": "https://en.wikipedia.org/wiki/Planetary-mass_moon"
+  },
+  {
+    "id": "provisional-designation-in-astronomy-1",
+    "category": "astronomy",
+    "fact": "As of 2019, approximately 47% of the more than 1,100,000 known minor planets remain unnumbered, as hundreds of thousands had been discovered in the previous two decades, and 4% of numbered objects have been assigned a name.",
+    "source_sentence": "As of 2019, approximately 47% of the more than 1,100,000 known minor planets remain unnumbered, as hundreds of thousands had been discovered in the previous two decades, and 4% of numbered objects have been assigned a name.",
+    "title": "Provisional designation in astronomy",
+    "url": "https://en.wikipedia.org/wiki/Provisional_designation_in_astronomy"
+  },
+  {
+    "id": "provisional-designation-in-astronomy-2",
+    "category": "astronomy",
+    "fact": "The current system of provisional designation of minor planets (asteroids, centaurs and trans-Neptunian objects) has been in place since 1925.",
+    "source_sentence": "The current system of provisional designation of minor planets (asteroids, centaurs and trans-Neptunian objects) has been in place since 1925.",
+    "title": "Provisional designation in astronomy",
+    "url": "https://en.wikipedia.org/wiki/Provisional_designation_in_astronomy"
+  },
+  {
+    "id": "provisional-designation-in-astronomy-3",
+    "category": "astronomy",
+    "fact": "90377 Sedna, a large trans-Neptunian object, had the provisional designation 2003 VB12, meaning 90377 Sedna was identified in the first half of November 2003.",
+    "source_sentence": "90377 Sedna, a large trans-Neptunian object, had the provisional designation 2003 VB12, meaning it was identified in the first half of November 2003 (as indicated by the letter \"V\"), and that it was the 302nd object identified during that time, as 12 cycles of 25 letters give 300, and the letter \"B\" is the second position in the current cycle.",
+    "title": "Provisional designation in astronomy",
+    "url": "https://en.wikipedia.org/wiki/Provisional_designation_in_astronomy"
+  },
+  {
+    "id": "quasi-satellite-1",
+    "category": "astronomy",
+    "fact": "When viewed from the perspective of a planet by an observer facing the Sun, a quasi-satellite will appear to travel in an oblong retrograde loop around the planet.",
+    "source_sentence": "When viewed from the perspective of the planet by an observer facing the Sun, the quasi-satellite will appear to travel in an oblong retrograde loop around the planet.",
+    "title": "Quasi-satellite",
+    "url": "https://en.wikipedia.org/wiki/Quasi-satellite"
+  },
+  {
+    "id": "quasi-satellite-2",
+    "category": "astronomy",
+    "fact": "In early 1989, the Soviet Phobos 2 spacecraft was injected into a quasi-satellite orbit around the Martian moon Phobos, with a mean orbital radius of about 100 kilometres (62 mi) from Phobos.",
+    "source_sentence": "In early 1989, the Soviet Phobos 2 spacecraft was injected into a quasi-satellite orbit around the Martian moon Phobos, with a mean orbital radius of about 100 kilometres (62 mi) from Phobos.",
+    "title": "Quasi-satellite",
+    "url": "https://en.wikipedia.org/wiki/Quasi-satellite"
+  },
+  {
+    "id": "regular-moon-1",
+    "category": "astronomy",
+    "fact": "The largest regular moons are massive enough to be gravitationally rounded, with two regular moons—Ganymede and Titan—being larger than the planet Mercury.",
+    "source_sentence": "The largest regular moons are massive enough to be gravitationally rounded, with two regular moons—Ganymede and Titan—being larger than the planet Mercury.",
+    "title": "Regular moon",
+    "url": "https://en.wikipedia.org/wiki/Regular_moon"
+  },
+  {
+    "id": "regular-moon-2",
+    "category": "astronomy",
+    "fact": "Several regular moons are known to have atmospheres, although only one regular moon—Titan—hosts a significant atmosphere capable of supporting weather and climate.",
+    "source_sentence": "Several are known to have atmospheres, although only one regular moon—Titan—hosts a significant atmosphere capable of supporting weather and climate.",
+    "title": "Regular moon",
+    "url": "https://en.wikipedia.org/wiki/Regular_moon"
+  },
+  {
+    "id": "regular-moon-3",
+    "category": "astronomy",
+    "fact": "In contrast to regular moon systems of the giant planets, giant impacts can give rise to satellites that are unusually massive in proportion to their parent planets; Charon's mass ratio to Pluto is roughly 0.12.",
+    "source_sentence": "In contrast to regular moon systems of the giant planets, giant impacts can give rise satellites that are unusually massive in proportion to their parent planets; Charon's mass ratio to Pluto is roughly 0.12, while Earth's Moon is the fifth most massive moon in the solar system.",
+    "title": "Regular moon",
+    "url": "https://en.wikipedia.org/wiki/Regular_moon"
+  },
+  {
+    "id": "santos-dumont-moonlet-1",
+    "category": "astronomy",
+    "fact": "The moonlet Santos-Dumont was nicknamed after Brazilian-French aviator Alberto Santos-Dumont.",
+    "source_sentence": "It was nicknamed Santos-Dumont after Brazilian-French aviator, Alberto Santos-Dumont.",
+    "title": "Santos-Dumont (moonlet)",
+    "url": "https://en.wikipedia.org/wiki/Santos-Dumont_(moonlet)"
+  },
+  {
+    "id": "santos-dumont-moonlet-2",
+    "category": "astronomy",
+    "fact": "The moonlet Santos-Dumont is too small to be imaged directly, however the propeller feature was imaged in high resolution by the Cassini spacecraft on 21 February, 2017.",
+    "source_sentence": "The moonlet is too small to be imaged directly, however the propeller feature was imaged in high resolution by the Cassini spacecraft on 21 February, 2017.",
+    "title": "Santos-Dumont (moonlet)",
+    "url": "https://en.wikipedia.org/wiki/Santos-Dumont_(moonlet)"
+  },
+  {
+    "id": "tectonics-on-icy-moons-1",
+    "category": "astronomy",
+    "fact": "On 8 September 2014, NASA reported finding evidence of plate tectonics on Europa, a satellite of Jupiter—the first sign of subduction activity on another world other than Earth.",
+    "source_sentence": "On 8 September 2014, NASA reported finding evidence of plate tectonics on Europa, a satellite of Jupiter—the first sign of subduction activity on another world other than Earth.",
+    "title": "Tectonics on icy moons",
+    "url": "https://en.wikipedia.org/wiki/Tectonics_on_icy_moons"
+  },
+  {
+    "id": "tectonics-on-icy-moons-2",
+    "category": "astronomy",
+    "fact": "Titan, the largest moon of Saturn, was reported to show tectonic activity in images taken by the Huygens probe, which landed on Titan on January 14, 2005.",
+    "source_sentence": "Titan, the largest moon of Saturn, was reported to show tectonic activity in images taken by the Huygens probe, which landed on Titan on January 14, 2005.",
+    "title": "Tectonics on icy moons",
+    "url": "https://en.wikipedia.org/wiki/Tectonics_on_icy_moons"
+  },
+  {
+    "id": "tectonics-on-icy-moons-3",
+    "category": "astronomy",
+    "fact": "The Valhalla ring system on Callisto is one of the most well-preserved examples of concentric and radial scarps formed by a collapsed impact basin.",
+    "source_sentence": "The Valhalla ring system on Callisto is one of the most well-preserved examples of these features.",
+    "title": "Tectonics on icy moons",
+    "url": "https://en.wikipedia.org/wiki/Tectonics_on_icy_moons"
+  },
+  {
+    "id": "temporary-satellite-1",
+    "category": "astronomy",
+    "fact": "Earth has at least one temporary satellite 1 m (3.3 ft) across at any given time, but temporary satellites are too faint to detect by current surveys.",
+    "source_sentence": "Earth has at least one temporary satellite 1 m (3.3 ft) across at any given time, but they are too faint to detect by current surveys.",
+    "title": "Temporary satellite",
+    "url": "https://en.wikipedia.org/wiki/Temporary_satellite"
+  },
+  {
+    "id": "temporary-satellite-2",
+    "category": "astronomy",
+    "fact": "The artificial temporary satellite J002E3 was identified as the third stage of the Saturn V rocket that carried Apollo 12 to the Moon.",
+    "source_sentence": "J002E3 was identified as the third stage of the Saturn V rocket that carried Apollo 12 to the Moon.",
+    "title": "Temporary satellite",
+    "url": "https://en.wikipedia.org/wiki/Temporary_satellite"
+  },
+  {
+    "id": "temporary-satellite-3",
+    "category": "astronomy",
+    "fact": "From 29 September 2024 to 25 November 2024, 2024 PT5 was temporarily captured by Earth, though 2024 PT5 did not complete a full revolution.",
+    "source_sentence": "From 29 September 2024 to 25 November 2024, 2024 PT5 was temporarily captured by Earth, though it did not complete a full revolution.",
+    "title": "Temporary satellite",
+    "url": "https://en.wikipedia.org/wiki/Temporary_satellite"
+  },
+  {
+    "id": "timeline-of-discovery-of-solar-system-planets-and-their-moons-1",
+    "category": "astronomy",
+    "fact": "The discovery of Amalthea marks the first time the Roman numerals were not adjusted with the discovery of a new satellite; from then on they reflected order of discovery rather than distance from the parent planet.",
+    "source_sentence": "The discovery of Amalthea marks the first time the Roman numerals were not adjusted with the discovery of a new satellite; from then on they reflected order of discovery rather than distance from the parent planet.",
+    "title": "Timeline of discovery of Solar System planets and their moons",
+    "url": "https://en.wikipedia.org/wiki/Timeline_of_discovery_of_Solar_System_planets_and_their_moons"
+  },
+  {
+    "id": "timeline-of-discovery-of-solar-system-planets-and-their-moons-2",
+    "category": "astronomy",
+    "fact": "The International Astronomical Union (IAU) eventually started officially approving satellite names in the late 1970s.",
+    "source_sentence": "The International Astronomical Union (IAU) eventually started officially approving names in the late 1970s.",
+    "title": "Timeline of discovery of Solar System planets and their moons",
+    "url": "https://en.wikipedia.org/wiki/Timeline_of_discovery_of_Solar_System_planets_and_their_moons"
+  },
+  {
+    "id": "tug-of-war-astronomy-1",
+    "category": "astronomy",
+    "fact": "The tug of war in astronomy is the ratio of planetary and solar attractions on a natural satellite.",
+    "source_sentence": "The tug of war in astronomy is the ratio of planetary and solar attractions on a natural satellite.",
+    "title": "Tug of war (astronomy)",
+    "url": "https://en.wikipedia.org/wiki/Tug_of_war_(astronomy)"
+  },
+  {
+    "id": "tug-of-war-astronomy-2",
+    "category": "astronomy",
+    "fact": "Unlike other satellites of the Solar System, the solar attraction on the Moon is more than that of Earth.",
+    "source_sentence": "Unlike other satellites of the Solar System, the solar attraction on the Moon is more than that of its primary.",
+    "title": "Tug of war (astronomy)",
+    "url": "https://en.wikipedia.org/wiki/Tug_of_war_(astronomy)"
   }
 ]
