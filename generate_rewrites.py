@@ -992,11 +992,16 @@ def cmd_assign_categories(args):
 
 
 def cmd_list(args):
+    count_only = bool(args.count)
+    count = 0
     for c in load_candidates(Path(args.review)):
         if args.status and c["status"] != args.status:
             continue
-        cat = c.get("category", "NO CATEGORY")
-        print(f'[{c["status"]}] {c["id"]} ({cat})\n  {c["fact"]}\n  source: {c["source_sentence"]}\n')
+        count += 1
+        if not count_only:
+            cat = c.get("category", "NO CATEGORY")
+            print(f'[{c["status"]}] {c["id"]} ({cat})\n  {c["fact"]}\n  source: {c["source_sentence"]}\n')
+    print(f"Total facts with status '{args.status}': {count}")
 
 
 def _set_status_and_maybe_publish(args, approve: bool):
@@ -1137,6 +1142,7 @@ def main():
 
     l = sub.add_parser("list", parents=[common])
     l.add_argument("--status", choices=["pending", "approved", "rejected"], default="pending")
+    l.add_argument("--count", action="store_true")
     l.set_defaults(func=cmd_list)
 
     a = sub.add_parser("approve", parents=[common])
