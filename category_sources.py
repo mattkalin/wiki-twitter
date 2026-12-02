@@ -30,5 +30,8 @@ CATEGORY_SOURCES = {
     "vegetables": ["Category:Vegetables"],
     "astronomy": ["Category:Planets of the Solar System", "Category:Moons"],
     "chemistry": ["Category:Chemical elements"],
-    "geography": ["Category:Rivers of the United States"],
+    "geography": ["Category:Rivers of the United States", "Category:Seven Summits", 
+                  "Category:Oceans"],
+    "sports": ["Category:Olympic Games", "Category:Olympic Games by host country"],
+    "languages":["Category:Lingua francas"],
 }

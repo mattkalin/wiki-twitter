@@ -1055,3 +1055,80 @@ class CategoryCacheTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+class ResolveFactCategoryTests(unittest.TestCase):
+    """Category lookup from CATEGORY_SOURCES. No network: nothing here calls Wikipedia or Gemini."""
+
+    def test_listed_name_resolves_to_its_fact_category(self):
+        self.assertEqual(gr.resolve_fact_category("Category:United Kingdom in World War I"),
+                         "european-history")
+
+    def test_prefix_is_optional(self):
+        self.assertEqual(gr.resolve_fact_category("United Kingdom in World War I"),
+                         "european-history")
+
+    def test_unlisted_name_raises(self):
+        with self.assertRaises(ValueError) as ctx:
+            gr.resolve_fact_category("Category:Lakes of Canada")
+        self.assertIn("not in any CATEGORY_SOURCES list", str(ctx.exception))
+
+    def test_name_listed_under_two_categories_raises(self):
+        from unittest import mock
+        extra = dict(gr.CATEGORY_SOURCES)
+        extra["popes"] = ["Category:Popes"]
+        extra["roman-emperors"] = ["Category:Popes"]
+        with mock.patch.dict(gr.CATEGORY_SOURCES, extra, clear=True):
+            with self.assertRaises(ValueError) as ctx:
+                gr.resolve_fact_category("Category:Popes")
+        self.assertIn("several fact categories", str(ctx.exception))
+
+    def test_override_matching_the_listing_is_accepted(self):
+        self.assertEqual(gr.resolve_fact_category("Category:Popes", "popes"), "popes")
+
+    def test_override_disagreeing_with_listing_raises(self):
+        with self.assertRaises(ValueError) as ctx:
+            gr.resolve_fact_category("Category:Popes", "animals")
+        self.assertIn("does not match", str(ctx.exception))
+        self.assertIn("'popes'", str(ctx.exception))
+
+    def test_override_for_unlisted_category_raises(self):
+        with self.assertRaises(ValueError):
+            gr.resolve_fact_category("Category:Lakes of Canada", "geography")
+
+    def test_cmd_generate_stops_before_any_network_request(self):
+        import argparse
+        from unittest import mock
+        args = argparse.Namespace(
+            titles=None, category="Category:Lakes of Canada", pageviews_month=None,
+            fact_category=None, limit=None, contact="you@example.com", delay=0.0,
+            raw_dir=tempfile.mkdtemp(), subcategories=False, depth=None,
+            max_categories=100, refetch=False, review="review/candidates.json")
+        with mock.patch.object(gr, "load_api_key", return_value="k"), \
+             mock.patch.object(gr, "WikiClient") as client, \
+             mock.patch.object(gr, "pick_titles") as pick, \
+             contextlib.redirect_stderr(io.StringIO()):
+            with self.assertRaises(SystemExit) as ctx:
+                gr.cmd_generate(args)
+        self.assertIn("not in any CATEGORY_SOURCES list", str(ctx.exception.code))
+        client.assert_not_called()
+        pick.assert_not_called()
+
+    def test_cmd_generate_sets_resolved_fact_category(self):
+        import argparse
+        from unittest import mock
+        args = argparse.Namespace(
+            titles=None, category="Category:Popes", pageviews_month=None,
+            fact_category=None, limit=None, contact="you@example.com", delay=0.0,
+            raw_dir=tempfile.mkdtemp(), subcategories=False, depth=None,
+            max_categories=100, refetch=False, review="review/candidates.json")
+
+        class Stop(Exception):
+            pass
+
+        with mock.patch.object(gr, "load_api_key", return_value="k"), \
+             mock.patch.object(gr, "WikiClient"), \
+             mock.patch.object(gr, "pick_titles", side_effect=Stop) as pick:
+            with self.assertRaises(Stop):
+                gr.cmd_generate(args)
+        self.assertEqual(args.fact_category, "popes")
+        pick.assert_called_once()

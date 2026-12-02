@@ -160,6 +160,31 @@ def check_category(category):
     return category
 
 
+def resolve_fact_category(category: str, override=None) -> str:
+    """Fact category for a Wikipedia category name, from CATEGORY_SOURCES.
+
+    The name must appear in exactly one CATEGORY_SOURCES list. Raises ValueError
+    (the run stops before any network request) when the name is not listed, when
+    it is listed under more than one fact category, or when an explicit override
+    names a different fact category than the listing gives. An override is accepted
+    only when the category is listed, so it can confirm the lookup but never move
+    a category into another bucket.
+    """
+    name = category if category.startswith("Category:") else "Category:" + category
+    matches = sorted(slug for slug, names in CATEGORY_SOURCES.items() if name in names)
+    if not matches:
+        raise ValueError(f"{name!r} is not in any CATEGORY_SOURCES list in category_sources.py. "
+                         "Add it there before running it.")
+    if len(matches) > 1:
+        raise ValueError(f"{name!r} is listed under several fact categories "
+                         f"({', '.join(matches)}); fix category_sources.py.")
+    found = matches[0]
+    if override is not None and override != found:
+        raise ValueError(f"--fact-category {override!r} does not match {name!r}, "
+                         f"which category_sources.py lists under {found!r}.")
+    return found
+
+
 def parse_titles_file(text: str, default_category=None):
     """Lines are 'Title<TAB>category'. A line without a tab uses default_category
     (from --fact-category). Returns [(title, category), ...]. Raises ValueError
@@ -765,6 +790,12 @@ def pick_titles(args, client, raw_dir: Path):
 def cmd_generate(args):
     global RUN_ID
     RUN_ID = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    # Resolve the category before the Gemini key check, so a bad --category fails fast.
+    if args.category and not args.titles:
+        try:
+            args.fact_category = resolve_fact_category(args.category, args.fact_category)
+        except ValueError as exc:
+            sys.exit(f"--category: {exc}")
     api_key = load_api_key()
     if not api_key:
         sys.exit("No Gemini key found. Set GEMINI_API_KEY or create "
@@ -1106,7 +1137,7 @@ def main():
     src.add_argument("--titles", help="file with 'Title<TAB>category' per line "
                                       "(a line with no tab uses --fact-category)")
     src.add_argument("--category", help="Wikipedia category, e.g. 'Category:Popes'; "
-                                        "needs --fact-category")
+                                        "fact category comes from CATEGORY_SOURCES; --fact-category only confirms it")
     src.add_argument("--pageviews-month", help="completed month, YYYY-MM; needs --fact-category")
     g.add_argument("--fact-category", choices=sorted(ALLOWED_CATEGORIES),
                    help="category for every title from --category, --pageviews-month, "
