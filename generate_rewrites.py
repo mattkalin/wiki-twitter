@@ -20,6 +20,8 @@ Usage:
   python3 generate_rewrites.py list
   python3 generate_rewrites.py approve wikipedia-franklin-1 wikipedia-franklin-2
   python3 generate_rewrites.py approve --all --max-per-category 30 --facts review/staging.json
+  python3 generate_rewrites.py approve list-of-states-and-territories-of-the-united-states-1 \
+      --fact "As of 2026, Washington, D.C. has a larger population than Wyoming and Vermont." --allow-year
   python3 generate_rewrites.py reject  wikipedia-franklin-3
 
 Re-running `generate` is safe: titles already processed are skipped.
@@ -80,6 +82,8 @@ BANNED_PATTERNS = [re.compile(p, re.I) for p in (
 
 PRONOUN_START = re.compile(r"^(He|She|It|They|This|These)\s")
 NUMBER = re.compile(r"\d[\d,.]*\d|\d")
+# The only number a reviewer may add to a fact: one "as of YEAR" qualifier, and only with --allow-year.
+AS_OF_YEAR = re.compile(r"\bas of (1[5-9]\d\d|20\d\d)\b", re.I)
 
 PROMPT_RULES = """You write short fun facts from Wikipedia article text.
 Return JSON only, with no preamble and no Markdown. Shape:
@@ -212,8 +216,12 @@ def parse_titles_file(text: str, default_category=None):
 
 # ---------- Verification (never trust the model) ----------
 
-def verify_fact(fact, source_sentence, article_text):
-    """Return None if the fact passes, otherwise a short rejection reason."""
+def verify_fact(fact, source_sentence, article_text, allow_year=False):
+    """Return None if the fact passes, otherwise a short rejection reason.
+
+    allow_year: a reviewer-written fact may add one 'as of YEAR' qualifier that the
+    source sentence does not contain. That is the only exception to the number rule.
+    """
     fact = norm(fact)
     src = norm(source_sentence)
     if not src or src not in norm(article_text):
@@ -229,7 +237,8 @@ def verify_fact(fact, source_sentence, article_text):
     if len(fact) > 2 * len(src):
         return "fact more than 2x source sentence length"
     src_numbers = set(NUMBER.findall(src))
-    for num in NUMBER.findall(fact):
+    checked = AS_OF_YEAR.sub("", fact, count=1) if allow_year else fact
+    for num in NUMBER.findall(checked):
         if num not in src_numbers:
             return f"number {num} not in source sentence"
     return None
@@ -333,6 +342,21 @@ def load_cached_article(raw_dir: Path, title: str):
     if not sep or not name:
         return None
     return name, text
+
+
+def find_article_text(raw_dir: Path, title: str):
+    """Cached article text for a candidate's title, or None. Candidate titles are page
+    titles, while cache files are named for the requested title, so a redirect needs a
+    lookup through the TITLE header."""
+    cached = load_cached_article(raw_dir, title)
+    if cached:
+        return cached[1]
+    for entry in read_cache_entries(raw_dir):
+        if entry["title"] == title:
+            found = load_cached_article(raw_dir, entry["requested"])
+            if found:
+                return found[1]
+    return None
 
 
 # ---------- Wikipedia body text ----------
@@ -1069,6 +1093,10 @@ def _set_status_and_maybe_publish(args, approve: bool):
     if not ids:
         print("No candidate ids given (use ids, or --all for every pending candidate).")
         return
+    new_fact = getattr(args, "fact", None)
+    if approve and new_fact is not None and len(ids) != 1:
+        print("--fact needs exactly one candidate id.", file=sys.stderr)
+        return
     cap = getattr(args, "max_per_category", None)
     facts_path = Path(args.facts)
     facts = json.loads(facts_path.read_text(encoding="utf-8")) if facts_path.exists() else []
@@ -1086,6 +1114,26 @@ def _set_status_and_maybe_publish(args, approve: bool):
         if c["status"] == "rejected":
             print(f"{cid} was rejected; not approving", file=sys.stderr)
             continue
+        if new_fact is not None:
+            if c["status"] == "approved":
+                print(f"{cid} is already approved; --fact cannot change it. Edit facts.json by hand.",
+                      file=sys.stderr)
+                continue
+            article = find_article_text(Path(getattr(args, "raw_dir", "raw")), c["title"])
+            if article is None:
+                print(f"{cid} not approved: no cached article text for {c['title']!r} under raw/articles; "
+                      "the new fact cannot be checked against it.", file=sys.stderr)
+                continue
+            reason = verify_fact(new_fact, c["source_sentence"], article,
+                                 allow_year=getattr(args, "allow_year", False))
+            if reason:
+                hint = (" (if this is an 'as of YEAR' qualifier, pass --allow-year)"
+                        if reason.startswith("number ") and not getattr(args, "allow_year", False) else "")
+                print(f"{cid} not approved: replacement fact fails checks: {reason}{hint}", file=sys.stderr)
+                continue
+            c.setdefault("original_fact", c["fact"])
+            c["fact"] = norm(new_fact)
+            c["reworded_at"] = dt.datetime.now(dt.timezone.utc).isoformat()
         if cid in seen:
             print(f"{cid} already in {facts_path}; skipping duplicate")
             c["status"] = "approved"
@@ -1311,6 +1359,13 @@ def main():
     a.add_argument("--all", action="store_true", help="approve every pending candidate")
     a.add_argument("--max-per-category", type=int, default=None,
                    help="stop approving a category once facts.json has this many of it")
+    a.add_argument("--fact", default=None,
+                   help="approve ONE pending candidate with this replacement fact text. The text is "
+                        "checked against the candidate's source sentence and cached article. The "
+                        "original text is kept in original_fact.")
+    a.add_argument("--allow-year", action="store_true",
+                   help="with --fact: allow one 'as of YEAR' qualifier the source sentence lacks")
+    a.add_argument("--raw-dir", default="raw", help="where the article cache lives (for --fact checks)")
     a.set_defaults(func=cmd_approve)
 
     ac = sub.add_parser("assign-categories", parents=[common],

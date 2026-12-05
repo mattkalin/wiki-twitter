@@ -1216,3 +1216,128 @@ class BatchReportTests(unittest.TestCase):
 
     def test_empty_log_reports_no_batches(self):
         self.assertIn("No Gemini batches", self._run_report([{"event": "run_start"}]))
+
+class VerifyFactYearTests(unittest.TestCase):
+    """Only one 'as of YEAR' qualifier may be added, and only with allow_year=True."""
+
+    def test_year_qualifier_rejected_by_default(self):
+        fact = "As of 2026, Benjamin Franklin calculated that America's population was doubling every 20 years."
+        self.assertIn("number 2026", gr.verify_fact(fact, GOOD_SRC, ARTICLE))
+
+    def test_year_qualifier_allowed_with_flag(self):
+        fact = "As of 2026, Benjamin Franklin calculated that America's population was doubling every 20 years."
+        self.assertIsNone(gr.verify_fact(fact, GOOD_SRC, ARTICLE, allow_year=True))
+
+    def test_other_new_number_still_rejected_with_flag(self):
+        fact = "As of 2026, Benjamin Franklin calculated that America's population was doubling every 40 years."
+        self.assertIn("number 40", gr.verify_fact(fact, GOOD_SRC, ARTICLE, allow_year=True))
+
+    def test_year_without_as_of_still_rejected_with_flag(self):
+        fact = "In 2026, Benjamin Franklin calculated that America's population was doubling every 20 years."
+        self.assertIn("number 2026", gr.verify_fact(fact, GOOD_SRC, ARTICLE, allow_year=True))
+
+    def test_only_one_qualifier_is_exempt(self):
+        fact = ("As of 2026, Benjamin Franklin calculated that America's population was doubling "
+                "every 20 years, as of 2027.")
+        self.assertIn("number 2027", gr.verify_fact(fact, GOOD_SRC, ARTICLE, allow_year=True))
+
+    def test_year_in_source_needs_no_flag(self):
+        src = "Franklin's population estimate, as of 2013, was doubling every 20 years."
+        art = "Benjamin Franklin was an American polymath. " + src
+        fact = "As of 2013, Benjamin Franklin's population estimate was doubling every 20 years."
+        self.assertIsNone(gr.verify_fact(fact, src, art))
+
+
+class FindArticleTextTests(unittest.TestCase):
+    def setUp(self):
+        self.raw = Path(tempfile.mkdtemp()) / "raw"
+
+    def test_exact_title_found(self):
+        gr.save_cached_article(self.raw, "Benjamin Franklin", "Benjamin Franklin", ARTICLE, "animals")
+        self.assertEqual(gr.find_article_text(self.raw, "Benjamin Franklin"), ARTICLE)
+
+    def test_redirect_found_through_title_header(self):
+        # Cache file is named for the requested title; the candidate carries the page title.
+        gr.save_cached_article(self.raw, "Ben Franklin", "Benjamin Franklin", ARTICLE, "animals")
+        self.assertEqual(gr.find_article_text(self.raw, "Benjamin Franklin"), ARTICLE)
+
+    def test_missing_article_returns_none(self):
+        self.assertIsNone(gr.find_article_text(self.raw, "Benjamin Franklin"))
+
+
+class ApproveWithFactTests(unittest.TestCase):
+    NEW_FACT = "Benjamin Franklin calculated that America's population doubled every 20 years."
+
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+        self.review = self.tmp / "candidates.json"
+        self.facts = self.tmp / "facts.json"
+        self.raw = self.tmp / "raw"
+        gr.save_cached_article(self.raw, "Benjamin Franklin", "Benjamin Franklin", ARTICLE, "animals")
+        cand = {"id": "benjamin-franklin-1", "title": "Benjamin Franklin", "category": "animals",
+                "url": "https://en.wikipedia.org/wiki/Benjamin_Franklin", "fact": GOOD_FACT,
+                "source_sentence": GOOD_SRC, "status": "pending", "model": "test",
+                "generated_at": "2026-11-28T00:00:00+00:00"}
+        gr.write_json_atomic(self.review, [cand])
+
+    def _args(self, ids, fact=None, allow_year=False):
+        class A: pass
+        a = A()
+        a.ids, a.review, a.facts = ids, str(self.review), str(self.facts)
+        a.fact, a.allow_year, a.raw_dir = fact, allow_year, str(self.raw)
+        return a
+
+    def _candidate(self):
+        return json.loads(self.review.read_text())[0]
+
+    def _facts(self):
+        return json.loads(self.facts.read_text()) if self.facts.exists() else []
+
+    def test_replacement_fact_approved_and_original_kept(self):
+        gr.cmd_approve(self._args(["benjamin-franklin-1"], fact=self.NEW_FACT))
+        self.assertEqual(self._candidate()["status"], "approved")
+        self.assertEqual(self._candidate()["original_fact"], GOOD_FACT)
+        self.assertIn("reworded_at", self._candidate())
+        facts = json.loads(self.facts.read_text())
+        self.assertEqual(facts[0]["fact"], self.NEW_FACT)
+        self.assertEqual(set(facts[0]),
+                         {"id", "category", "fact", "source_sentence", "title", "url"})
+
+    def test_replacement_with_unsupported_number_not_approved(self):
+        bad = "Benjamin Franklin calculated that America's population doubled every 40 years."
+        gr.cmd_approve(self._args(["benjamin-franklin-1"], fact=bad))
+        self.assertEqual(self._candidate()["status"], "pending")
+        self.assertNotIn("original_fact", self._candidate())
+        self.assertEqual(self._facts(), [])
+
+    def test_year_qualifier_needs_flag(self):
+        fact = "As of 2026, " + self.NEW_FACT[0].lower() + self.NEW_FACT[1:]
+        gr.cmd_approve(self._args(["benjamin-franklin-1"], fact=fact))
+        self.assertEqual(self._candidate()["status"], "pending")
+        gr.cmd_approve(self._args(["benjamin-franklin-1"], fact=fact, allow_year=True))
+        self.assertEqual(self._candidate()["status"], "approved")
+        self.assertEqual(json.loads(self.facts.read_text())[0]["fact"], fact)
+
+    def test_fact_needs_exactly_one_id(self):
+        gr.cmd_approve(self._args(["benjamin-franklin-1", "benjamin-franklin-1"], fact=self.NEW_FACT))
+        self.assertEqual(self._candidate()["status"], "pending")
+        self.assertEqual(self._facts(), [])
+
+    def test_fact_refused_on_already_approved_candidate(self):
+        gr.cmd_approve(self._args(["benjamin-franklin-1"]))
+        gr.cmd_approve(self._args(["benjamin-franklin-1"], fact=self.NEW_FACT))
+        self.assertEqual(self._candidate()["fact"], GOOD_FACT)
+        self.assertNotIn("original_fact", self._candidate())
+
+    def test_fact_refused_without_cached_article(self):
+        a = self._args(["benjamin-franklin-1"], fact=self.NEW_FACT)
+        a.raw_dir = str(self.tmp / "no-such-raw")
+        gr.cmd_approve(a)
+        self.assertEqual(self._candidate()["status"], "pending")
+        self.assertEqual(self._facts(), [])
+
+    def test_reject_path_ignores_fact_argument(self):
+        a = self._args(["benjamin-franklin-1"], fact=self.NEW_FACT)
+        gr.cmd_reject(a)
+        self.assertEqual(self._candidate()["status"], "rejected")
+        self.assertNotIn("original_fact", self._candidate())
