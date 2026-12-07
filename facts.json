@@ -15990,5 +15990,141 @@
     "source_sentence": "The French leader General Charles de Gaulle was not invited to either the Yalta or Potsdam Conferences, a diplomatic slight that was the occasion for deep and lasting resentment.",
     "title": "Yalta Conference",
     "url": "https://en.wikipedia.org/wiki/Yalta_Conference"
+  },
+  {
+    "id": "carolina-panthers-1",
+    "category": "sports",
+    "fact": "Carolina Panthers founder Jerry Richardson was a former Baltimore Colts wide receiver who used his 1959 league championship bonus to co-franchise the first Hardee's restaurant in Spartanburg, South Carolina.",
+    "source_sentence": "A North Carolina native, Richardson was a former wide receiver on the Baltimore Colts who had used his 1959 league championship bonus to co-franchise the first Hardee's restaurant in Spartanburg, SC, eventually expanding to a chain of franchises as co-founder of Spartan Food Systems before becoming president and CEO of Flagstar.",
+    "title": "Carolina Panthers",
+    "url": "https://en.wikipedia.org/wiki/Carolina_Panthers"
+  },
+  {
+    "id": "cincinnati-bengals-1",
+    "category": "sports",
+    "fact": "Cincinnati's city zoo was home to a rare white Bengal tiger when the Cincinnati Bengals football team was established.",
+    "source_sentence": "The city's world-renowned zoo was also home to a rare white Bengal tiger.",
+    "title": "Cincinnati Bengals",
+    "url": "https://en.wikipedia.org/wiki/Cincinnati_Bengals"
+  },
+  {
+    "id": "dallas-cowboys-1",
+    "category": "sports",
+    "fact": "Before Dallas was granted an NFL team, Clint Murchison Jr. bought the rights to the Washington Redskins' fight song \"Hail to the Redskins\" for $2,500 to pressure Washington owner George Preston Marshall.",
+    "source_sentence": "Angry with Marshall, Breeskin approached Murchison's attorney to sell him the rights to the song before the expansion vote in 1959: Murchison subsequently purchased \"Hail to the Redskins\" for $2,500.",
+    "title": "Dallas Cowboys",
+    "url": "https://en.wikipedia.org/wiki/Dallas_Cowboys"
+  },
+  {
+    "id": "houston-texans-2",
+    "category": "sports",
+    "fact": "Following the Texas Rangers' 2023 World Series victory, the Houston Texans became the only major professional sports franchise based in Texas without a league championship.",
+    "source_sentence": "After the Texas Rangers won the 2023 World Series, the Houston Texans became the only major professional sports franchise currently based in Texas without a league championship.",
+    "title": "Houston Texans",
+    "url": "https://en.wikipedia.org/wiki/Houston_Texans"
+  },
+  {
+    "id": "pittsburgh-steelers-2",
+    "category": "sports",
+    "fact": "To cope with player shortages in World War II, the Pittsburgh Steelers merged with the Philadelphia Eagles in 1943 to form the Steagles.",
+    "source_sentence": "During the 1943 season, they merged with the Philadelphia Eagles forming the \"Phil-Pitt Eagles\" and were known as the \"Steagles\".",
+    "title": "Pittsburgh Steelers",
+    "url": "https://en.wikipedia.org/wiki/Pittsburgh_Steelers"
+  },
+  {
+    "id": "tampa-bay-buccaneers-1",
+    "category": "sports",
+    "fact": "The 1976 Tampa Bay Buccaneers were the first team in the Super Bowl era to finish an entire season without winning a game.",
+    "source_sentence": "Until the Detroit Lions in 2008, the 1976 Buccaneers were the only Super Bowl-era team to go winless in a whole season.",
+    "title": "Tampa Bay Buccaneers",
+    "url": "https://en.wikipedia.org/wiki/Tampa_Bay_Buccaneers"
+  },
+  {
+    "id": "charlotte-hornets-1",
+    "category": "sports",
+    "fact": "The Charlotte Hornets team name originates from British General Cornwallis, who allegedly described Charlotte as a hornet's nest of rebellion following a 1780 battle.",
+    "source_sentence": "The name originates from British General Cornwallis, who allegedly described the city as \"a hornet's nest of rebellion\" following the Battle of Charlotte in 1780, though it was first attested in 1819.",
+    "title": "Charlotte Hornets",
+    "url": "https://en.wikipedia.org/wiki/Charlotte_Hornets"
+  },
+  {
+    "id": "new-york-giants-2",
+    "category": "sports",
+    "fact": "Following a game against the New York Giants, Notre Dame coach Knute Rockne praised them as the greatest football machine he had ever seen.",
+    "source_sentence": "When it was all over, Coach Rockne told his team, \"That was the greatest football machine I ever saw. I am glad none of you got hurt.\"",
+    "title": "New York Giants",
+    "url": "https://en.wikipedia.org/wiki/New_York_Giants"
+  },
+  {
+    "id": "oklahoma-city-thunder-2",
+    "category": "sports",
+    "fact": "During the Orlando Pro Summer League, Oklahoma City Thunder players wore generic black and white jerseys reading \"OKC-NBA\" against an outline of a basketball.",
+    "source_sentence": "The players wore generic black and white jerseys reading \"OKC-NBA\" against an outline of a basketball.",
+    "title": "Oklahoma City Thunder",
+    "url": "https://en.wikipedia.org/wiki/Oklahoma_City_Thunder"
+  },
+  {
+    "id": "atlanta-hawks-3",
+    "category": "sports",
+    "fact": "The Atlanta Hawks currently own the second-longest drought of not winning an NBA championship at 67 seasons.",
+    "source_sentence": "The Hawks currently own the second-longest drought (behind the Sacramento Kings) of not winning an NBA championship at 67 seasons.",
+    "title": "Atlanta Hawks",
+    "url": "https://en.wikipedia.org/wiki/Atlanta_Hawks"
+  },
+  {
+    "id": "las-vegas-raiders-1",
+    "category": "sports",
+    "fact": "The Oakland Raiders' pirate emblem, wearing a football helmet, was reportedly created as a rendition of actor Randolph Scott.",
+    "source_sentence": "The now-familiar team emblem of a pirate (or \"raider\") wearing a football helmet was created, reportedly a rendition of actor Randolph Scott.",
+    "title": "Las Vegas Raiders",
+    "url": "https://en.wikipedia.org/wiki/Las_Vegas_Raiders"
+  },
+  {
+    "id": "minnesota-vikings-2",
+    "category": "sports",
+    "fact": "Ole Haugsrud's high school, Central High School in Superior, Wisconsin, also had teams called the Vikings with a similar purple-and-yellow color scheme.",
+    "source_sentence": "The teams from Ole Haugsrud's high school, Central High School in Superior, Wisconsin, were also called the Vikings and had a similar purple-and-yellow color scheme.",
+    "title": "Minnesota Vikings",
+    "url": "https://en.wikipedia.org/wiki/Minnesota_Vikings"
+  },
+  {
+    "id": "philadelphia-eagles-2",
+    "category": "sports",
+    "fact": "In 1935, Eagles co-owner Bert Bell proposed an annual college draft to equalize talent across the NFL.",
+    "source_sentence": "In 1935, Bell proposed an annual college draft to equalize talent across the league.",
+    "title": "Philadelphia Eagles",
+    "url": "https://en.wikipedia.org/wiki/Philadelphia_Eagles"
+  },
+  {
+    "id": "new-york-jets-2",
+    "category": "sports",
+    "fact": "As of 2026, the Jets have the longest championship drought among New York City metro area major professional sports teams, having passed the Rangers' 54-year drought in 2023.",
+    "source_sentence": "The Jets also have the longest championship drought among New York's major professional sports franchises, having eclipsed the New York Rangers' 54-year drought (from 1940 to 1994) in 2023.",
+    "title": "New York Jets",
+    "url": "https://en.wikipedia.org/wiki/New_York_Jets"
+  },
+  {
+    "id": "san-francisco-49ers-1",
+    "category": "sports",
+    "fact": "During the 1950s, the San Francisco 49ers' Million Dollar Backfield included four future Hall of Famers: quarterback Y. A. Tittle and running backs John Henry Johnson, Hugh McElhenny, and Joe Perry.",
+    "source_sentence": "During the decade of the 1950s, the 49ers were known for their so-called \"Million Dollar Backfield\", consisting of four future Hall of Fame members: quarterback Y. A. Tittle and running backs John Henry Johnson, Hugh McElhenny, and Joe Perry.",
+    "title": "San Francisco 49ers",
+    "url": "https://en.wikipedia.org/wiki/San_Francisco_49ers"
+  },
+  {
+    "id": "kansas-city-royals-2",
+    "category": "sports",
+    "fact": "The Kansas City Royals' franchise board voted 6–1 to select 'Royals' as the team's name out of 17,000 fan submissions.",
+    "source_sentence": "The name was selected out of 17,000 submissions and the Royals Board voted 6–1 to adopt the name.",
+    "title": "Kansas City Royals",
+    "url": "https://en.wikipedia.org/wiki/Kansas_City_Royals"
+  },
+  {
+    "id": "cincinnati-reds-1",
+    "category": "sports",
+    "fact": "In 1876, the Cincinnati Reds angered National League president William Hulbert by selling beer during games and renting out their ballpark on Sundays.",
+    "source_sentence": "In 1876, Cincinnati became one of the charter members of the new National League (NL), but the club ran afoul of league organizer and longtime president William Hulbert for selling beer during games and renting out its ballpark on Sundays.",
+    "title": "Cincinnati Reds",
+    "url": "https://en.wikipedia.org/wiki/Cincinnati_Reds"
   }
 ]

@@ -21,7 +21,8 @@ CATEGORY_SOURCES = {
                           "Category:Monarchs of Great Britain"],
     "history": [],
     "european-history": ["Category:Early modern history of France", "Category:Modern history of France",
-                         "Category:United Kingdom in World War I", "Category:United Kingdom in World War II"],
+                         "Category:United Kingdom in World War I", "Category:United Kingdom in World War II",
+                         "Category:Roman Empire"],
     "american-history": ["Category:United States in World War I", "Category:United States in World War II",
                          "Category:Aftermath of World War II in the United States"],
     "popes": ["Category:Popes"],
@@ -32,6 +33,7 @@ CATEGORY_SOURCES = {
     "chemistry": ["Category:Chemical elements"],
     "geography": ["Category:Rivers of the United States", "Category:Seven Summits", 
                   "Category:Oceans"],
-    "sports": ["Category:Olympic Games", "Category:Olympic Games by host country"],
+    "sports": ["Category:Olympic Games", "Category:Olympic Games by host country",
+               "Category:NFL teams", "Category:NBA teams", "Category:Major League Baseball teams"],
     "languages":["Category:Lingua francas"],
 }
