@@ -1,8 +1,4 @@
-raw/*.json
-raw/*.jsonl
-raw/*.txt
-raw/articles
-raw/categories
+raw/
 *.json.tmp
 sample-*.txt
 .DS_Store
