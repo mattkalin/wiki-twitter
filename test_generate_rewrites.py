@@ -1784,6 +1784,14 @@ class PromptRuleTests(unittest.TestCase):
         self.assertIn('join them with " ... "', rule)
         self.assertNotIn("exact sentence", rule)
 
+    def test_rule_two_names_subject_once_then_uses_pronouns(self):
+        rule = next(l for l in gr.PROMPT_RULES.splitlines() if l.startswith("2. "))
+        self.assertIn("use the name only once", rule)
+        self.assertIn("refer to the subject with pronouns", rule)
+        self.assertIn("Do not start the fact with a pronoun", rule)
+        self.assertIn("more than one subject", rule)
+        self.assertIn("in his first at bat", rule)
+
 
 if __name__ == "__main__":
     unittest.main()

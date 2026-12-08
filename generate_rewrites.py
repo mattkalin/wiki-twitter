@@ -94,7 +94,7 @@ Return JSON only, with no preamble and no Markdown. Shape:
 
 Rules:
 1. For each article, return up to %d facts. If no interesting, self-contained facts exist, return "facts": [] and a short skipped_reason.
-2. Each fact is one sentence that makes sense on its own. Replace pronouns and vague references (he, she, it, they, the company, the city) with the subject's name.
+2. Each fact is one sentence that makes sense on its own. Start the fact with the subject's name, and use the name only once. After that, refer to the subject with pronouns (he, she, it, they, his, her, its, their) instead of repeating the name. Do not start the fact with a pronoun. Replace vague references (the company, the city) with a pronoun or a short description when that is clearer. Write "Ace Parker was the first American League player to hit a home run as a pinch-hitter in his first at bat," not "... in Ace Parker's first at bat." If the sentence has more than one subject, name each subject once and use pronouns only where the reference stays clear.
 3. Use only information stated in the article text. Do not add outside knowledge, context, dates, or numbers.
 4. source_sentence is the source text for the fact, copied exactly from the article with no changes. It must include the sentence the fact comes from, plus any other sentence needed to check the fact (for example, one that names the subject's role, such as founder or owner). Use the fewest sentences needed. If the sentences are not next to each other, join them with " ... ".
 5. Skip trivia that is only a name or a date with no story. Prefer facts that are surprising or interesting.
