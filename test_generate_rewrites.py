@@ -1717,5 +1717,73 @@ class ListFixtureTests(unittest.TestCase):
         self.assertEqual(report["links"], 4)
 
 
+class MultiPartSourceTests(unittest.TestCase):
+    """source_sentence may hold non-adjacent source sentences joined with ' ... '."""
+    SRC = ("Benjamin Franklin was an American polymath. ... "
+           "In 1752 he flew a kite during a thunderstorm.")
+    FACT = "Benjamin Franklin, an American polymath, flew a kite during a thunderstorm in 1752."
+
+    def test_joined_parts_that_are_each_verbatim_pass(self):
+        self.assertIsNone(gr.verify_fact(self.FACT, self.SRC, ARTICLE))
+
+    def test_one_part_missing_from_article_rejected(self):
+        src = "Benjamin Franklin was an American polymath. ... Franklin invented the bicycle."
+        self.assertIn("verbatim", gr.verify_fact(self.FACT, src, ARTICLE))
+
+    def test_whole_joined_string_is_not_required_to_be_contiguous(self):
+        # Parts are in the article but not next to each other, so the joined string is not a substring.
+        self.assertNotIn(self.SRC, ARTICLE)
+        self.assertIsNone(gr.verify_fact(self.FACT, self.SRC, ARTICLE))
+
+    def test_number_from_later_part_is_allowed(self):
+        self.assertIsNone(gr.verify_fact(self.FACT, self.SRC, ARTICLE))
+
+    def test_number_in_no_part_still_rejected(self):
+        fact = "Benjamin Franklin, an American polymath, flew a kite during a thunderstorm in 1790."
+        self.assertIn("number 1790", gr.verify_fact(fact, self.SRC, ARTICLE))
+
+    def test_empty_part_rejected(self):
+        self.assertIn("verbatim", gr.verify_fact(self.FACT, "Benjamin Franklin was an American polymath. ... ", ARTICLE))
+
+
+class MultiPartApproveTests(unittest.TestCase):
+    FACT = "Benjamin Franklin, an American polymath, flew a kite during a thunderstorm in 1752."
+    SRC = ("Benjamin Franklin was an American polymath. ... "
+           "In 1752 he flew a kite during a thunderstorm.")
+
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+        self.review = self.tmp / "candidates.json"
+        self.facts = self.tmp / "facts.json"
+        self.raw = self.tmp / "raw"
+        gr.save_cached_article(self.raw, "Benjamin Franklin", "Benjamin Franklin", ARTICLE, "animals")
+        cand = {"id": "benjamin-franklin-2", "title": "Benjamin Franklin", "category": "animals",
+                "url": "https://en.wikipedia.org/wiki/Benjamin_Franklin", "fact": GOOD_FACT,
+                "source_sentence": self.SRC, "status": "pending", "model": "test",
+                "generated_at": "2026-12-08T00:00:00+00:00"}
+        gr.write_json_atomic(self.review, [cand])
+
+    def _args(self, fact):
+        class A: pass
+        a = A()
+        a.ids, a.review, a.facts = ["benjamin-franklin-2"], str(self.review), str(self.facts)
+        a.fact, a.allow_year, a.raw_dir = fact, False, str(self.raw)
+        return a
+
+    def test_rewrite_checked_against_joined_source_is_approved(self):
+        gr.cmd_approve(self._args(self.FACT))
+        self.assertEqual(json.loads(self.review.read_text())[0]["status"], "approved")
+        self.assertEqual(json.loads(self.facts.read_text())[0]["fact"], self.FACT)
+
+
+class PromptRuleTests(unittest.TestCase):
+    def test_rule_four_allows_extra_sentences_and_joins_with_ellipsis(self):
+        rule = next(l for l in gr.PROMPT_RULES.splitlines() if l.startswith("4. "))
+        self.assertIn("needed to check the fact", rule)
+        self.assertIn("fewest sentences", rule)
+        self.assertIn('join them with " ... "', rule)
+        self.assertNotIn("exact sentence", rule)
+
+
 if __name__ == "__main__":
     unittest.main()

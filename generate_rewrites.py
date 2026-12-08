@@ -96,7 +96,7 @@ Rules:
 1. For each article, return up to %d facts. If no interesting, self-contained facts exist, return "facts": [] and a short skipped_reason.
 2. Each fact is one sentence that makes sense on its own. Replace pronouns and vague references (he, she, it, they, the company, the city) with the subject's name.
 3. Use only information stated in the article text. Do not add outside knowledge, context, dates, or numbers.
-4. source_sentence must be an exact sentence copied from the article text, with no changes.
+4. source_sentence is the source text for the fact, copied exactly from the article with no changes. It must include the sentence the fact comes from, plus any other sentence needed to check the fact (for example, one that names the subject's role, such as founder or owner). Use the fewest sentences needed. If the sentences are not next to each other, join them with " ... ".
 5. Skip trivia that is only a name or a date with no story. Prefer facts that are surprising or interesting.
 6. Content must be suitable for children of any age. Leave out graphic violence, sexual content, drug use, illness or injury detail, and frightening material. Stating wars and deaths factually is fine (for example, "died on his birthday").
 """ % FACTS_PER_ARTICLE
@@ -549,7 +549,10 @@ def verify_fact(fact, source_sentence, article_text, allow_year=False):
     """
     fact = norm(fact)
     src = norm(source_sentence)
-    if not src or src not in norm(article_text):
+    article = norm(article_text)
+    # Several non-adjacent sentences are joined with " ... "; each part must appear verbatim.
+    parts = [norm(part) for part in src.split(" ... ")] if src else []
+    if not parts or any(not part or part not in article for part in parts):
         return "source_sentence not found verbatim in article"
     if not (MIN_FACT_CHARS <= len(fact) <= MAX_FACT_CHARS):
         return f"fact length {len(fact)} outside {MIN_FACT_CHARS}-{MAX_FACT_CHARS}"
