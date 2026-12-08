@@ -1,7 +1,8 @@
 """Which Wikipedia categories feed each fact category.
 
 Edit this file to change category sources. generate_rewrites.py imports
-CATEGORY_SOURCES from here and derives ALLOWED_CATEGORIES from its keys.
+CATEGORY_SOURCES from here. The allowed category names live in categories.py,
+and this file is checked against them at import time.
 
 Each allowed category maps to the Wikipedia categories that place an article in it.
 An article is in a category if it sits directly in one of these. Used by
@@ -9,6 +10,7 @@ assign-categories (no Gemini requests) and by `generate --fact-category` with no
 source flag. An empty list means the category can only come from a titles file.
 These names are starting points: check the dry-run output before using --write.
 """
+from categories import ALLOWED_CATEGORIES, check_sources_keys
 
 CATEGORY_SOURCES = {
     "animals": ["Category:Animals", "Category:Mammals", "Category:Birds", "Category:Fish",
@@ -31,9 +33,11 @@ CATEGORY_SOURCES = {
     "vegetables": ["Category:Vegetables"],
     "astronomy": ["Category:Planets of the Solar System", "Category:Moons"],
     "chemistry": ["Category:Chemical elements"],
-    "geography": ["Category:Rivers of the United States", "Category:Seven Summits", 
+    "geography": ["Category:Rivers of the United States", "Category:Seven Summits",
                   "Category:Oceans"],
     "sports": ["Category:Olympic Games", "Category:Olympic Games by host country",
                "Category:NFL teams", "Category:NBA teams", "Category:Major League Baseball teams"],
-    "languages":["Category:Lingua francas"],
+    "languages": ["Category:Lingua francas"],
 }
+
+check_sources_keys(CATEGORY_SOURCES, ALLOWED_CATEGORIES, "CATEGORY_SOURCES")

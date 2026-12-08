@@ -1,4 +1,5 @@
 """Unit tests for the verification and approve/reject logic. Run: python3 -m unittest -v"""
+import argparse
 import contextlib
 import io
 import json
@@ -7,10 +8,13 @@ import tempfile
 import time
 import unittest
 from pathlib import Path
+from unittest import mock
 
 import requests
 
+import categories
 import generate_rewrites as gr
+import list_sources
 
 ARTICLE = ("Benjamin Franklin was an American polymath. "
            "He calculated that America's population was doubling every 20 years.\n"
@@ -265,9 +269,12 @@ class AssignCategoryTests(unittest.TestCase):
     def tearDown(self):
         gr.fetch_direct_categories = self._orig
 
-    def test_allowed_categories_match_table(self):
-        self.assertEqual(gr.ALLOWED_CATEGORIES, set(gr.CATEGORY_SOURCES))
+    def test_allowed_categories_come_from_categories_module(self):
+        self.assertEqual(gr.ALLOWED_CATEGORIES, categories.ALLOWED_CATEGORIES)
         self.assertIn("us-states", gr.ALLOWED_CATEGORIES)
+
+    def test_category_sources_only_use_allowed_categories(self):
+        self.assertTrue(set(gr.CATEGORY_SOURCES) <= gr.ALLOWED_CATEGORIES)
 
     def test_match_single_multiple_none(self):
         self.assertEqual(gr.match_categories({"Category:States of the United States"}),
@@ -1053,9 +1060,6 @@ class CategoryCacheTests(unittest.TestCase):
                             gr.category_cache_path(self.raw, "Category:B"))
 
 
-if __name__ == "__main__":
-    unittest.main()
-
 class ResolveFactCategoryTests(unittest.TestCase):
     """Category lookup from CATEGORY_SOURCES. No network: nothing here calls Wikipedia or Gemini."""
 
@@ -1341,3 +1345,377 @@ class ApproveWithFactTests(unittest.TestCase):
         gr.cmd_reject(a)
         self.assertEqual(self._candidate()["status"], "rejected")
         self.assertNotIn("original_fact", self._candidate())
+
+
+class CategoriesModuleTests(unittest.TestCase):
+    def test_unknown_source_key_rejected(self):
+        with self.assertRaisesRegex(ValueError, "monarchs"):
+            categories.check_sources_keys({"monarchs": []}, categories.ALLOWED_CATEGORIES, "t")
+
+    def test_known_source_keys_accepted(self):
+        categories.check_sources_keys({"popes": [], "history": []}, categories.ALLOWED_CATEGORIES, "t")
+
+    def test_every_list_source_uses_allowed_category(self):
+        for title, cat in list_sources.LIST_SOURCES.items():
+            self.assertIn(cat, categories.ALLOWED_CATEGORIES, title)
+            self.assertTrue(title.strip(), "empty list title")
+
+
+LIST_PAGE = """Intro links [[Alpha King]] and [[Beta Queen|the second]].
+== Monarchs ==
+* [[Gamma I]]<ref>[[Not a link]]</ref>
+* [[List of English monarchs]]
+{| class="wikitable"
+| [[Delta II]] || [[Gamma I]]
+|}
+<!-- [[Hidden]] -->
+== See also ==
+* [[Zeta]]
+== References ==
+* [[Eta]]
+* [[:Category:Kings]]
+* [[File:Map.png]]
+"""
+
+
+class ListParseTests(unittest.TestCase):
+    def test_entries_from_bullets_and_tables_in_order_without_repeats(self):
+        titles, _ = gr.parse_list_wikitext(LIST_PAGE)
+        self.assertEqual(titles, ["Gamma I", "Delta II"])
+
+    def test_introduction_prose_links_are_not_entries(self):
+        titles, skips = gr.parse_list_wikitext(LIST_PAGE)
+        self.assertNotIn("Alpha King", titles)
+        self.assertNotIn("Beta Queen", titles)
+        self.assertEqual(skips["link in prose, not a list entry"], 2)
+
+    def test_see_also_and_references_are_not_entries(self):
+        titles, skips = gr.parse_list_wikitext(LIST_PAGE)
+        for leaked in ("Zeta", "Eta", "Kings", "Map.png"):
+            self.assertNotIn(leaked, titles)
+        self.assertGreaterEqual(skips["link in a skipped section"], 3)
+
+    def test_refs_and_comments_are_removed_first(self):
+        titles, _ = gr.parse_list_wikitext(LIST_PAGE)
+        self.assertNotIn("Not a link", titles)
+        self.assertNotIn("Hidden", titles)
+
+    def test_nested_list_link_counted_not_followed(self):
+        titles, skips = gr.parse_list_wikitext(LIST_PAGE)
+        self.assertNotIn("List of English monarchs", titles)
+        self.assertEqual(skips["linked list (nested, not followed)"], 1)
+
+
+class _ListWiki:
+    """Fake API for list pages. action=parse returns the wikitext; pageprops lookups use
+    `pages` (title -> extra fields; absent means a missing page) and `redirects` (from -> to);
+    categorymembers come from `members` (category -> titles)."""
+    def __init__(self, wikitext, pages=None, redirects=None, members=None):
+        self.wikitext, self.pages, self.redirects = wikitext, pages or {}, redirects or {}
+        self.members = members or {}
+        self.actions = []
+
+    def get(self, url, params=None, retries=5):
+        self.actions.append(params["action"])
+        if params.get("list") == "categorymembers":
+            return {"query": {"categorymembers": [{"ns": 0, "title": t}
+                                                  for t in self.members.get(params["cmtitle"], [])]}}
+        if params["action"] == "parse":
+            # Like the real API: revid appears only when prop asks for it.
+            parsed = {"title": "List of Fake", "pageid": 7, "wikitext": self.wikitext}
+            if "revid" in params.get("prop", ""):
+                parsed["revid"] = 42
+            return {"parse": parsed}
+        names = params["titles"].split("|")
+        redirs = [{"from": n, "to": self.redirects[n]} for n in names if n in self.redirects]
+        pages = []
+        for n in names:
+            real = self.redirects.get(n, n)
+            pages.append({"title": real, **self.pages.get(real, {"missing": True})})
+        return {"query": {"pages": pages, "redirects": redirs}}
+
+
+PLAN_WIKITEXT = ("* [[Alpha]]\n* [[Alpha Alias]]\n* [[Gone]]\n* [[Dab]]\n"
+                 "* [[Alpha]]\n* [[List of Other]]\n* [[Target]]\n")
+PLAN_PAGES = {"Alpha": {}, "Target": {}, "Dab": {"pageprops": {"disambiguation": ""}}}
+PLAN_REDIRECTS = {"Alpha Alias": "Alpha"}
+
+
+class PlanListTests(unittest.TestCase):
+    def setUp(self):
+        self.raw = Path(tempfile.mkdtemp()) / "raw"
+
+    def _plan(self, exclude=frozenset(), wiki=None, use_cache=False):
+        wiki = wiki or _ListWiki(PLAN_WIKITEXT, PLAN_PAGES, PLAN_REDIRECTS)
+        return gr.plan_list(wiki, "List of Fake", "european-monarchs", self.raw,
+                            exclude, use_cache=use_cache)
+
+    def test_new_entries_resolved_and_unusable_ones_reported(self):
+        pairs, report = self._plan()
+        self.assertEqual(pairs, [("Alpha", "european-monarchs"), ("Target", "european-monarchs")])
+        self.assertEqual(report["problems"],
+                         {"Gone": "red link (page missing)", "Dab": "disambiguation page"})
+        self.assertEqual(report["redirect_duplicates"], 1)       # "Alpha Alias" -> "Alpha"
+        self.assertEqual(report["parse_skips"]["linked list (nested, not followed)"], 1)
+        self.assertEqual(report["links"], 5)
+
+    def test_titles_already_known_are_not_new(self):
+        pairs, report = self._plan(exclude={"Target"})
+        self.assertEqual(pairs, [("Alpha", "european-monarchs")])
+        self.assertEqual(report["already_known"], ["Target"])
+        self.assertEqual(report["new"], ["Alpha"])
+
+    def test_content_flags_reported_without_blocking(self):
+        wiki = _ListWiki("* [[Executions in Rome]]\n* [[Alpha]]\n", {"Executions in Rome": {}, "Alpha": {}})
+        pairs, report = self._plan(wiki=wiki)
+        self.assertEqual([a for a, _ in pairs], ["Executions in Rome", "Alpha"])
+        self.assertEqual([t for t, _ in report["content_flags"]], ["Executions in Rome"])
+
+    def test_cached_list_makes_no_parse_request_on_second_run(self):
+        self._plan(use_cache=True)
+        wiki = _ListWiki(PLAN_WIKITEXT, PLAN_PAGES, PLAN_REDIRECTS)
+        _, report = self._plan(wiki=wiki, use_cache=True)
+        self.assertNotIn("parse", wiki.actions)
+        self.assertEqual(report["revid"], 42)
+
+    def test_parse_request_asks_for_revid(self):
+        wiki = _ListWiki(PLAN_WIKITEXT, PLAN_PAGES, PLAN_REDIRECTS)
+        _, report = self._plan(wiki=wiki)
+        self.assertEqual(report["revid"], 42)
+
+    def test_unreadable_list_raises_value_error(self):
+        class Missing(_ListWiki):
+            def get(self, url, params=None, retries=5):
+                return {"error": {"code": "missingtitle", "info": "The page does not exist."}}
+        with self.assertRaisesRegex(ValueError, "could not read list"):
+            self._plan(wiki=Missing(""))
+
+
+class ListFilterTests(unittest.TestCase):
+    def setUp(self):
+        self.raw = Path(tempfile.mkdtemp()) / "raw"
+
+    def test_entries_outside_member_categories_are_skipped_and_reported(self):
+        wiki = _ListWiki(PLAN_WIKITEXT, PLAN_PAGES, PLAN_REDIRECTS,
+                         members={"Category:Members": ["Target"]})
+        pairs, report = gr.plan_list(wiki, "List of Fake", "european-monarchs", self.raw,
+                                     member_of=["Category:Members"])
+        self.assertEqual(pairs, [("Target", "european-monarchs")])
+        self.assertEqual(report["outside_filter"], ["Alpha"])
+
+    def test_without_filter_every_usable_entry_is_kept(self):
+        pairs, report = gr.plan_list(_ListWiki(PLAN_WIKITEXT, PLAN_PAGES, PLAN_REDIRECTS),
+                                     "List of Fake", "european-monarchs", self.raw)
+        self.assertEqual([a for a, _ in pairs], ["Alpha", "Target"])
+        self.assertEqual(report["outside_filter"], [])
+
+    def test_british_monarchs_filter_is_registered(self):
+        self.assertEqual(gr.list_member_of("List of British monarchs"),
+                         ["Category:Monarchs of Great Britain", "Category:Monarchs of the United Kingdom"])
+        self.assertEqual(gr.list_member_of("List of Roman emperors"), [])
+
+    def test_member_categories_must_be_for_registered_lists(self):
+        self.assertTrue(set(list_sources.LIST_MEMBER_OF) <= set(list_sources.LIST_SOURCES))
+
+
+class ResolveListCategoryTests(unittest.TestCase):
+    def test_registered_list_gets_its_category(self):
+        self.assertEqual(gr.resolve_list_category("List of British monarchs"), "european-monarchs")
+
+    def test_underscores_and_extra_spaces_are_normalised(self):
+        self.assertEqual(gr.resolve_list_category("List_of__British  monarchs"), "european-monarchs")
+
+    def test_unregistered_list_needs_fact_category(self):
+        with self.assertRaisesRegex(ValueError, "not in LIST_SOURCES"):
+            gr.resolve_list_category("List of Nothing")
+
+    def test_unregistered_list_uses_allowed_override(self):
+        self.assertEqual(gr.resolve_list_category("List of Nothing", "animals"), "animals")
+
+    def test_unregistered_override_must_be_allowed(self):
+        with self.assertRaisesRegex(ValueError, "unknown category"):
+            gr.resolve_list_category("List of Nothing", "monarchs")
+
+    def test_registered_override_must_match(self):
+        with self.assertRaisesRegex(ValueError, "does not match"):
+            gr.resolve_list_category("List of British monarchs", "animals")
+
+    def test_registered_override_that_matches_is_accepted(self):
+        self.assertEqual(gr.resolve_list_category("List of British monarchs", "european-monarchs"),
+                         "european-monarchs")
+
+
+class KnownTitlesTests(unittest.TestCase):
+    def test_union_of_processed_candidates_and_facts(self):
+        tmp = Path(tempfile.mkdtemp())
+        raw = tmp / "raw"
+        gr.write_json_atomic(raw / "processed.json", ["Empty Article"])
+        gr.write_json_atomic(tmp / "candidates.json", [
+            {"title": "Rejected One", "status": "rejected"},
+            {"title": "Pending One", "status": "pending"}])
+        gr.write_json_atomic(tmp / "facts.json", [{"id": "x", "title": "Published One"}])
+        self.assertEqual(gr.known_titles(raw, tmp / "candidates.json", tmp / "facts.json"),
+                         {"Empty Article", "Rejected One", "Pending One", "Published One"})
+
+    def test_missing_files_give_empty_set(self):
+        tmp = Path(tempfile.mkdtemp())
+        self.assertEqual(gr.known_titles(tmp / "raw", tmp / "c.json", tmp / "f.json"), set())
+
+
+class ExcludeBeforeLimitTests(unittest.TestCase):
+    """Known titles must not use up --limit slots."""
+    def setUp(self):
+        self.raw = Path(tempfile.mkdtemp())
+        self._saved = gr.CATEGORY_SOURCES.get("history")
+        gr.CATEGORY_SOURCES["history"] = ["Category:A"]
+
+    def tearDown(self):
+        _restore_history(self._saved)
+
+    def test_excluded_titles_do_not_count_toward_limit(self):
+        class A: pass
+        a = A()
+        a.titles = a.category = a.pageviews_month = None
+        a.fact_category, a.depth, a.limit = "history", None, 2
+        a.max_categories, a.subcategories, a.raw_dir = 100, True, str(self.raw)
+        with contextlib.redirect_stdout(io.StringIO()):
+            selected = gr.pick_titles(a, _CategoryWiki(TREE), self.raw, exclude={"P1"})
+        self.assertEqual(sorted(selected), ["P2", "P3"])
+
+
+class ListDryRunTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+
+    def _args(self, **kw):
+        ns = argparse.Namespace(
+            titles=None, category=None, pageviews_month=None, list="List of Fake",
+            fact_category=None, limit=None, contact="you@example.com", delay=0.0,
+            raw_dir=str(self.tmp / "raw"), review=str(self.tmp / "candidates.json"),
+            facts=str(self.tmp / "facts.json"), refetch=False, dry_run=True)
+        for k, v in kw.items():
+            setattr(ns, k, v)
+        return ns
+
+    def test_dry_run_plans_new_titles_with_no_gemini_or_article_calls(self):
+        wiki = _ListWiki(PLAN_WIKITEXT, PLAN_PAGES, PLAN_REDIRECTS)
+        out = io.StringIO()
+        with mock.patch.dict(gr.LIST_SOURCES, {"List of Fake": "european-monarchs"}), \
+             mock.patch.object(gr, "WikiClient", return_value=wiki), \
+             mock.patch.object(gr, "load_api_key", return_value=None), \
+             mock.patch.object(gr, "call_gemini") as gemini, \
+             mock.patch.object(gr, "fetch_bodies") as bodies, \
+             contextlib.redirect_stdout(out):
+            rc = gr.cmd_generate(self._args())
+        self.assertEqual(rc, 0)
+        gemini.assert_not_called()
+        bodies.assert_not_called()
+        self.assertIn("New, to generate: 2", out.getvalue())
+        self.assertIn("Dry run: no article text fetched", out.getvalue())
+
+    def test_dry_run_is_refused_without_list(self):
+        with self.assertRaises(SystemExit):
+            with contextlib.redirect_stdout(io.StringIO()):
+                gr.cmd_generate(self._args(list=None, titles=str(self.tmp / "t.txt")))
+
+    def test_unregistered_list_stops_before_any_network_call(self):
+        wiki = _ListWiki(PLAN_WIKITEXT, PLAN_PAGES, PLAN_REDIRECTS)
+        with mock.patch.object(gr, "WikiClient", return_value=wiki), \
+             contextlib.redirect_stderr(io.StringIO()):
+            with self.assertRaises(SystemExit) as ctx:
+                gr.cmd_generate(self._args(list="List of Nothing"))
+        self.assertIn("not in LIST_SOURCES", str(ctx.exception.code))
+        self.assertEqual(wiki.actions, [])
+
+
+
+FIXTURES = Path(__file__).resolve().parent / "fixtures" / "lists"
+
+
+def _fixture(name):
+    return (FIXTURES / name).read_text(encoding="utf-8")
+
+
+class ListFixtureTests(unittest.TestCase):
+    """Parser checks against trimmed copies of three real list pages (see LIST_PARSING.md)."""
+
+    def test_british_monarchs_row_subject_gives_one_name_per_monarch_row(self):
+        titles, _ = gr.parse_list_wikitext(_fixture("british_monarchs.wikitext"), "row_subject")
+        self.assertEqual(titles, ["Anne, Queen of Great Britain", "George I of Great Britain",
+                                  "George IV", "Charles III"])
+
+    def test_british_monarchs_row_subject_skips_spouses_houses_and_prose(self):
+        titles, _ = gr.parse_list_wikitext(_fixture("british_monarchs.wikitext"), "row_subject")
+        for absent in ("Sophia Dorothea of Celle", "Camilla Parker Bowles", "House of Stuart",
+                       "Osnabrück", "Monarchy of the United Kingdom", "Family tree of the British royal family"):
+            self.assertNotIn(absent, titles)
+
+    def test_british_monarchs_all_strategy_pulls_in_spouses_and_places(self):
+        titles, _ = gr.parse_list_wikitext(_fixture("british_monarchs.wikitext"), "all")
+        for extra in ("Sophia Dorothea of Celle", "Osnabrück", "House of Stuart", "Camilla Parker Bowles"):
+            self.assertIn(extra, titles)
+
+    def test_nfl_all_strategy_drops_header_and_see_also_links(self):
+        titles, _ = gr.parse_list_wikitext(_fixture("nfl_mvp.wikitext"), "all")
+        for absent in ("AP NFL Most Valuable Player", "Jim Thorpe Trophy", "Bert Bell Award",
+                       "List of NFL awards", "Super Bowl Most Valuable Player"):
+            self.assertNotIn(absent, titles)
+        for present in ("Mel Hein", "Jim Brown", "Johnny Unitas", "1938 NFL season"):
+            self.assertIn(present, titles)
+
+    def test_nfl_season_links_are_left_for_the_category_filter(self):
+        titles, _ = gr.parse_list_wikitext(_fixture("nfl_mvp.wikitext"), "all")
+        self.assertIn("1938 NFL season", titles)   # removed later by LIST_MEMBER_OF
+
+    def test_rivers_row_subject_takes_first_link_of_each_ranked_row(self):
+        titles, _ = gr.parse_list_wikitext(_fixture("rivers_by_length.wikitext"), "row_subject")
+        self.assertEqual(titles, ["Nile", "Amazon River", "Yangtze"])
+
+    def test_nfl_season_pattern_leaves_only_players(self):
+        titles, _ = gr.parse_list_wikitext(_fixture("nfl_mvp.wikitext"), "all")
+        pattern = gr.list_exclude_pattern("NFL Most Valuable Player Award")
+        players = [t for t in titles if not pattern.search(t)]
+        self.assertIn("Mel Hein", players)
+        self.assertIn("Jim Brown", players)
+        self.assertNotIn("1938 NFL season", players)
+        self.assertNotIn("1963 NFL season", players)
+        self.assertEqual(len(players), len(titles) - sum(1 for t in titles if pattern.search(t)))
+
+    def test_rivers_legend_notes_and_prose_never_count(self):
+        titles, _ = gr.parse_list_wikitext(_fixture("rivers_by_length.wikitext"), "all")
+        for absent in ("Continent", "Geography of Africa", "Ilha de Marajó", "Amazon basin",
+                       "Lists of rivers"):
+            self.assertNotIn(absent, titles)
+
+    def test_rivers_all_strategy_includes_tributaries_and_seas(self):
+        titles, _ = gr.parse_list_wikitext(_fixture("rivers_by_length.wikitext"), "all")
+        for extra in ("White Nile", "Ucayali River", "East China Sea"):
+            self.assertIn(extra, titles)
+
+    def test_unknown_strategy_rejected(self):
+        with self.assertRaises(ValueError):
+            gr.parse_list_wikitext("* [[A]]", "guess")
+
+    def test_registered_lists_have_expected_strategy_and_category(self):
+        self.assertEqual(gr.list_strategy("List of British monarchs"), "row_subject")
+        self.assertEqual(gr.list_strategy("NFL Most Valuable Player Award"), "all")
+        self.assertEqual(gr.list_strategy("Some Unregistered List"), "all")
+        self.assertEqual(gr.resolve_list_category("NFL Most Valuable Player Award"), "sports")
+        self.assertEqual(gr.list_member_of("NFL Most Valuable Player Award"), [])
+        self.assertIsNotNone(gr.list_exclude_pattern("NFL Most Valuable Player Award"))
+        self.assertIsNone(gr.list_exclude_pattern("List of British monarchs"))
+
+    def test_plan_list_passes_strategy_through(self):
+        pages = {name: {} for name in ("Anne, Queen of Great Britain", "George I of Great Britain",
+                                       "George IV", "Charles III")}
+        wiki = _ListWiki(_fixture("british_monarchs.wikitext"), pages)
+        pairs, report = gr.plan_list(wiki, "List of British monarchs", "european-monarchs",
+                                     Path(tempfile.mkdtemp()) / "raw", use_cache=False,
+                                     strategy="row_subject")
+        self.assertEqual([a for a, _ in pairs][:2], ["Anne, Queen of Great Britain",
+                                                    "George I of Great Britain"])
+        self.assertEqual(report["links"], 4)
+
+
+if __name__ == "__main__":
+    unittest.main()

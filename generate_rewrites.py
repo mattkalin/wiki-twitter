@@ -17,6 +17,8 @@ Usage:
   python3 generate_rewrites.py generate --titles sample-animals.txt
   python3 generate_rewrites.py generate --category "Category:Popes" --fact-category popes --limit 10
   python3 generate_rewrites.py generate --pageviews-month 2026-10 --fact-category us-cities --limit 10
+  python3 generate_rewrites.py generate --list "List of British monarchs" --dry-run
+  python3 generate_rewrites.py generate --list "List of British monarchs"
   python3 generate_rewrites.py list
   python3 generate_rewrites.py approve wikipedia-franklin-1 wikipedia-franklin-2
   python3 generate_rewrites.py approve --all --max-per-category 30 --facts review/staging.json
@@ -42,6 +44,8 @@ from pathlib import Path
 import requests
 
 from category_sources import CATEGORY_SOURCES
+from categories import ALLOWED_CATEGORIES
+from list_sources import LIST_EXCLUDE_TITLES, LIST_MEMBER_OF, LIST_SOURCES, LIST_STRATEGY
 from generate_facts import (ARTICLE_URL, MEDIAWIKI_URL, WikiClient,
                             fetch_category_titles, fetch_pageviews, notify,
                             select_pageviews_titles)
@@ -65,9 +69,8 @@ EXTRACT_LIMIT = 20  # TextExtracts max titles per request
 PERMANENT_SKIPS = {"page missing", "disambiguation page"}
 
 # Every fact belongs to exactly one category. The category comes from the input
-# (titles file, or --fact-category), never from Gemini. Edit CATEGORY_SOURCES in
-# category_sources.py, not here.
-ALLOWED_CATEGORIES = frozenset(CATEGORY_SOURCES)
+# (titles file, --fact-category, or a list's entry in list_sources.py), never from
+# Gemini. ALLOWED_CATEGORIES is imported from categories.py.
 
 # Case-insensitive patterns checked against the fact text. Edit this list here only.
 # Open question for Matt: "\bkill" also rejects "killed in battle" (many war facts).
@@ -190,6 +193,328 @@ def resolve_fact_category(category: str, override=None) -> str:
         raise ValueError(f"--fact-category {override!r} does not match {name!r}, "
                          f"which category_sources.py lists under {found!r}.")
     return found
+
+
+# ---------- Wikipedia list pages (--list) ----------
+
+# Sections whose links are not list entries.
+LIST_SKIP_SECTIONS = {"see also", "references", "external links", "further reading",
+                      "notes", "bibliography", "sources", "footnotes", "citations",
+                      "works cited", "notes and references", "gallery", "navigation"}
+LIST_HEADING = re.compile(r"^==+\s*(.*?)\s*==+\s*$", re.M)
+WIKILINK = re.compile(r"\[\[([^\[\]|#]+?)(?:#[^\[\]|]*)?(?:\|[^\[\]]*)?\]\]")
+REF_TAG = re.compile(r"<ref\b[^>]*/>|<ref\b[^>]*>.*?</ref>", re.S | re.I)
+HTML_COMMENT = re.compile(r"<!--.*?-->", re.S)
+# Outside tables, a line is an entry only when it starts with one of these.
+LIST_BULLETS = ("*", "#", ";")
+# Table lines that carry no entry links: table open/close, captions, row markers, headers.
+TABLE_STRUCTURE = ("{|", "|}", "|+", "|-", "!")
+# A table row whose first cell is a row header (scope="row") marks an entry row.
+ROW_HEADER = re.compile(r'^[!|].*scope="row"', re.I)
+# 'all': every data link in a table is an entry. 'row_subject': only the first article
+# link of each entry row is an entry (use for ranking tables, and tables where other
+# columns link to events, houses, or spouses).
+LIST_STRATEGIES = ("all", "row_subject")
+NON_ARTICLE_LINK = ("file:", "image:", "category:", "wikipedia:", "wp:", "help:", "portal:",
+                    "template:", "special:", "draft:", "talk:", "user:", "module:", "media:")
+
+
+def resolve_list_category(list_title: str, override=None) -> str:
+    """Fact category for a list page: from LIST_SOURCES when the list is registered.
+    An unregistered list needs --fact-category, which must be an allowed category.
+    An override that disagrees with a registered list is refused."""
+    name = norm(list_title.replace("_", " "))
+    registered = LIST_SOURCES.get(name)
+    if registered is None:
+        if override is None:
+            raise ValueError(f"{name!r} is not in LIST_SOURCES in list_sources.py. "
+                             "Add it there, or pass --fact-category.")
+        check_category(override)
+        return override
+    if override is not None and override != registered:
+        raise ValueError(f"--fact-category {override!r} does not match {name!r}, "
+                         f"which list_sources.py gives {registered!r}.")
+    return registered
+
+
+def list_strategy(list_title: str):
+    """Table strategy for a list (LIST_STRATEGY), default 'all'."""
+    return LIST_STRATEGY.get(norm(list_title.replace("_", " ")), "all")
+
+
+def list_exclude_pattern(list_title: str):
+    """Compiled regex of titles to drop for a list (LIST_EXCLUDE_TITLES), or None."""
+    pattern = LIST_EXCLUDE_TITLES.get(norm(list_title.replace("_", " ")))
+    return re.compile(pattern) if pattern else None
+
+
+def list_member_of(list_title: str):
+    """Categories a list's entries must belong to (LIST_MEMBER_OF), or [] for no filter."""
+    return list(LIST_MEMBER_OF.get(norm(list_title.replace("_", " ")), []))
+
+
+def known_titles(raw_dir: Path, review: Path, facts: Path) -> set:
+    """Every title already handled: published in facts.json, a candidate in any status
+    (pending, approved, rejected), or processed by an earlier run, including titles
+    that produced no facts."""
+    known = load_processed(raw_dir / "processed.json")
+    known |= {c["title"] for c in load_candidates(review)}
+    if facts.exists():
+        known |= {f["title"] for f in json.loads(facts.read_text(encoding="utf-8"))
+                  if "title" in f}
+    return known
+
+
+def fetch_list_wikitext(client, title, raw_dir: Path, use_cache=True):
+    """Wikitext of a list page via action=parse, cached in raw/lists/ under the title asked
+    for. Returns (page title, revision id, wikitext). Raises ValueError if the page cannot
+    be read."""
+    path = raw_dir / "lists" / (slugify(title) + ".json")
+    if use_cache and path.exists():
+        saved = json.loads(path.read_text(encoding="utf-8"))
+        append_jsonl(raw_dir / API_LOG_NAME, {"event": "list_cache_hit", "title": title,
+                                              "revid": saved["revid"]})
+        return saved["title"], saved["revid"], saved["wikitext"]
+    data = client.get(MEDIAWIKI_URL, {"action": "parse", "page": title, "prop": "wikitext|revid",
+                                      "redirects": 1, "maxlag": 5, "format": "json",
+                                      "formatversion": 2})
+    if "error" in data:
+        info = data["error"].get("info") or data["error"].get("code", "unknown error")
+        raise ValueError(f"could not read list {title!r}: {info}")
+    parsed = data["parse"]
+    wikitext = parsed["wikitext"]
+    if isinstance(wikitext, dict):  # formatversion 1 shape
+        wikitext = wikitext.get("*", "")
+    saved = {"title": parsed["title"], "revid": parsed["revid"], "wikitext": wikitext}
+    write_json_atomic(path, saved)
+    append_jsonl(raw_dir / API_LOG_NAME, {"event": "list_request", "title": title,
+                                          "revid": parsed["revid"]})
+    return saved["title"], saved["revid"], saved["wikitext"]
+
+
+def _table_blocks(lines):
+    """Split a section's lines into ('text', lines) and ('table', lines) blocks."""
+    blocks, current, in_table = [], [], False
+    for line in lines:
+        s = line.lstrip()
+        if not in_table and s.startswith("{|"):
+            if current:
+                blocks.append(("text", current))
+            current, in_table = [line], True
+        elif in_table:
+            current.append(line)
+            if s.startswith("|}"):
+                blocks.append(("table", current))
+                current, in_table = [], False
+        else:
+            current.append(line)
+    if current:
+        blocks.append(("table" if in_table else "text", current))
+    return blocks
+
+
+def _table_rows(table_lines):
+    """Rows of one table. Each '|-' line starts a new row."""
+    rows, current = [], []
+    for line in table_lines:
+        if line.lstrip().startswith("|-"):
+            rows.append(current)
+            current = []
+        else:
+            current.append(line)
+    rows.append(current)
+    return rows
+
+
+def _data_line(line):
+    """True for table lines that can hold entry links (not structure or header cells)."""
+    return not line.lstrip().startswith(TABLE_STRUCTURE)
+
+
+def parse_list_wikitext(wikitext: str, strategy: str = "all"):
+    """Entries of a list page as (titles in order, skip counts).
+
+    Counted as entries:
+      * bullet, numbered and definition lines outside tables;
+      * in tables, the data links of each row (strategy 'all'), or the first article link
+        of each row that has a row header (strategy 'row_subject').
+    Never counted: prose, template parameter lines, table header cells, captions,
+    references, comments, and sections such as 'See also'. Links to other 'List of'
+    pages are not followed.
+    """
+    if strategy not in LIST_STRATEGIES:
+        raise ValueError(f"unknown list strategy {strategy!r}; use one of {', '.join(LIST_STRATEGIES)}")
+    text = HTML_COMMENT.sub("", REF_TAG.sub("", wikitext))
+    sections, heading, last = [], "(lead)", 0
+    for m in LIST_HEADING.finditer(text):
+        sections.append((heading, text[last:m.start()]))
+        heading, last = m.group(1), m.end()
+    sections.append((heading, text[last:]))
+
+    titles, seen, skips = [], set(), Counter()
+
+    def consider(raw_target):
+        target = norm(raw_target).replace("_", " ").lstrip(":").strip()
+        if not target:
+            return
+        low = target.lower()
+        if low.startswith(NON_ARTICLE_LINK):
+            skips["file, category or other non-article link"] += 1
+        elif low.startswith("list of"):
+            skips["linked list (nested, not followed)"] += 1
+        elif target in seen:
+            skips["repeated link"] += 1
+        else:
+            seen.add(target)
+            titles.append(target)
+
+    for heading, body in sections:
+        if heading.strip().lower() in LIST_SKIP_SECTIONS:
+            skips["link in a skipped section"] += len(WIKILINK.findall(body))
+            continue
+        for kind, lines in _table_blocks(body.splitlines()):
+            if kind == "text":
+                for line in lines:
+                    found = [m.group(1) for m in WIKILINK.finditer(line)]
+                    if not found:
+                        continue
+                    if line.lstrip().startswith(LIST_BULLETS):
+                        for target in found:
+                            consider(target)
+                    else:
+                        skips["link in prose, not a list entry"] += len(found)
+            elif strategy == "all":
+                for row in _table_rows(lines):
+                    for line in row:
+                        if _data_line(line):
+                            for m in WIKILINK.finditer(line):
+                                consider(m.group(1))
+            else:  # row_subject
+                for row in _table_rows(lines):
+                    data = [line for line in row if _data_line(line)]
+                    found = [m.group(1) for line in data for m in WIKILINK.finditer(line)]
+                    if not found:
+                        continue
+                    if not any(ROW_HEADER.match(line.lstrip()) for line in row):
+                        skips["table row without a row header"] += len(found)
+                        continue
+                    subject = next((t for t in found
+                                    if not norm(t).lower().startswith(NON_ARTICLE_LINK)), None)
+                    if subject is None:
+                        skips["table row without an article link"] += len(found)
+                        continue
+                    consider(subject)
+                    skips["other links in an entry row"] += len(found) - 1
+    return titles, skips
+
+
+def resolve_list_titles(client, titles, raw_dir: Path):
+    """Check each linked title on the live wiki: follow redirects, find red links and
+    disambiguation pages. No article text is fetched and no Gemini request is made.
+    Returns (resolved, problems): resolved maps each usable title to its article title,
+    problems maps each unusable title to a reason."""
+    resolved, problems = {}, {}
+    for i in range(0, len(titles), EXTRACT_LIMIT):
+        batch = titles[i:i + EXTRACT_LIMIT]
+        data = client.get(MEDIAWIKI_URL, {
+            "action": "query", "prop": "pageprops", "ppprop": "disambiguation",
+            "redirects": 1, "maxlag": 5, "format": "json", "formatversion": 2,
+            "titles": "|".join(batch)})
+        query = data.get("query", {})
+        normalized = {n["from"]: n["to"] for n in query.get("normalized", [])}
+        redirected = {r["from"]: r["to"] for r in query.get("redirects", [])}
+        pages = {p["title"]: p for p in query.get("pages", [])}
+        for t in batch:
+            key = redirected.get(normalized.get(t, t), normalized.get(t, t))
+            page = pages.get(key)
+            if page is None:
+                problems[t] = "no page returned"
+            elif page.get("missing"):
+                problems[t] = "red link (page missing)"
+            elif "disambiguation" in page.get("pageprops", {}):
+                problems[t] = "disambiguation page"
+            elif page["title"].lower().startswith("list of"):
+                problems[t] = "redirects to a list (nested, not followed)"
+            else:
+                resolved[t] = page["title"]
+    append_jsonl(raw_dir / API_LOG_NAME, {"event": "list_links_checked",
+                                          "links": len(titles), "usable": len(resolved)})
+    return resolved, problems
+
+
+def plan_list(client, list_title, category, raw_dir: Path, exclude=frozenset(), use_cache=True,
+              member_of=(), strategy="all", exclude_pattern=None):
+    """Plan a --list run without fetching article text. Returns ([(article, category)] for
+    the new entries, report). The report is what the dry run prints. If member_of is given,
+    an entry must also belong to one of those Wikipedia categories to be kept."""
+    page_title, revid, wikitext = fetch_list_wikitext(client, list_title, raw_dir, use_cache)
+    links, parse_skips = parse_list_wikitext(wikitext, strategy)
+    excluded = []
+    if exclude_pattern is not None:
+        excluded = [t for t in links if exclude_pattern.search(t)]
+        links = [t for t in links if not exclude_pattern.search(t)]
+    resolved, problems = resolve_list_titles(client, links, raw_dir)
+    members = set()
+    for cat in member_of:
+        members |= set(fetch_category_titles(client, cat, raw_dir))
+    pairs, known, seen, redirect_dups, outside = [], [], set(), 0, []
+    for t in links:
+        if t not in resolved:
+            continue
+        article = resolved[t]
+        if article in seen:
+            redirect_dups += 1
+            continue
+        seen.add(article)
+        if article in exclude:
+            known.append(article)
+        elif member_of and article not in members:
+            outside.append(article)
+        else:
+            pairs.append((article, category))
+    new = [article for article, _ in pairs]
+    flags = [(a, p.pattern) for a in new for p in BANNED_PATTERNS if p.search(a)]
+    report = {"list": page_title, "revid": revid, "category": category,
+              "links": len(links), "parse_skips": dict(parse_skips),
+              "problems": problems, "already_known": known,
+              "redirect_duplicates": redirect_dups, "outside_filter": outside,
+              "excluded_by_pattern": excluded,
+              "member_of": list(member_of), "new": new, "content_flags": flags}
+    return pairs, report
+
+
+def print_list_report(report):
+    """Print the plan for a --list run: what the list gave, what was skipped and why."""
+    print(f"List: {report['list']} (revision {report['revid']})")
+    print(f"Category for its entries: {report['category']}")
+    print(f"Links read from the list body: {report['links']}")
+    print(f"Skipped while reading the list: {report['parse_skips'] or 'none'}")
+    print(f"Not usable (red link, disambiguation, or redirect to a list): {len(report['problems'])}")
+    for t, why in sorted(report["problems"].items()):
+        print(f"    {t}: {why}")
+    print(f"Already in the database (skipped): {len(report['already_known'])}")
+    for t in report["already_known"]:
+        print(f"    {t}")
+    print(f"Redirects to an entry already counted (skipped): {report['redirect_duplicates']}")
+    if report["excluded_by_pattern"]:
+        print(f"Excluded by title pattern (skipped): {len(report['excluded_by_pattern'])}")
+        for t in report["excluded_by_pattern"][:10]:
+            print(f"    {t}")
+        if len(report["excluded_by_pattern"]) > 10:
+            print(f"    ... and {len(report['excluded_by_pattern']) - 10} more")
+    if report["member_of"]:
+        print(f"Entries must also be in: {', '.join(report['member_of'])}")
+        print(f"Not in those categories (skipped): {len(report['outside_filter'])}")
+        for t in report["outside_filter"]:
+            print(f"    {t}")
+    print(f"New, to generate: {len(report['new'])}")
+    for t in report["new"]:
+        print(f"    {t}")
+    if report["content_flags"]:
+        print("Content flags (not blocked; check before generating):")
+        for t, pattern in report["content_flags"]:
+            print(f"    {t}  [matches {pattern}]")
+    print()
 
 
 def parse_titles_file(text: str, default_category=None):
@@ -805,8 +1130,10 @@ def walk_pairs(client, roots, raw_dir: Path, args):
     return [(t, args.fact_category) for t in found]
 
 
-def pick_titles(args, client, raw_dir: Path):
-    """Return {title: category} in order, de-duplicated, at most args.limit items."""
+def pick_titles(args, client, raw_dir: Path, exclude=frozenset()):
+    """Return {title: category} in order, de-duplicated, at most args.limit items.
+    Titles in `exclude` (already in the database) are dropped before the limit is applied,
+    so they do not use up the --limit slots."""
     if args.titles:
         pairs = parse_titles_file(Path(args.titles).read_text(encoding="utf-8"),
                                   args.fact_category)
@@ -822,13 +1149,19 @@ def pick_titles(args, client, raw_dir: Path):
         articles = fetch_pageviews(client, year, month, raw_dir)
         titles, _ = select_pageviews_titles(articles, args.limit)
         pairs = [(t, args.fact_category) for t in titles]
+    elif getattr(args, "list", None):
+        pairs, args.list_report = plan_list(
+            client, args.list, args.fact_category, raw_dir, exclude,
+            use_cache=not getattr(args, "refetch", False),
+            member_of=list_member_of(args.list), strategy=list_strategy(args.list),
+            exclude_pattern=list_exclude_pattern(args.list))
     else:
         # No source flag: the fact category's Wikipedia categories from CATEGORY_SOURCES.
         pairs = walk_pairs(client, CATEGORY_SOURCES[args.fact_category], raw_dir, args)
 
     selected = {}
     for title, cat in pairs:
-        if title in selected:
+        if title in selected or title in exclude:
             continue
         selected[title] = cat
         if len(selected) == args.limit:
@@ -839,14 +1172,23 @@ def pick_titles(args, client, raw_dir: Path):
 def cmd_generate(args):
     global RUN_ID
     RUN_ID = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    list_title = getattr(args, "list", None)
+    dry_run = getattr(args, "dry_run", False)
+    if dry_run and not list_title:
+        sys.exit("--dry-run applies to --list runs only.")
     # Resolve the category before the Gemini key check, so a bad --category fails fast.
     if args.category and not args.titles:
         try:
             args.fact_category = resolve_fact_category(args.category, args.fact_category)
         except ValueError as exc:
             sys.exit(f"--category: {exc}")
+    if list_title:
+        try:
+            args.fact_category = resolve_list_category(list_title, args.fact_category)
+        except ValueError as exc:
+            sys.exit(f"--list: {exc}")
     api_key = load_api_key()
-    if not api_key:
+    if not api_key and not dry_run:
         sys.exit("No Gemini key found. Set GEMINI_API_KEY or create "
                  f"{DEFAULT_KEY_FILE} (see README).")
     if not args.contact:
@@ -854,17 +1196,19 @@ def cmd_generate(args):
 
     raw_dir = Path(args.raw_dir)
     review = Path(args.review)
+    facts_path = Path(getattr(args, "facts", "facts.json"))
     processed_path = raw_dir / "processed.json"
     skips_path = raw_dir / "skips.jsonl"
     rejects_path = raw_dir / "rejections.jsonl"
 
-    has_source = args.titles or args.category or args.pageviews_month
+    has_source = args.titles or args.category or args.pageviews_month or list_title
     if not has_source and not args.fact_category:
         sys.exit("Give --fact-category (it selects the Wikipedia categories), or one of "
-                 "--titles, --category, --pageviews-month.")
+                 "--titles, --category, --pageviews-month, --list.")
     if args.limit is None:
-        # Fact-category runs take every page unless --limit says otherwise; other sources keep 100.
-        args.limit = 100 if has_source else None
+        # Fact-category runs take every page unless --limit says otherwise; a list takes
+        # all its entries; other sources keep 100.
+        args.limit = None if list_title else (100 if has_source else None)
     if not args.titles and args.fact_category:
         try:
             check_category(args.fact_category)
@@ -872,10 +1216,17 @@ def cmd_generate(args):
             sys.exit(f"--fact-category: {exc}")
 
     client = WikiClient(args.contact, args.delay)
+    known = known_titles(raw_dir, review, facts_path)
     try:
-        selected = pick_titles(args, client, raw_dir)
+        selected = pick_titles(args, client, raw_dir, known)
     except ValueError as exc:
-        sys.exit(f"Titles file error: {exc}")
+        sys.exit(f"Could not select titles: {exc}")
+    if list_title:
+        print_list_report(args.list_report)
+        if dry_run:
+            print("Dry run: no article text fetched, no Gemini calls, "
+                  "facts.json and candidates untouched.")
+            return 0
     append_jsonl(raw_dir / API_LOG_NAME, {
         "event": "run_start", "argv": sys.argv[1:], "selected": len(selected),
         "model": args.model, "fallback_model": args.fallback_model or None,
@@ -1314,6 +1665,9 @@ def main():
     src.add_argument("--category", help="Wikipedia category, e.g. 'Category:Popes'; "
                                         "fact category comes from CATEGORY_SOURCES; --fact-category only confirms it")
     src.add_argument("--pageviews-month", help="completed month, YYYY-MM; needs --fact-category")
+    src.add_argument("--list", help="Wikipedia list page title, e.g. 'List of British monarchs'. "
+                                    "The category comes from LIST_SOURCES; --fact-category is "
+                                    "needed for a list that is not registered there")
     g.add_argument("--fact-category", choices=sorted(ALLOWED_CATEGORIES),
                    help="category for every title from --category, --pageviews-month, "
                         "or a --titles line with no tab. On its own (no source flag) it selects "
@@ -1332,6 +1686,9 @@ def main():
     g.add_argument("--limit", type=int, default=None,
                    help="max articles to process (default: 100 for --titles, --category, "
                         "--pageviews-month; no limit for a fact-category run)")
+    g.add_argument("--dry-run", action="store_true",
+                   help="--list only: read the list and check its links, then print the plan. "
+                        "No article text, no Gemini calls, facts.json and candidates untouched")
     g.add_argument("--model", default=DEFAULT_MODEL)
     g.add_argument("--fallback-model", default=DEFAULT_FALLBACK_MODEL,
                    help="tried once per batch if --model fails (quota or 503). "
