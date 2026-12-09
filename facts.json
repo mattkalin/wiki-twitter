@@ -17726,5 +17726,1301 @@
     "source_sentence": "In a game versus Campbell County, Alexander rushed for seven touchdowns.",
     "title": "Shaun Alexander",
     "url": "https://en.wikipedia.org/wiki/Shaun_Alexander"
+  },
+  {
+    "id": "anne-queen-of-great-britain-1",
+    "category": "european-monarchs",
+    "fact": "As a child, Queen Anne had an eye condition which manifested as excessive watering known as \"defluxion\".",
+    "source_sentence": "As a child, Anne had an eye condition, which manifested as excessive watering known as \"defluxion\".",
+    "title": "Anne, Queen of Great Britain",
+    "url": "https://en.wikipedia.org/wiki/Anne,_Queen_of_Great_Britain"
+  },
+  {
+    "id": "anne-queen-of-great-britain-2",
+    "category": "european-monarchs",
+    "fact": "In November 1677, Queen Anne could not attend her sister Mary's wedding because Queen Anne was confined to her room with smallpox.",
+    "source_sentence": "In November 1677, Anne's sister, Mary, married their Dutch first cousin William III of Orange at St James's Palace, but Anne could not attend the wedding because she was confined to her room with smallpox.",
+    "title": "Anne, Queen of Great Britain",
+    "url": "https://en.wikipedia.org/wiki/Anne,_Queen_of_Great_Britain"
+  },
+  {
+    "id": "george-i-of-great-britain-1",
+    "category": "european-monarchs",
+    "fact": "King George I is the most recent British monarch to be buried outside Britain.",
+    "source_sentence": "He is the most recent British monarch to be buried outside Britain.",
+    "title": "George I of Great Britain",
+    "url": "https://en.wikipedia.org/wiki/George_I_of_Great_Britain"
+  },
+  {
+    "id": "george-ii-of-great-britain-1",
+    "category": "european-monarchs",
+    "fact": "Born and brought up in northern Germany, King George II is the most recent British monarch born outside Great Britain.",
+    "source_sentence": "Born and brought up in northern Germany, George is the most recent British monarch born outside Great Britain.",
+    "title": "George II of Great Britain",
+    "url": "https://en.wikipedia.org/wiki/George_II_of_Great_Britain"
+  },
+  {
+    "id": "george-ii-of-great-britain-2",
+    "category": "european-monarchs",
+    "fact": "During the War of the Austrian Succession, King George II participated at the Battle of Dettingen and became the most recent British monarch to lead an army in battle.",
+    "source_sentence": "During the War of the Austrian Succession, George participated at the Battle of Dettingen, and thus became the most recent British monarch to lead an army in battle.",
+    "title": "George II of Great Britain",
+    "url": "https://en.wikipedia.org/wiki/George_II_of_Great_Britain"
+  },
+  {
+    "id": "george-iii-1",
+    "category": "european-monarchs",
+    "fact": "King George III was the first British monarch to study science systematically.",
+    "source_sentence": "He was the first British monarch to study science systematically.",
+    "title": "George III",
+    "url": "https://en.wikipedia.org/wiki/George_III"
+  },
+  {
+    "id": "george-iii-2",
+    "category": "european-monarchs",
+    "fact": "At the age of 10, King George III took part in a family play production and declared in the prologue that he was born and bred in England.",
+    "source_sentence": "At the age of 10, George took part in a family production of Joseph Addison's play Cato and said in the new prologue: \"What, tho' a boy! It may with truth be said, A boy in England born, in England bred.\"",
+    "title": "George III",
+    "url": "https://en.wikipedia.org/wiki/George_III"
+  },
+  {
+    "id": "george-iv-1",
+    "category": "european-monarchs",
+    "fact": "Known affectionately as \"Prinny\" by friends, King George IV led an extravagant lifestyle that contributed to the fashions of the Regency era.",
+    "source_sentence": "Known affectionately as \"Prinny\" by friends, he led an extravagant lifestyle that contributed to the fashions of the Regency era.",
+    "title": "George IV",
+    "url": "https://en.wikipedia.org/wiki/George_IV"
+  },
+  {
+    "id": "george-iv-2",
+    "category": "european-monarchs",
+    "fact": "King George IV commissioned John Nash to build the Royal Pavilion in Brighton and remodel Buckingham Palace, and commissioned Jeffry Wyatville to rebuild Windsor Castle.",
+    "source_sentence": "He commissioned John Nash to build the Royal Pavilion in Brighton and remodel Buckingham Palace, and commissioned Jeffry Wyatville to rebuild Windsor Castle.",
+    "title": "George IV",
+    "url": "https://en.wikipedia.org/wiki/George_IV"
+  },
+  {
+    "id": "william-iv-2",
+    "category": "european-monarchs",
+    "fact": "At Admiral Horatio Nelson's wedding, King William IV insisted on giving the bride away.",
+    "source_sentence": "At Nelson's wedding, William insisted on giving the bride away.",
+    "title": "William IV",
+    "url": "https://en.wikipedia.org/wiki/William_IV"
+  },
+  {
+    "id": "queen-victoria-1",
+    "category": "european-monarchs",
+    "fact": "At age ten, Queen Victoria wrote and illustrated a children's story, The Adventures of Alice Laselles, which was eventually published in 2015.",
+    "source_sentence": "At age ten, she wrote and illustrated a children's story, The Adventures of Alice Laselles, which was eventually published in 2015.",
+    "title": "Queen Victoria",
+    "url": "https://en.wikipedia.org/wiki/Queen_Victoria"
+  },
+  {
+    "id": "queen-victoria-2",
+    "category": "european-monarchs",
+    "fact": "Queen Victoria and Prince Albert's nine children married into royal and noble families across the continent, earning Victoria the sobriquet \"grandmother of Europe\".",
+    "source_sentence": "Their nine children married into royal and noble families across the continent, earning Victoria the sobriquet \"grandmother of Europe\".",
+    "title": "Queen Victoria",
+    "url": "https://en.wikipedia.org/wiki/Queen_Victoria"
+  },
+  {
+    "id": "edward-vii-1",
+    "category": "european-monarchs",
+    "fact": "In 1860, King Edward VII undertook the first tour of North America by a Prince of Wales.",
+    "source_sentence": "In 1860, Edward undertook the first tour of North America by a Prince of Wales.",
+    "title": "Edward VII",
+    "url": "https://en.wikipedia.org/wiki/Edward_VII"
+  },
+  {
+    "id": "edward-vii-2",
+    "category": "european-monarchs",
+    "fact": "King Edward VII watched Charles Blondin traverse Niagara Falls by highwire and stayed for three days with President James Buchanan at the White House.",
+    "source_sentence": "He watched Charles Blondin traverse Niagara Falls by highwire, and stayed for three days with President James Buchanan at the White House.",
+    "title": "Edward VII",
+    "url": "https://en.wikipedia.org/wiki/Edward_VII"
+  },
+  {
+    "id": "george-v-1",
+    "category": "european-monarchs",
+    "fact": "In 1881 on a visit to Japan, King George V had a local artist tattoo a blue and red dragon on his arm and presented Empress Haruko with two wallabies from Australia.",
+    "source_sentence": "In 1881 on a visit to Japan, George had a local artist tattoo a blue and red dragon on his arm, and was received in an audience by the Emperor Meiji; George and his brother presented Empress Haruko with two wallabies from Australia.",
+    "title": "George V",
+    "url": "https://en.wikipedia.org/wiki/George_V"
+  },
+  {
+    "id": "edward-viii-1",
+    "category": "european-monarchs",
+    "fact": "King Edward VIII was always known to his family and close friends by his last given name, David.",
+    "source_sentence": "He was always known to his family and close friends by his last given name, David.",
+    "title": "Edward VIII",
+    "url": "https://en.wikipedia.org/wiki/Edward_VIII"
+  },
+  {
+    "id": "george-vi-1",
+    "category": "european-monarchs",
+    "fact": "Although naturally left-handed, King George VI was forced to write with his right hand, as was common practice at the time.",
+    "source_sentence": "Although naturally left-handed, he was forced to write with his right hand, as was common practice at the time.",
+    "title": "George VI",
+    "url": "https://en.wikipedia.org/wiki/George_VI"
+  },
+  {
+    "id": "elizabeth-ii-1",
+    "category": "european-monarchs",
+    "fact": "Queen Elizabeth II's close family affectionately called her \"Lilibet\", based on what she called herself at first.",
+    "source_sentence": "Her close family affectionately called her \"Lilibet\", based on what she called herself at first.",
+    "title": "Elizabeth II",
+    "url": "https://en.wikipedia.org/wiki/Elizabeth_II"
+  },
+  {
+    "id": "charles-iii-1",
+    "category": "european-monarchs",
+    "fact": "King Charles III began attending Hill House School in West London in November 1956, becoming the first heir apparent to be educated at a school rather than by private tutors.",
+    "source_sentence": "He began attending Hill House School in West London in November 1956, becoming the first heir apparent to be educated at a school rather than by private tutors.",
+    "title": "Charles III",
+    "url": "https://en.wikipedia.org/wiki/Charles_III"
+  },
+  {
+    "id": "parker-hall-american-football-1",
+    "category": "sports",
+    "fact": "Parker Hall was named the league's most valuable player in 1939 and was the first professional player to complete over 100 passes in a single season.",
+    "source_sentence": "He was named the league's most valuable player in 1939 and was the first professional player to complete over 100 passes in a single season.",
+    "title": "Parker Hall (American football)",
+    "url": "https://en.wikipedia.org/wiki/Parker_Hall_(American_football)"
+  },
+  {
+    "id": "parker-hall-american-football-2",
+    "category": "sports",
+    "fact": "On October 20, 1940, in a game against the Chicago Cardinals, Parker Hall set an NFL record with 46 yards per completion.",
+    "source_sentence": "On October 20, 1940, in a game against the Chicago Cardinals, Hall set an NFL record with 46 yards per completion.",
+    "title": "Parker Hall (American football)",
+    "url": "https://en.wikipedia.org/wiki/Parker_Hall_(American_football)"
+  },
+  {
+    "id": "ace-parker-1",
+    "category": "sports",
+    "fact": "Ace Parker's 105-yard kickoff return against North Carolina is still a Duke school record.",
+    "source_sentence": "His 105-yard kickoff return against North Carolina is still a Duke school record.",
+    "title": "Ace Parker",
+    "url": "https://en.wikipedia.org/wiki/Ace_Parker"
+  },
+  {
+    "id": "don-hutson-1",
+    "category": "sports",
+    "fact": "Don Hutson was a Boy Scout and played with snakes.",
+    "source_sentence": "He was a Boy Scout and played with snakes.",
+    "title": "Don Hutson",
+    "url": "https://en.wikipedia.org/wiki/Don_Hutson"
+  },
+  {
+    "id": "don-hutson-2",
+    "category": "sports",
+    "fact": "Don Hutson is the only player to lead the league in receiving touchdowns and interceptions in the same season.",
+    "source_sentence": "He is the only player to lead the league in receiving touchdowns and interceptions in the same season.",
+    "title": "Don Hutson",
+    "url": "https://en.wikipedia.org/wiki/Don_Hutson"
+  },
+  {
+    "id": "don-hutson-3",
+    "category": "sports",
+    "fact": "Don Hutson's first catch as a professional was on an 83-yard touchdown pass from Arnie Herber on the first play from scrimmage against the Chicago Bears in 1935.",
+    "source_sentence": "Hutson's first catch as a professional was on an 83-yard touchdown pass from Herber on the first play from scrimmage against the Chicago Bears, in the second game of the 1935 season.",
+    "title": "Don Hutson",
+    "url": "https://en.wikipedia.org/wiki/Don_Hutson"
+  },
+  {
+    "id": "sid-luckman-1",
+    "category": "sports",
+    "fact": "Sid Luckman still holds the all-time NFL record for touchdown percentage, at 7.9 percent.",
+    "source_sentence": "To date, Luckman still holds the all-time NFL record for touchdown percentage, at 7.9 percent.",
+    "title": "Sid Luckman",
+    "url": "https://en.wikipedia.org/wiki/Sid_Luckman"
+  },
+  {
+    "id": "frank-sinkwich-1",
+    "category": "sports",
+    "fact": "In 1941, Frank Sinkwich led the nation in rushing yards with 209 carries for 1,103 yards.",
+    "source_sentence": "In 1941, he led the nation in rushing yards with 209 carries for 1,103 yards.",
+    "title": "Frank Sinkwich",
+    "url": "https://en.wikipedia.org/wiki/Frank_Sinkwich"
+  },
+  {
+    "id": "frank-sinkwich-2",
+    "category": "sports",
+    "fact": "Frank Sinkwich played with a broken jaw and kicked a field goal in a 19–3 defeat of Florida in 1941.",
+    "source_sentence": "Sinkwich played with a broken jaw and kicked a field goal in a 19–3 defeat of Florida in 1941.",
+    "title": "Frank Sinkwich",
+    "url": "https://en.wikipedia.org/wiki/Frank_Sinkwich"
+  },
+  {
+    "id": "bob-waterfield-1",
+    "category": "sports",
+    "fact": "Bob Waterfield was married to movie actress Jane Russell from 1943 to 1968.",
+    "source_sentence": "Waterfield was married to movie actress Jane Russell from 1943 to 1968.",
+    "title": "Bob Waterfield",
+    "url": "https://en.wikipedia.org/wiki/Bob_Waterfield"
+  },
+  {
+    "id": "bill-dudley-1",
+    "category": "sports",
+    "fact": "Bill Dudley and Deion Sanders are the only players in NFL history to score touchdowns in six different ways.",
+    "source_sentence": "He and Deion Sanders are the only players in NFL history to score touchdowns in six different ways (rushing, receiving, punt return, kickoff return, interception return, and fumble return).",
+    "title": "Bill Dudley",
+    "url": "https://en.wikipedia.org/wiki/Bill_Dudley"
+  },
+  {
+    "id": "pat-harder-1",
+    "category": "sports",
+    "fact": "The popular chant \"Hit 'em again harder, harder, harder\" was a University of Wisconsin cheer aimed at Pat Harder and can still be heard at high school and college games today.",
+    "source_sentence": "The popular chant \"Hit 'em again harder, harder, harder\" was a University of Wisconsin cheer aimed at Pat Harder and can still be heard at high school and college games today.",
+    "title": "Pat Harder",
+    "url": "https://en.wikipedia.org/wiki/Pat_Harder"
+  },
+  {
+    "id": "otto-graham-2",
+    "category": "sports",
+    "fact": "Born into a family of four boys in Waukegan, Illinois, Otto Graham set a first state record at birth weighing 14 pounds 12 ounces.",
+    "source_sentence": "Born into a family of four boys in Waukegan, Illinois, Graham set a first state record at birth weighing 14 pounds 12 ounces (6.7 kg).",
+    "title": "Otto Graham",
+    "url": "https://en.wikipedia.org/wiki/Otto_Graham"
+  },
+  {
+    "id": "joe-perry-american-football-1",
+    "category": "sports",
+    "fact": "Joe Perry was the first player in the NFL to rush for 1,000 yards in consecutive seasons, doing so in 1953 and 1954.",
+    "source_sentence": "He was the first player in the NFL to rush for 1,000 yards in consecutive seasons, doing so in 1953 and 1954.",
+    "title": "Joe Perry (American football)",
+    "url": "https://en.wikipedia.org/wiki/Joe_Perry_(American_football)"
+  },
+  {
+    "id": "y-a-tittle-1",
+    "category": "sports",
+    "fact": "A groundbreaker, Y. A. Tittle was part of the 49ers' famed Million Dollar Backfield, was the first professional football player featured on the cover of Sports Illustrated, and is credited with having coined \"alley-oop\" as a sports term.",
+    "source_sentence": "A groundbreaker, Tittle was part of the 49ers' famed Million Dollar Backfield, was the first professional football player featured on the cover of Sports Illustrated, and is credited with having coined \"alley-oop\" as a sports term.",
+    "title": "Y. A. Tittle",
+    "url": "https://en.wikipedia.org/wiki/Y._A._Tittle"
+  },
+  {
+    "id": "charlie-conerly-1",
+    "category": "sports",
+    "fact": "Charlie Conerly portrayed the \"Marlboro Man\" in commercials after playing for the New York Giants.",
+    "source_sentence": "Conerly portrayed the \"Marlboro Man\" in commercials after playing for the Giants.",
+    "title": "Charlie Conerly",
+    "url": "https://en.wikipedia.org/wiki/Charlie_Conerly"
+  },
+  {
+    "id": "norm-van-brocklin-1",
+    "category": "sports",
+    "fact": "Though Norm Van Brocklin had only been at the University of Oregon for three years, Norm Van Brocklin was eligible due to time in the Navy during World War II.",
+    "source_sentence": "Though he had only been at the University of Oregon for three years, he was eligible due to his time in the Navy during World War II.",
+    "title": "Norm Van Brocklin",
+    "url": "https://en.wikipedia.org/wiki/Norm_Van_Brocklin"
+  },
+  {
+    "id": "paul-hornung-1",
+    "category": "sports",
+    "fact": "In spite of Notre Dame's 2–8 record, Paul Hornung won the Heisman Trophy in 1956 as the season's outstanding college football player – the only time a player from a losing team has been so honored.",
+    "source_sentence": "In spite of Notre Dame's 2–8 record, Hornung won the Heisman Trophy in 1956 as the season's outstanding college football player – the only time a player from a losing team has been so honored.",
+    "title": "Paul Hornung",
+    "url": "https://en.wikipedia.org/wiki/Paul_Hornung"
+  },
+  {
+    "id": "paul-hornung-2",
+    "category": "sports",
+    "fact": "Paul Hornung is also the first player to ever make a 50+ yard fair catch kick.",
+    "source_sentence": "He is also the first player to ever make a 50+ yard fair catch kick, which is a rule that allows a team that has just made a fair catch to attempt a free kick from the spot of the catch.",
+    "title": "Paul Hornung",
+    "url": "https://en.wikipedia.org/wiki/Paul_Hornung"
+  },
+  {
+    "id": "jim-taylor-fullback-2",
+    "category": "sports",
+    "fact": "Jim Taylor was the first player to record five straight seasons of at least 1,000 rushing yards.",
+    "source_sentence": "He was the first player to record five straight seasons of at least 1,000 rushing yards.",
+    "title": "Jim Taylor (fullback)",
+    "url": "https://en.wikipedia.org/wiki/Jim_Taylor_(fullback)"
+  },
+  {
+    "id": "andy-robustelli-1",
+    "category": "sports",
+    "fact": "Andy Robustelli holds the distinction of being the only football player to have played in the first two nationally televised NFL games.",
+    "source_sentence": "Robustelli also holds the distinction of being the only football player to have played in the first two nationally televised NFL games.",
+    "title": "Andy Robustelli",
+    "url": "https://en.wikipedia.org/wiki/Andy_Robustelli"
+  },
+  {
+    "id": "lenny-moore-1",
+    "category": "sports",
+    "fact": "During a play, Lenny Moore hit the ground hard and Lenny Moore's knee slid over an exposed spike used to anchor first base during Pittsburgh's baseball season.",
+    "source_sentence": "I hit the ground hard and my knee slid over an exposed spike used to anchor first base during Pittsburgh's baseball season.",
+    "title": "Lenny Moore",
+    "url": "https://en.wikipedia.org/wiki/Lenny_Moore"
+  },
+  {
+    "id": "pete-retzlaff-1",
+    "category": "sports",
+    "fact": "After two years in the U.S. Army, Pete Retzlaff's contract was sold to the Philadelphia Eagles, and Pete Retzlaff was signed for $100.",
+    "source_sentence": "After two years in the U.S. Army his contract was sold to the Philadelphia Eagles, and he was signed for $100.",
+    "title": "Pete Retzlaff",
+    "url": "https://en.wikipedia.org/wiki/Pete_Retzlaff"
+  },
+  {
+    "id": "don-meredith-1",
+    "category": "sports",
+    "fact": "Don Meredith's reasoning for choosing Southern Methodist University over Texas A&M was due to Southern Methodist University being closer to home, and the acronym being easier to spell.",
+    "source_sentence": "His reasoning, likely intended to be more humorous than real, was due to its being closer to home, and the acronym being easier to spell.",
+    "title": "Don Meredith",
+    "url": "https://en.wikipedia.org/wiki/Don_Meredith"
+  },
+  {
+    "id": "earl-morrall-1",
+    "category": "sports",
+    "fact": "Earl Morrall led Muskegon High School in Muskegon, Michigan to a state football championship in 1951 and state baseball championship in 1952 where Earl Morrall stole home.",
+    "source_sentence": "Morrall led Muskegon High School in Muskegon, Michigan to a state football championship in 1951 and state baseball championship in 1952 (where he stole home).",
+    "title": "Earl Morrall",
+    "url": "https://en.wikipedia.org/wiki/Earl_Morrall"
+  },
+  {
+    "id": "roman-gabriel-1",
+    "category": "sports",
+    "fact": "Roman Gabriel was notable for being the first Filipino-American quarterback in the NFL and the first and only Asian American to win the NFL Most Valuable Player (MVP) award, which Roman Gabriel received in 1969.",
+    "source_sentence": "He was notable for being the first Filipino-American quarterback in the NFL and the first and only Asian American to win the NFL Most Valuable Player (MVP) award, which he received in 1969.",
+    "title": "Roman Gabriel",
+    "url": "https://en.wikipedia.org/wiki/Roman_Gabriel"
+  },
+  {
+    "id": "john-brodie-1",
+    "category": "sports",
+    "fact": "John Brodie rejected having an athletic scholarship from Stanford, instead playing as a walk-on while also playing on the Stanford golf team, which kept John Brodie out of spring football drills.",
+    "source_sentence": "He rejected having an athletic scholarship from Stanford, instead playing as a walk-on while also playing on the Stanford golf team, which kept him out of spring football drills.",
+    "title": "John Brodie",
+    "url": "https://en.wikipedia.org/wiki/John_Brodie"
+  },
+  {
+    "id": "george-blanda-1",
+    "category": "sports",
+    "fact": "George Blanda retired from professional football in August 1976 as the sport's oldest player at the age of 48, a mark that still stands.",
+    "source_sentence": "Blanda retired from professional football in August 1976 as the sport's oldest player at the age of 48, a mark that still stands.",
+    "title": "George Blanda",
+    "url": "https://en.wikipedia.org/wiki/George_Blanda"
+  },
+  {
+    "id": "alan-page-1",
+    "category": "sports",
+    "fact": "Alan Page worked on a construction team that erected the Pro Football Hall of Fame, laying the groundwork for the building in which Alan Page would one day be enshrined.",
+    "source_sentence": "He worked on a construction team that erected the Pro Football Hall of Fame, laying the groundwork for the building in which he would one day be enshrined.",
+    "title": "Alan Page",
+    "url": "https://en.wikipedia.org/wiki/Alan_Page"
+  },
+  {
+    "id": "bob-griese-1",
+    "category": "sports",
+    "fact": "Bob Griese is one of three quarterbacks from Purdue to win the Super Bowl (along with Len Dawson and Drew Brees).",
+    "source_sentence": "Griese is one of three quarterbacks from Purdue to win the Super Bowl (along with Len Dawson and Drew Brees).",
+    "title": "Bob Griese",
+    "url": "https://en.wikipedia.org/wiki/Bob_Griese"
+  },
+  {
+    "id": "larry-brown-running-back-1",
+    "category": "sports",
+    "fact": "Tests ordered by coach Vince Lombardi determined that Larry Brown was hearing-impaired in one ear and was watching for the lineman to move rather than listening to the quarterback's snap count.",
+    "source_sentence": "Tests ordered by Lombardi determined that Brown was hearing-impaired in one ear, and that he was watching for the lineman to move rather than listening to the quarterback's snap count.",
+    "title": "Larry Brown (running back)",
+    "url": "https://en.wikipedia.org/wiki/Larry_Brown_(running_back)"
+  },
+  {
+    "id": "larry-brown-running-back-2",
+    "category": "sports",
+    "fact": "Vince Lombardi had Larry Brown's helmet fitted with an ear-piece that relayed quarterback Sonny Jurgensen's snap counts, improving Brown's responsiveness on the field.",
+    "source_sentence": "After getting approval from the league Commissioner's office, Lombardi had Brown's helmet fitted with an ear-piece that relayed quarterback Sonny Jurgensen's snap counts, improving Brown's responsiveness, thus allowing him to hit the hole very quickly.",
+    "title": "Larry Brown (running back)",
+    "url": "https://en.wikipedia.org/wiki/Larry_Brown_(running_back)"
+  },
+  {
+    "id": "larry-brown-running-back-3",
+    "category": "sports",
+    "fact": "Vince Lombardi ordered Larry Brown to carry a football everywhere Brown went at the team's training camp in Carlisle, Pennsylvania.",
+    "source_sentence": "Lombardi ordered Brown to carry a football everywhere he went at the team's training camp in Carlisle, Pennsylvania.",
+    "title": "Larry Brown (running back)",
+    "url": "https://en.wikipedia.org/wiki/Larry_Brown_(running_back)"
+  },
+  {
+    "id": "o-j-simpson-1",
+    "category": "sports",
+    "fact": "As a child, O. J. Simpson earned money by scalping tickets and collecting seat cushions at Kezar Stadium.",
+    "source_sentence": "He earned money by scalping tickets and collecting seat cushions at Kezar Stadium.",
+    "title": "O. J. Simpson",
+    "url": "https://en.wikipedia.org/wiki/O._J._Simpson"
+  },
+  {
+    "id": "o-j-simpson-3",
+    "category": "sports",
+    "fact": "O. J. Simpson became the first NFL player to rush for more than 2,000 yards in a season and remains the only player to do so in a 14-game regular season.",
+    "source_sentence": "Simpson became the first NFL player to rush for more than 2,000 yards in a season—earning him 1973's NFL Most Valuable Player (MVP) award—and he is the only player to do so in a 14-game regular season.",
+    "title": "O. J. Simpson",
+    "url": "https://en.wikipedia.org/wiki/O._J._Simpson"
+  },
+  {
+    "id": "ken-stabler-1",
+    "category": "sports",
+    "fact": "During Ken Stabler's high school career, Stabler earned his nickname 'Snake' from his coach following a long, winding touchdown run.",
+    "source_sentence": "During his high school career, he earned his nickname \"Snake\" from his coach following a long, winding touchdown run.",
+    "title": "Ken Stabler",
+    "url": "https://en.wikipedia.org/wiki/Ken_Stabler"
+  },
+  {
+    "id": "ken-stabler-2",
+    "category": "sports",
+    "fact": "Ken Stabler was an all-around athlete in high school, averaging 29 points a game in basketball and earning minor-league baseball contract offers from the Houston Astros and New York Yankees.",
+    "source_sentence": "He was an all-around athlete in high school, averaging 29 points a game in basketball and excelling enough as a left-handed pitcher in baseball to receive minor-league contract offers from the Houston Astros and New York Yankees.",
+    "title": "Ken Stabler",
+    "url": "https://en.wikipedia.org/wiki/Ken_Stabler"
+  },
+  {
+    "id": "ken-stabler-3",
+    "category": "sports",
+    "fact": "Trailing 3–0 in a game drenched by rain, Ken Stabler scampered through the mud for a 47-yard, game-winning touchdown to defeat rival Auburn.",
+    "source_sentence": "Trailing 3–0 in a game drenched by rain, Stabler scampered through the mud for a 47-yard, game-winning touchdown which gave the Tide a 7–3 victory over rival Auburn at Legion Field.",
+    "title": "Ken Stabler",
+    "url": "https://en.wikipedia.org/wiki/Ken_Stabler"
+  },
+  {
+    "id": "merlin-olsen-1",
+    "category": "sports",
+    "fact": "Merlin Olsen was cut from his ninth-grade basketball team after his coach told Olsen that athletics was not for him and that he should take up the arts.",
+    "source_sentence": "Merlin pursued athletics in high school but was cut from the basketball team while in grade 9, told by the coach that athletics wasn't for him and that he should take up the arts.",
+    "title": "Merlin Olsen",
+    "url": "https://en.wikipedia.org/wiki/Merlin_Olsen"
+  },
+  {
+    "id": "merlin-olsen-2",
+    "category": "sports",
+    "fact": "Merlin Olsen's family opened their home to host, feed, sleep, or tutor anyone in their neighborhood.",
+    "source_sentence": "The family opened their home to host, feed, sleep, or tutor anyone in the neighborhood.",
+    "title": "Merlin Olsen",
+    "url": "https://en.wikipedia.org/wiki/Merlin_Olsen"
+  },
+  {
+    "id": "merlin-olsen-3",
+    "category": "sports",
+    "fact": "The Sigma Chi fraternity holds an annual Merlin Olsen Day of Service in Olsen's honor, encouraging members to give back to their communities.",
+    "source_sentence": "The Sigma Chi fraternity, has an annual Merlin Olsen Day of Service named in his honor, where brothers are encouraged to give back to their communities.",
+    "title": "Merlin Olsen",
+    "url": "https://en.wikipedia.org/wiki/Merlin_Olsen"
+  },
+  {
+    "id": "fran-tarkenton-1",
+    "category": "sports",
+    "fact": "Fran Tarkenton was the only player in NFL history to pass for four touchdowns in his first NFL game until Marcus Mariota repeated the feat in 2015.",
+    "source_sentence": "He was the only player in NFL history to pass for four touchdowns in his first NFL game until the feat was repeated by Marcus Mariota in the Tennessee Titans' 2015 season opener against the Tampa Bay Buccaneers.",
+    "title": "Fran Tarkenton",
+    "url": "https://en.wikipedia.org/wiki/Fran_Tarkenton"
+  },
+  {
+    "id": "fran-tarkenton-2",
+    "category": "sports",
+    "fact": "Fran Tarkenton did not get along with team coach Norm Van Brocklin, who disliked Tarkenton's penchant for scrambling.",
+    "source_sentence": "Tarkenton did not get along with team coach Norm Van Brocklin, who did not like his penchant for scrambling.",
+    "title": "Fran Tarkenton",
+    "url": "https://en.wikipedia.org/wiki/Fran_Tarkenton"
+  },
+  {
+    "id": "fran-tarkenton-3",
+    "category": "sports",
+    "fact": "In addition to Fran Tarkenton's football career, Tarkenton served as a commentator on Monday Night Football and a co-host of That's Incredible!.",
+    "source_sentence": "In addition to his football career, Tarkenton served as a commentator on Monday Night Football and a co-host of That's Incredible!.",
+    "title": "Fran Tarkenton",
+    "url": "https://en.wikipedia.org/wiki/Fran_Tarkenton"
+  },
+  {
+    "id": "bert-jones-1",
+    "category": "sports",
+    "fact": "Bert Jones attended Ruston High School, where Jones was given the nickname 'the Ruston Rifle'.",
+    "source_sentence": "He attended Ruston High School, where he was given the nickname \"the Ruston Rifle\".",
+    "title": "Bert Jones",
+    "url": "https://en.wikipedia.org/wiki/Bert_Jones"
+  },
+  {
+    "id": "bert-jones-2",
+    "category": "sports",
+    "fact": "During an October 26, 1980 game against the St. Louis Cardinals, Bert Jones made NFL history when Jones was sacked a record 12 times.",
+    "source_sentence": "During an October 26, 1980 game against the St. Louis Cardinals, Jones made NFL history when he was sacked a record 12 times.",
+    "title": "Bert Jones",
+    "url": "https://en.wikipedia.org/wiki/Bert_Jones"
+  },
+  {
+    "id": "bert-jones-3",
+    "category": "sports",
+    "fact": "In 1990, Bert Jones participated in the first NFL Quarterback Challenge.",
+    "source_sentence": "In 1990, Jones participated in the first NFL Quarterback Challenge.",
+    "title": "Bert Jones",
+    "url": "https://en.wikipedia.org/wiki/Bert_Jones"
+  },
+  {
+    "id": "walter-payton-1",
+    "category": "sports",
+    "fact": "Walter Payton initially avoided playing high school football partly to avoid competing with Payton's brother, Eddie.",
+    "source_sentence": "His brother Eddie was on the football team, but Payton did not play—partly to avoid competing with him.",
+    "title": "Walter Payton",
+    "url": "https://en.wikipedia.org/wiki/Walter_Payton"
+  },
+  {
+    "id": "walter-payton-2",
+    "category": "sports",
+    "fact": "Once Walter Payton began playing high school football as a junior, Payton ran 65 yards for a touchdown on his first carry.",
+    "source_sentence": "Once he began to play football, as a junior, he achieved instant success as a running back, running 65 yards for a touchdown on his first high-school carry.",
+    "title": "Walter Payton",
+    "url": "https://en.wikipedia.org/wiki/Walter_Payton"
+  },
+  {
+    "id": "walter-payton-3",
+    "category": "sports",
+    "fact": "In addition to excelling at football, Walter Payton averaged 18 points a game for his high school basketball team, played baseball, long-jumped, and played drums in the school band.",
+    "source_sentence": "In addition to excelling at football, Payton averaged 18 points a game for Columbia's basketball team, leaped three-quarters of an inch short of 23 feet in the long jump, played baseball, and continued to drum in the school band.",
+    "title": "Walter Payton",
+    "url": "https://en.wikipedia.org/wiki/Walter_Payton"
+  },
+  {
+    "id": "terry-bradshaw-1",
+    "category": "sports",
+    "fact": "While in high school, Terry Bradshaw set a national record for throwing the javelin 245 feet, earning Bradshaw a spot in Sports Illustrated.",
+    "source_sentence": "While at Woodlawn, he set a national record for throwing the javelin at 245 feet (74.68 m); his exploits earned him a spot in the Sports Illustrated feature Faces in the Crowd.",
+    "title": "Terry Bradshaw",
+    "url": "https://en.wikipedia.org/wiki/Terry_Bradshaw"
+  },
+  {
+    "id": "earl-campbell-1",
+    "category": "sports",
+    "fact": "Earl Campbell began playing football in fifth grade as a kicker, but moved to linebacker in sixth grade after watching Dick Butkus.",
+    "source_sentence": "Campbell began playing football in fifth grade as a kicker, but moved to linebacker in sixth grade after watching Dick Butkus, whom he modeled his playing style after.",
+    "title": "Earl Campbell",
+    "url": "https://en.wikipedia.org/wiki/Earl_Campbell"
+  },
+  {
+    "id": "earl-campbell-2",
+    "category": "sports",
+    "fact": "Earl Campbell's mother attempted to persuade Earl not to play football in high school.",
+    "source_sentence": "Ann Campbell attempted to persuade Earl not to play football in high school.",
+    "title": "Earl Campbell",
+    "url": "https://en.wikipedia.org/wiki/Earl_Campbell"
+  },
+  {
+    "id": "earl-campbell-3",
+    "category": "sports",
+    "fact": "College coach Barry Switzer said Earl Campbell was the only player Switzer ever saw who could have gone straight from high school to the NFL and immediately become a star.",
+    "source_sentence": "Switzer, who unsuccessfully recruited Campbell, said in his 1989 book that Campbell was the only player he ever saw who could have gone straight from high school to the NFL and immediately become a star.",
+    "title": "Earl Campbell",
+    "url": "https://en.wikipedia.org/wiki/Earl_Campbell"
+  },
+  {
+    "id": "brian-sipe-1",
+    "category": "sports",
+    "fact": "Brian Sipe competed in the 1961 Little League World Series for El Cajon, California.",
+    "source_sentence": "He competed in the 1961 Little League World Series for El Cajon, California, and attended Grossmont High School.",
+    "title": "Brian Sipe",
+    "url": "https://en.wikipedia.org/wiki/Brian_Sipe"
+  },
+  {
+    "id": "ron-jaworski-1",
+    "category": "sports",
+    "fact": "Ron Jaworski turned down a Major League Baseball offer from the St. Louis Cardinals to attend college at Youngstown State University.",
+    "source_sentence": "A three-sport star in high school, he turned down a Major League Baseball offer from the St. Louis Cardinals to attend college at Youngstown State University, where he was nicknamed \"Rifle Ron\" and the \"Polish Rifle\", a reference to his Polish ethnicity.",
+    "title": "Ron Jaworski",
+    "url": "https://en.wikipedia.org/wiki/Ron_Jaworski"
+  },
+  {
+    "id": "ron-jaworski-2",
+    "category": "sports",
+    "fact": "Ron Jaworski is the founder and CEO of Ron Jaworski Golf, which manages several golf courses across the Philadelphia area.",
+    "source_sentence": "He is also the founder and CEO of Ron Jaworski Golf, which owns and manages several golf courses across the Philadelphia metropolitan area.",
+    "title": "Ron Jaworski",
+    "url": "https://en.wikipedia.org/wiki/Ron_Jaworski"
+  },
+  {
+    "id": "ken-anderson-quarterback-1",
+    "category": "sports",
+    "fact": "Growing up in Batavia, Ken Anderson's backyard adjoined the backyard of Anderson's friend, Dan Issel.",
+    "source_sentence": "Growing up in Batavia, Anderson's backyard adjoined his friend, Dan Issel’s back yard.",
+    "title": "Ken Anderson (quarterback)",
+    "url": "https://en.wikipedia.org/wiki/Ken_Anderson_(quarterback)"
+  },
+  {
+    "id": "ken-anderson-quarterback-2",
+    "category": "sports",
+    "fact": "In 1982, Ken Anderson set an NFL single-season record for completion percentage of 70.6%, which stood for over 25 years until broken by Drew Brees in 2009.",
+    "source_sentence": "In 1982, Anderson set an NFL single-season record for completion percentage of 70.6%—which stood for over 25 years until broken by Drew Brees in 2009.",
+    "title": "Ken Anderson (quarterback)",
+    "url": "https://en.wikipedia.org/wiki/Ken_Anderson_(quarterback)"
+  },
+  {
+    "id": "mark-moseley-1",
+    "category": "sports",
+    "fact": "Mark Moseley is the only pure special teams player to win the NFL Most Valuable Player award.",
+    "source_sentence": "He is the only pure special teams player to win the NFL MVP award and is one of only three non-offensive MVPs.",
+    "title": "Mark Moseley",
+    "url": "https://en.wikipedia.org/wiki/Mark_Moseley"
+  },
+  {
+    "id": "mark-moseley-2",
+    "category": "sports",
+    "fact": "While out of the NFL, Mark Moseley sent letters to two dozen teams and routinely practiced kicking with Moseley's children returning the kicks.",
+    "source_sentence": "During this period, he sent letters to two dozen NFL teams and routinely practiced kicking with his children returning his kicks.",
+    "title": "Mark Moseley",
+    "url": "https://en.wikipedia.org/wiki/Mark_Moseley"
+  },
+  {
+    "id": "mark-moseley-3",
+    "category": "sports",
+    "fact": "In 1982, Mark Moseley became the sole full-time straight-on placekicker in the National Football League.",
+    "source_sentence": "With the retirement of the Minnesota Vikings' Rick Danmeier in 1982, Moseley became the sole full-time straight on placekicker in the National Football League.",
+    "title": "Mark Moseley",
+    "url": "https://en.wikipedia.org/wiki/Mark_Moseley"
+  },
+  {
+    "id": "dan-fouts-1",
+    "category": "sports",
+    "fact": "As a child, Dan Fouts acted as a stats-keeper for his father and worked for the San Francisco 49ers as a ballboy.",
+    "source_sentence": "As a child, Dan acted as a stats-keeper for Bob and worked for the 49ers as a ballboy.",
+    "title": "Dan Fouts",
+    "url": "https://en.wikipedia.org/wiki/Dan_Fouts"
+  },
+  {
+    "id": "dan-fouts-2",
+    "category": "sports",
+    "fact": "Dan Fouts was the first quarterback to be inducted into the Pro Football Hall of Fame without appearing in either a Super Bowl or an NFL championship game.",
+    "source_sentence": "Fouts was the first quarterback to be inducted into the Pro Football Hall of Fame without appearing in either the Super Bowl or an NFL championship game.",
+    "title": "Dan Fouts",
+    "url": "https://en.wikipedia.org/wiki/Dan_Fouts"
+  },
+  {
+    "id": "joe-theismann-1",
+    "category": "sports",
+    "fact": "Joe Theismann changed the pronunciation of his name to rhyme with 'Heisman' at the suggestion of Notre Dame's Sports Information Director Roger Valdiserri.",
+    "source_sentence": "Theismann, whose last name was actually pronounced THEES-mann, later recalled that Notre Dame Sports Information Director Roger Valdiserri insisted that he change the pronunciation of his name to rhyme with \"Heisman\", although in the process, Theismann learned from his grandmother that the original pronunciation of his last name was TICE-mann.",
+    "title": "Joe Theismann",
+    "url": "https://en.wikipedia.org/wiki/Joe_Theismann"
+  },
+  {
+    "id": "eric-dickerson-1",
+    "category": "sports",
+    "fact": "Eric Dickerson wore prescription goggles throughout his football career due to myopia.",
+    "source_sentence": "Dickerson wore prescription goggles throughout his career due to myopia.",
+    "title": "Eric Dickerson",
+    "url": "https://en.wikipedia.org/wiki/Eric_Dickerson"
+  },
+  {
+    "id": "john-riggins-1",
+    "category": "sports",
+    "fact": "John Riggins' high school is located on John Riggins Avenue, which runs through a main part of Centralia.",
+    "source_sentence": "Riggins high school is now located on John Riggins Avenue, which runs through a main part of Centralia.",
+    "title": "John Riggins",
+    "url": "https://en.wikipedia.org/wiki/John_Riggins"
+  },
+  {
+    "id": "john-riggins-2",
+    "category": "sports",
+    "fact": "Eleven months after John Riggins left training camp, John Riggins returned to training camp in 1981 with a new contract, telling the media, \"I'm bored, I'm broke, and I'm back.\"",
+    "source_sentence": "Eleven months after he left, Riggins returned to training camp in 1981 with a new contract, telling the media \"I'm bored, I'm broke, and I'm back.\"",
+    "title": "John Riggins",
+    "url": "https://en.wikipedia.org/wiki/John_Riggins"
+  },
+  {
+    "id": "dan-marino-1",
+    "category": "sports",
+    "fact": "In the 1979 Major League Baseball draft, Dan Marino was selected in the fourth round by the Kansas City Royals, but decided to play college football instead.",
+    "source_sentence": "In the 1979 Major League Baseball draft, Marino was selected in the fourth round by the Kansas City Royals, but decided to play college football instead.",
+    "title": "Dan Marino",
+    "url": "https://en.wikipedia.org/wiki/Dan_Marino"
+  },
+  {
+    "id": "marcus-allen-2",
+    "category": "sports",
+    "fact": "Marcus Allen has the distinction of being the only player to have won the Heisman Trophy, be named Unanimous All-American, won an AFCA National Championship Trophy, the Super Bowl, and be named NFL MVP and Super Bowl MVP.",
+    "source_sentence": "Allen has the distinction of being the only player to have won the Heisman Trophy, be named Unanimous All-American, won an AFCA National Championship Trophy, the Super Bowl, and be named NFL MVP and Super Bowl MVP.",
+    "title": "Marcus Allen",
+    "url": "https://en.wikipedia.org/wiki/Marcus_Allen"
+  },
+  {
+    "id": "lawrence-taylor-2",
+    "category": "sports",
+    "fact": "In a poll of NFL general managers taken before the draft, 26 of the league's 28 general managers said if they had the first selection they would select Lawrence Taylor.",
+    "source_sentence": "In a poll of NFL general managers (GMs) taken before the draft 26 of the league's 28 GMs said if they had the first selection they would select Taylor.",
+    "title": "Lawrence Taylor",
+    "url": "https://en.wikipedia.org/wiki/Lawrence_Taylor"
+  },
+  {
+    "id": "phil-simms-1",
+    "category": "sports",
+    "fact": "Phil Simms was a descendent of millionaire Frank Wall, and a relative of two older college football players, Doc Kuhn and Shipwreck Kelly.",
+    "source_sentence": "Simms is a descendent of millionaire Frank Wall, and a relative of two older college football players Doc Kuhn, who played for Vanderbilt, and Shipwreck Kelly, who played for Kentucky.",
+    "title": "Phil Simms",
+    "url": "https://en.wikipedia.org/wiki/Phil_Simms"
+  },
+  {
+    "id": "phil-simms-2",
+    "category": "sports",
+    "fact": "When Phil Simms's name was announced by Commissioner Pete Rozelle in front of the audience at the draft in New York, Phil Simms's selection was booed loudly by the Giants fans in attendance.",
+    "source_sentence": "When Simms's name was announced by Commissioner Pete Rozelle in front of the audience at the draft in New York, his selection was booed loudly by the Giants fans in attendance.",
+    "title": "Phil Simms",
+    "url": "https://en.wikipedia.org/wiki/Phil_Simms"
+  },
+  {
+    "id": "john-elway-2",
+    "category": "sports",
+    "fact": "John Elway was selected by the Kansas City Royals in the 18th round of the 1979 Major League Baseball draft.",
+    "source_sentence": "Also an accomplished baseball player, Elway was selected by the Kansas City Royals in the 18th round of the 1979 Major League Baseball draft.",
+    "title": "John Elway",
+    "url": "https://en.wikipedia.org/wiki/John_Elway"
+  },
+  {
+    "id": "jerry-rice-1",
+    "category": "sports",
+    "fact": "Jerry Rice's father was a brick mason who built houses by hand, and Jerry Rice and his brothers often worked with their father catching bricks on top of scaffolds.",
+    "source_sentence": "Rice and his brothers often worked with their father building houses, catching bricks on top of scaffolds to make sure his father had bricks to lay.",
+    "title": "Jerry Rice",
+    "url": "https://en.wikipedia.org/wiki/Jerry_Rice"
+  },
+  {
+    "id": "roger-craig-american-football-1",
+    "category": "sports",
+    "fact": "Roger Craig credited 10-time State Champion Coach Ira Dunsworth with helping develop Roger Craig's distinctive high-knee running form.",
+    "source_sentence": "Craig credited 10-time State Champion Coach Ira Dunsworth with helping develop his distinctive high-knee running form.",
+    "title": "Roger Craig (American football)",
+    "url": "https://en.wikipedia.org/wiki/Roger_Craig_(American_football)"
+  },
+  {
+    "id": "roger-craig-american-football-2",
+    "category": "sports",
+    "fact": "Roger Craig became the first in NFL history to run and receive for at least 1,000 yards in the same season.",
+    "source_sentence": "The following season, Craig became the first in NFL history to run and receive for at least 1,000 yards in the same season.",
+    "title": "Roger Craig (American football)",
+    "url": "https://en.wikipedia.org/wiki/Roger_Craig_(American_football)"
+  },
+  {
+    "id": "randall-cunningham-1",
+    "category": "sports",
+    "fact": "Randall Cunningham unleashed a 91-yard punt against the Giants on December 3, the longest in Eagles history (and the fourth-longest ever).",
+    "source_sentence": "He had been an all-conference quarterback and punter while at UNLV, and unleashed a 91-yard punt against the Giants on December 3, the longest in Eagles history (and the fourth-longest ever).",
+    "title": "Randall Cunningham",
+    "url": "https://en.wikipedia.org/wiki/Randall_Cunningham"
+  },
+  {
+    "id": "thurman-thomas-1",
+    "category": "sports",
+    "fact": "In the 1987 Sun Bowl, Thurman Thomas ran for 157 yards and four touchdowns in the 35–33 comeback victory over West Virginia, keeping sophomore Barry Sanders on the sidelines for the majority of the game.",
+    "source_sentence": "In the 1987 Sun Bowl, Thomas ran for 157 yards and four touchdowns in the 35–33 comeback victory over West Virginia, keeping sophomore Barry Sanders on the sidelines for the majority of the game.",
+    "title": "Thurman Thomas",
+    "url": "https://en.wikipedia.org/wiki/Thurman_Thomas"
+  },
+  {
+    "id": "barry-sanders-1",
+    "category": "sports",
+    "fact": "As a child, Barry Sanders was known for having an appetite, being able to eat an entire loaf of bread in one sitting.",
+    "source_sentence": "As a child, Sanders was known for having an appetite, being able to eat an entire loaf of bread in one sitting.",
+    "title": "Barry Sanders",
+    "url": "https://en.wikipedia.org/wiki/Barry_Sanders"
+  },
+  {
+    "id": "steve-young-1",
+    "category": "sports",
+    "fact": "To help influence Steve Young's decision, the Los Angeles Express offered an all-sports record 10-year, $40 million contract.",
+    "source_sentence": "To help influence his decision, the Express offered an all-sports record 10-year, $40 million contract.",
+    "title": "Steve Young",
+    "url": "https://en.wikipedia.org/wiki/Steve_Young"
+  },
+  {
+    "id": "steve-young-2",
+    "category": "sports",
+    "fact": "Steve Young agreed to take payment from the Los Angeles Express in the form of an annuity paid out over forty years to help the fledgling team.",
+    "source_sentence": "He agreed to take his payment in the form of an annuity paid out over forty years to help the fledgling team.",
+    "title": "Steve Young",
+    "url": "https://en.wikipedia.org/wiki/Steve_Young"
+  },
+  {
+    "id": "emmitt-smith-1",
+    "category": "sports",
+    "fact": "At the age of eight, Emmitt Smith played Emmitt Smith's first organized football game on a team that was sponsored by the Salvation Army.",
+    "source_sentence": "At the age of eight, he played his first organized football game on a team that was sponsored by the Salvation Army.",
+    "title": "Emmitt Smith",
+    "url": "https://en.wikipedia.org/wiki/Emmitt_Smith"
+  },
+  {
+    "id": "brett-favre-1",
+    "category": "sports",
+    "fact": "Brett Favre had 321 consecutive starts from 1992 to 2010, including 297 regular season games, the most in league history.",
+    "source_sentence": "Favre had 321 consecutive starts from 1992 to 2010, including 297 regular season games, the most in league history.",
+    "title": "Brett Favre",
+    "url": "https://en.wikipedia.org/wiki/Brett_Favre"
+  },
+  {
+    "id": "terrell-davis-1",
+    "category": "sports",
+    "fact": "Terrell Davis was given the nickname \"T. D.\" because it denoted both his initials and an abbreviation for touchdown.",
+    "source_sentence": "As a player, he was given the nickname \"T. D.\" by players, fans and the media; this denoted both the initials of his first and last name as well as being an abbreviation for touchdown.",
+    "title": "Terrell Davis",
+    "url": "https://en.wikipedia.org/wiki/Terrell_Davis"
+  },
+  {
+    "id": "terrell-davis-2",
+    "category": "sports",
+    "fact": "Terrell Davis is credited with starting the \"Mile High Salute\", a celebratory tradition among Denver Broncos players after scoring a touchdown.",
+    "source_sentence": "Davis is also credited with starting the \"Mile High Salute\", a celebratory tradition among Denver Broncos players after scoring a touchdown.",
+    "title": "Terrell Davis",
+    "url": "https://en.wikipedia.org/wiki/Terrell_Davis"
+  },
+  {
+    "id": "kurt-warner-1",
+    "category": "sports",
+    "fact": "In 1994, after being released, Kurt Warner stocked shelves and faced products at a grocery store for $5.50 an hour.",
+    "source_sentence": "In 1994, after his release, Warner stocked shelves and faced products at a Hy-Vee grocery store in Cedar Falls for $5.50 an hour.",
+    "title": "Kurt Warner",
+    "url": "https://en.wikipedia.org/wiki/Kurt_Warner"
+  },
+  {
+    "id": "kurt-warner-2",
+    "category": "sports",
+    "fact": "Kurt Warner missed an NFL tryout with the Chicago Bears due to an elbow injury caused by an unknown insect bite sustained on his honeymoon.",
+    "source_sentence": "Before the 1997 NFL season, Warner requested and got a tryout with the Chicago Bears, but an injury to his throwing elbow caused by an unknown insect bite sustained during his honeymoon prevented him from attending.",
+    "title": "Kurt Warner",
+    "url": "https://en.wikipedia.org/wiki/Kurt_Warner"
+  },
+  {
+    "id": "marshall-faulk-1",
+    "category": "sports",
+    "fact": "While growing up, Marshall Faulk sold popcorn at New Orleans Saints games in the Louisiana Superdome.",
+    "source_sentence": "While growing up he sold popcorn at New Orleans Saints games in the Louisiana Superdome.",
+    "title": "Marshall Faulk",
+    "url": "https://en.wikipedia.org/wiki/Marshall_Faulk"
+  },
+  {
+    "id": "marshall-faulk-2",
+    "category": "sports",
+    "fact": "Marshall Faulk became the first NFL player to win both the Offensive Rookie of the Year Award and the Pro Bowl's Most Valuable Player Award in the same season.",
+    "source_sentence": "Marshall Faulk, later that season, would become the first NFL player to win both the Offensive Rookie of the Year Award and the Pro Bowl's Most Valuable Player Award in the same season.",
+    "title": "Marshall Faulk",
+    "url": "https://en.wikipedia.org/wiki/Marshall_Faulk"
+  },
+  {
+    "id": "rich-gannon-1",
+    "category": "sports",
+    "fact": "When the New England Patriots drafted Rich Gannon in 1987, they intended to convert him into a running back.",
+    "source_sentence": "In the 1987 NFL draft, the New England Patriots selected Gannon in the fourth round intent upon converting Gannon to running back.",
+    "title": "Rich Gannon",
+    "url": "https://en.wikipedia.org/wiki/Rich_Gannon"
+  },
+  {
+    "id": "rich-gannon-2",
+    "category": "sports",
+    "fact": "With the Delaware Fightin' Blue Hens football team, Rich Gannon first played as a punter before switching to quarterback in his sophomore year.",
+    "source_sentence": "With the Delaware Fightin' Blue Hens football team, Gannon first played as a punter before switching to quarterback in his sophomore year.",
+    "title": "Rich Gannon",
+    "url": "https://en.wikipedia.org/wiki/Rich_Gannon"
+  },
+  {
+    "id": "peyton-manning-1",
+    "category": "sports",
+    "fact": "While in high school, Peyton Manning began wearing the #18 jersey in honor of his older brother Cooper.",
+    "source_sentence": "While at Newman, he began wearing the #18 jersey in honor of his older brother Cooper, who had to give up football due to spinal stenosis.",
+    "title": "Peyton Manning",
+    "url": "https://en.wikipedia.org/wiki/Peyton_Manning"
+  },
+  {
+    "id": "peyton-manning-2",
+    "category": "sports",
+    "fact": "Isidore Newman School retired the #18 jersey worn by Peyton Manning, and it hangs in the school gym.",
+    "source_sentence": "Newman has since retired the #18 jersey and it can be seen hanging in the school gym.",
+    "title": "Peyton Manning",
+    "url": "https://en.wikipedia.org/wiki/Peyton_Manning"
+  },
+  {
+    "id": "jamal-lewis-american-football-1",
+    "category": "sports",
+    "fact": "Jamal Lewis is the youngest player to both play in and win a Super Bowl.",
+    "source_sentence": "He is the youngest player to both play in and win a Super Bowl.",
+    "title": "Jamal Lewis (American football)",
+    "url": "https://en.wikipedia.org/wiki/Jamal_Lewis_(American_football)"
+  },
+  {
+    "id": "jamal-lewis-american-football-2",
+    "category": "sports",
+    "fact": "In the 1997 college football season, quarterback Peyton Manning caught a 10-yard pass from running back Jamal Lewis.",
+    "source_sentence": "In the 1997 season, quarterback Peyton Manning caught a 10-yard pass from Lewis against Arkansas.",
+    "title": "Jamal Lewis (American football)",
+    "url": "https://en.wikipedia.org/wiki/Jamal_Lewis_(American_football)"
+  },
+  {
+    "id": "steve-mcnair-1",
+    "category": "sports",
+    "fact": "The Seattle Mariners drafted Steve McNair in the 35th round of the 1991 MLB amateur draft.",
+    "source_sentence": "The Seattle Mariners drafted McNair in the 35th round of the 1991 MLB amateur draft.",
+    "title": "Steve McNair",
+    "url": "https://en.wikipedia.org/wiki/Steve_McNair"
+  },
+  {
+    "id": "steve-mcnair-2",
+    "category": "sports",
+    "fact": "Steve McNair highlighted his allegiance to his fraternity Omega Psi Phi by tattooing \"Omega Man\" on his arm.",
+    "source_sentence": "McNair was a member of the fraternity Omega Psi Phi, highlighting his allegiance by tattooing \"Omega Man\" on his arm.",
+    "title": "Steve McNair",
+    "url": "https://en.wikipedia.org/wiki/Steve_McNair"
+  },
+  {
+    "id": "shaun-alexander-1",
+    "category": "sports",
+    "fact": "Shaun Alexander was the first athlete featured on the cover of both the NCAA Football and Madden NFL video game series.",
+    "source_sentence": "Alexander was the first athlete featured on the cover of both the NCAA Football and Madden NFL series of video games.",
+    "title": "Shaun Alexander",
+    "url": "https://en.wikipedia.org/wiki/Shaun_Alexander"
+  },
+  {
+    "id": "ladainian-tomlinson-1",
+    "category": "sports",
+    "fact": "At age nine, LaDainian Tomlinson joined a youth football program and scored a touchdown the first time he touched the ball.",
+    "source_sentence": "At age nine, Tomlinson joined the Pop Warner Little Scholars football program and scored a touchdown the first time he touched the ball.",
+    "title": "LaDainian Tomlinson",
+    "url": "https://en.wikipedia.org/wiki/LaDainian_Tomlinson"
+  },
+  {
+    "id": "ladainian-tomlinson-2",
+    "category": "sports",
+    "fact": "LaDainian Tomlinson threw seven touchdown passes during his career, ranking second among non-quarterbacks in the Super Bowl era.",
+    "source_sentence": "Tomlinson also threw seven touchdown passes which ranks second behind Walter Payton (eight) for non-quarterbacks in the Super Bowl era.",
+    "title": "LaDainian Tomlinson",
+    "url": "https://en.wikipedia.org/wiki/LaDainian_Tomlinson"
+  },
+  {
+    "id": "tom-brady-1",
+    "category": "sports",
+    "fact": "At first, Tom Brady was not good enough to start on a high school junior varsity team that had not scored a touchdown all year.",
+    "source_sentence": "At first, Brady was not good enough to start on the 0–8 junior varsity team, which had not scored a touchdown all year.",
+    "title": "Tom Brady",
+    "url": "https://en.wikipedia.org/wiki/Tom_Brady"
+  },
+  {
+    "id": "adrian-peterson-1",
+    "category": "sports",
+    "fact": "After a high school game, players from the opposing team asked Adrian Peterson for his autograph.",
+    "source_sentence": "After a game, players from the other team asked for his autograph.",
+    "title": "Adrian Peterson",
+    "url": "https://en.wikipedia.org/wiki/Adrian_Peterson"
+  },
+  {
+    "id": "adrian-peterson-2",
+    "category": "sports",
+    "fact": "Adrian Peterson's track coach believed that Peterson could have become an Olympic sprinter if he had not chosen football.",
+    "source_sentence": "Peterson's coach has stated that he believes that had he not chosen a career in football, Peterson could have become an Olympic sprinter, instead.",
+    "title": "Adrian Peterson",
+    "url": "https://en.wikipedia.org/wiki/Adrian_Peterson"
+  },
+  {
+    "id": "drew-brees-1",
+    "category": "sports",
+    "fact": "In high school, Drew Brees considered playing college baseball rather than football.",
+    "source_sentence": "In high school, he was a varsity letterman in baseball, basketball, and football, and was considering playing college baseball rather than football.",
+    "title": "Drew Brees",
+    "url": "https://en.wikipedia.org/wiki/Drew_Brees"
+  },
+  {
+    "id": "drew-brees-2",
+    "category": "sports",
+    "fact": "In a 1998 college game against Wisconsin, Drew Brees set the NCAA record for pass attempts in a single game with 83.",
+    "source_sentence": "In the 1998 season, in a game against Wisconsin, Brees tied an NCAA single-game record with 55 completions and set the NCAA record for pass attempts in a single game with 83.",
+    "title": "Drew Brees",
+    "url": "https://en.wikipedia.org/wiki/Drew_Brees"
+  },
+  {
+    "id": "michael-vick-1",
+    "category": "sports",
+    "fact": "In a 2001 interview, Michael Vick shared that as a child he would go fishing even when fish were not biting to escape stress.",
+    "source_sentence": "In a 2001 interview, Vick told the Newport News Daily Press that when he was 10 or 11, \"I would go fishing even if the fish weren't biting, just to get away from the violence and stress of daily life in the projects.\"",
+    "title": "Michael Vick",
+    "url": "https://en.wikipedia.org/wiki/Michael_Vick"
+  },
+  {
+    "id": "aaron-rodgers-1",
+    "category": "sports",
+    "fact": "At ten years old, Aaron Rodgers was featured on the front page of his local newspaper for his performance in a basketball free throw competition.",
+    "source_sentence": "At the age of ten, he was featured on the front page of the Ukiah Daily Journal for his top performance at a local basketball free throw competition.",
+    "title": "Aaron Rodgers",
+    "url": "https://en.wikipedia.org/wiki/Aaron_Rodgers"
+  },
+  {
+    "id": "aaron-rodgers-2",
+    "category": "sports",
+    "fact": "When Aaron Rodgers was lightly recruited out of high school, he considered quitting football to play baseball or attend law school.",
+    "source_sentence": "He declined the invitation, and considered quitting football to play baseball instead or giving up entirely on the idea of playing in professional sports and attending law school after completing his undergraduate degree.",
+    "title": "Aaron Rodgers",
+    "url": "https://en.wikipedia.org/wiki/Aaron_Rodgers"
+  },
+  {
+    "id": "j-j-watt-1",
+    "category": "sports",
+    "fact": "J. J. Watt played ice hockey from age four to 13 on competitive teams that traveled to Canada and Germany.",
+    "source_sentence": "Watt played ice hockey from age four to 13 and played for travel or competitive teams that traveled to Canada and Germany.",
+    "title": "J. J. Watt",
+    "url": "https://en.wikipedia.org/wiki/J._J._Watt"
+  },
+  {
+    "id": "j-j-watt-2",
+    "category": "sports",
+    "fact": "J. J. Watt won a high school state title in shot put while setting a new school record with his throw.",
+    "source_sentence": "Watt captured the state title in the shot put at the 2007 WIAA Division II Championship, setting a new school record with a throw of 59 ft, 11.5 in (18.28 meters).",
+    "title": "J. J. Watt",
+    "url": "https://en.wikipedia.org/wiki/J._J._Watt"
+  },
+  {
+    "id": "cam-newton-1",
+    "category": "sports",
+    "fact": "Cam Newton was a talented baseball and basketball player as a youth, but developed a fear of being hit by a pitch in baseball and could not avoid foul trouble on the basketball court.",
+    "source_sentence": "Newton was a talented baseball and basketball player as a youth, but developed a fear of being hit by a pitch in baseball and could not avoid foul trouble on the basketball court.",
+    "title": "Cam Newton",
+    "url": "https://en.wikipedia.org/wiki/Cam_Newton"
+  },
+  {
+    "id": "cam-newton-2",
+    "category": "sports",
+    "fact": "Nicknamed \"Super Cam\", Cam Newton is second in career quarterback rushing touchdowns and third in career quarterback rushing yards.",
+    "source_sentence": "Nicknamed \"Super Cam\", he is second in career quarterback rushing touchdowns and third in career quarterback rushing yards.",
+    "title": "Cam Newton",
+    "url": "https://en.wikipedia.org/wiki/Cam_Newton"
+  },
+  {
+    "id": "cam-newton-3",
+    "category": "sports",
+    "fact": "Cam Newton was also the first African American quarterback to outright win NFL MVP.",
+    "source_sentence": "Newton was also the first African American quarterback to outright win NFL MVP.",
+    "title": "Cam Newton",
+    "url": "https://en.wikipedia.org/wiki/Cam_Newton"
+  },
+  {
+    "id": "matt-ryan-american-football-1",
+    "category": "sports",
+    "fact": "Matt Ryan played football, basketball, and baseball while in high school and was named captain of all three teams his senior year.",
+    "source_sentence": "Ryan played football, basketball, and baseball while in high school and was named captain of all three teams his senior year.",
+    "title": "Matt Ryan (American football)",
+    "url": "https://en.wikipedia.org/wiki/Matt_Ryan_(American_football)"
+  },
+  {
+    "id": "matt-ryan-american-football-2",
+    "category": "sports",
+    "fact": "Matt Ryan says he was \"mildly\" recruited and began receiving scholarship offers as a sophomore.",
+    "source_sentence": "Ryan says he was \"mildly\" recruited and began receiving scholarship offers as a sophomore.",
+    "title": "Matt Ryan (American football)",
+    "url": "https://en.wikipedia.org/wiki/Matt_Ryan_(American_football)"
+  },
+  {
+    "id": "matt-ryan-american-football-3",
+    "category": "sports",
+    "fact": "Matt Ryan ranks among the league's all-time top 10 in passing yards, passing touchdowns, attempts, and completions, and is the Falcons' franchise leader in each of these categories.",
+    "source_sentence": "He ranks among the league's all-time top 10 in passing yards, passing touchdowns, attempts, and completions, and is the Falcons' franchise leader in each of these categories.",
+    "title": "Matt Ryan (American football)",
+    "url": "https://en.wikipedia.org/wiki/Matt_Ryan_(American_football)"
+  },
+  {
+    "id": "carson-wentz-1",
+    "category": "sports",
+    "fact": "Inspired by his older brother, Carson Wentz played ice hockey up until high school, before deciding to join the basketball team.",
+    "source_sentence": "Inspired by his older brother, he had played ice hockey up until high school, before deciding to join the basketball team.",
+    "title": "Carson Wentz",
+    "url": "https://en.wikipedia.org/wiki/Carson_Wentz"
+  },
+  {
+    "id": "carson-wentz-2",
+    "category": "sports",
+    "fact": "As a freshman, Carson Wentz was 5 ft 8 in (1.73 m) in height, grew to 6 ft 5 in (1.96 m) as a senior, and graduated in 2011 as valedictorian of his class.",
+    "source_sentence": "As a freshman, Wentz was 5 ft 8 in (1.73 m) in height, grew to 6 ft 5 in (1.96 m) as a senior, and graduated in 2011 as valedictorian of his class.",
+    "title": "Carson Wentz",
+    "url": "https://en.wikipedia.org/wiki/Carson_Wentz"
+  },
+  {
+    "id": "carson-wentz-3",
+    "category": "sports",
+    "fact": "During a game against the Western Illinois Leathernecks on October 10, Carson Wentz caught a 16-yard touchdown pass from running back John Crockett and helped lead the Bison to a 17–10 comeback victory.",
+    "source_sentence": "During the game against the Western Illinois Leathernecks on October 10, he caught a 16-yard touchdown pass from running back John Crockett and helped lead the Bison to a 17–10 comeback victory.",
+    "title": "Carson Wentz",
+    "url": "https://en.wikipedia.org/wiki/Carson_Wentz"
+  },
+  {
+    "id": "patrick-mahomes-1",
+    "category": "sports",
+    "fact": "In baseball, Patrick Mahomes threw a no-hitter with 16 strikeouts in a game his senior year of high school.",
+    "source_sentence": "In baseball, he threw a no-hitter with 16 strikeouts in a game his senior year.",
+    "title": "Patrick Mahomes",
+    "url": "https://en.wikipedia.org/wiki/Patrick_Mahomes"
+  },
+  {
+    "id": "patrick-mahomes-3",
+    "category": "sports",
+    "fact": "Patrick Mahomes was selected by the Detroit Tigers in the 37th round of the 2014 MLB draft, but he did not sign a contract.",
+    "source_sentence": "He was selected by the Detroit Tigers in the 37th round of the 2014 MLB draft, but he did not sign a contract.",
+    "title": "Patrick Mahomes",
+    "url": "https://en.wikipedia.org/wiki/Patrick_Mahomes"
+  },
+  {
+    "id": "lamar-jackson-1",
+    "category": "sports",
+    "fact": "When Lamar Jackson was eight years old, Jackson could throw a football 20 yards.",
+    "source_sentence": "When he was eight years old, Jackson could throw a football 20 yards.",
+    "title": "Lamar Jackson",
+    "url": "https://en.wikipedia.org/wiki/Lamar_Jackson"
+  },
+  {
+    "id": "lamar-jackson-2",
+    "category": "sports",
+    "fact": "According to Lamar Jackson, it was his mom that encouraged him to play football and was his first coach.",
+    "source_sentence": "According to Jackson, it was his mom that encouraged him to play football and was his first coach.",
+    "title": "Lamar Jackson",
+    "url": "https://en.wikipedia.org/wiki/Lamar_Jackson"
+  },
+  {
+    "id": "lamar-jackson-3",
+    "category": "sports",
+    "fact": "Lamar Jackson also competed for his high school track team, posting a personal record of 11.45 seconds in the 100 meter dash in one track meet.",
+    "source_sentence": "He also competed for his high school track team, posting a personal record of 11.45 seconds in the 100 meter dash in one track meet.",
+    "title": "Lamar Jackson",
+    "url": "https://en.wikipedia.org/wiki/Lamar_Jackson"
+  },
+  {
+    "id": "jonathan-taylor-1",
+    "category": "sports",
+    "fact": "Jonathan Taylor was also an accomplished performer in track and field, and he won two state titles in the 100-meter dash, his best time being 10.49 seconds.",
+    "source_sentence": "Taylor was also an accomplished performer in track and field, and he won two state titles in the 100-meter dash, his best time being 10.49 seconds.",
+    "title": "Jonathan Taylor",
+    "url": "https://en.wikipedia.org/wiki/Jonathan_Taylor"
+  },
+  {
+    "id": "jonathan-taylor-2",
+    "category": "sports",
+    "fact": "Jonathan Taylor played three seasons of college football for the Wisconsin Badgers, finishing his college career as the sixth all-time rusher in the NCAA and became the first player in FBS history to rush for more than 6,000 yards in any three-year span.",
+    "source_sentence": "He played three seasons of college football for the Wisconsin Badgers, finishing his college career as the sixth all-time rusher in the NCAA and became the first player in FBS history to rush for more than 6,000 yards in any three-year span.",
+    "title": "Jonathan Taylor",
+    "url": "https://en.wikipedia.org/wiki/Jonathan_Taylor"
+  },
+  {
+    "id": "jonathan-taylor-3",
+    "category": "sports",
+    "fact": "As a senior, Jonathan Taylor set the New Jersey record with 2,815 rushing yards, which had been held by former Wisconsin Badgers running back Corey Clement.",
+    "source_sentence": "As a senior, he set the New Jersey record with 2,815 rushing yards, which had been held by former Wisconsin Badgers running back Corey Clement.",
+    "title": "Jonathan Taylor",
+    "url": "https://en.wikipedia.org/wiki/Jonathan_Taylor"
+  },
+  {
+    "id": "jalen-hurts-1",
+    "category": "sports",
+    "fact": "In addition to football, Jalen Hurts participated in powerlifting.",
+    "source_sentence": "In addition to football, Hurts participated in powerlifting.",
+    "title": "Jalen Hurts",
+    "url": "https://en.wikipedia.org/wiki/Jalen_Hurts"
+  },
+  {
+    "id": "jalen-hurts-2",
+    "category": "sports",
+    "fact": "As a sophomore in high school, Jalen Hurts was squatting 500 pounds (230 kg) of weight and would eventually become regional finalist in the 198-pound weight class.",
+    "source_sentence": "As a sophomore in high school, Hurts was squatting 500 pounds (230 kg) of weight and would eventually become regional finalist in the 198-pound weight class.",
+    "title": "Jalen Hurts",
+    "url": "https://en.wikipedia.org/wiki/Jalen_Hurts"
+  },
+  {
+    "id": "jalen-hurts-3",
+    "category": "sports",
+    "fact": "Jalen Hurts was featured on the cover page of Sports Illustrated College Football Playoff magazine on December 6, 2016.",
+    "source_sentence": "Hurts was featured on the cover page of Sports Illustrated College Football Playoff magazine on December 6, 2016.",
+    "title": "Jalen Hurts",
+    "url": "https://en.wikipedia.org/wiki/Jalen_Hurts"
+  },
+  {
+    "id": "josh-allen-1",
+    "category": "sports",
+    "fact": "Josh Allen's family has lived in the Firebaugh area since his great-grandfather Arvid Allen, a Swedish immigrant, settled there during the Great Depression.",
+    "source_sentence": "His family has lived in the Firebaugh area since his great-grandfather Arvid Allen, a Swedish immigrant, settled there during the Great Depression.",
+    "title": "Josh Allen",
+    "url": "https://en.wikipedia.org/wiki/Josh_Allen"
+  },
+  {
+    "id": "josh-allen-2",
+    "category": "sports",
+    "fact": "Josh Allen received numerous awards for his agricultural work and knowledge including a rank in the top four in the nation in diversified crop production of cantaloupe, cotton, and wheat in 2014.",
+    "source_sentence": "He received numerous awards for his agricultural work and knowledge including a rank in the top four in the nation in diversified crop production of cantaloupe, cotton, and wheat in 2014.",
+    "title": "Josh Allen",
+    "url": "https://en.wikipedia.org/wiki/Josh_Allen"
+  },
+  {
+    "id": "josh-allen-3",
+    "category": "sports",
+    "fact": "Josh Allen was the leading scorer on his basketball team and also pitched on the baseball team, reaching 90 mph with his fastball.",
+    "source_sentence": "He was the leading scorer on his basketball team and also pitched on the baseball team, reaching 90 mph with his fastball.",
+    "title": "Josh Allen",
+    "url": "https://en.wikipedia.org/wiki/Josh_Allen"
+  },
+  {
+    "id": "saquon-barkley-1",
+    "category": "sports",
+    "fact": "Saquon Barkley's brother Alibay Jr. was a baseball player drafted by the Los Angeles Angels, and his great uncle is former WBC middleweight champion Iran Barkley.",
+    "source_sentence": "His brother Alibay Jr. was a baseball player drafted by the Los Angeles Angels, and his great uncle is former WBC middleweight champion Iran Barkley.",
+    "title": "Saquon Barkley",
+    "url": "https://en.wikipedia.org/wiki/Saquon_Barkley"
+  },
+  {
+    "id": "saquon-barkley-2",
+    "category": "sports",
+    "fact": "On September 10, 2021, Whitehall High School retired Saquon Barkley's jersey number (#21).",
+    "source_sentence": "On September 10, 2021, Whitehall High School retired Barkley's jersey number (#21).",
+    "title": "Saquon Barkley",
+    "url": "https://en.wikipedia.org/wiki/Saquon_Barkley"
+  },
+  {
+    "id": "saquon-barkley-3",
+    "category": "sports",
+    "fact": "In 2001, Saquon Barkley and his family moved to Bethlehem, Pennsylvania, in the Lehigh Valley, in search of a safer and more suburban environment.",
+    "source_sentence": "In 2001, Barkley and his family moved to Bethlehem, Pennsylvania, in the Lehigh Valley, in search of a safer and more suburban environment.",
+    "title": "Saquon Barkley",
+    "url": "https://en.wikipedia.org/wiki/Saquon_Barkley"
+  },
+  {
+    "id": "matthew-stafford-1",
+    "category": "sports",
+    "fact": "Matthew Stafford's family moved to Highland Park, Texas, and Stafford attended Highland Park High School with Los Angeles Dodgers pitcher and Cy Young Award winner Clayton Kershaw.",
+    "source_sentence": "His family then moved to Highland Park, Texas, and Stafford attended Highland Park High School with Los Angeles Dodgers pitcher and Cy Young Award winner Clayton Kershaw.",
+    "title": "Matthew Stafford",
+    "url": "https://en.wikipedia.org/wiki/Matthew_Stafford"
+  },
+  {
+    "id": "matthew-stafford-2",
+    "category": "sports",
+    "fact": "Matthew Stafford won the MVP and Best Arm awards at the 2005 EA Sports Elite 11 Quarterback Camp and was named the 2005 EA Sports National Player of the Year.",
+    "source_sentence": "He also won the MVP and Best Arm awards at the 2005 EA Sports Elite 11 Quarterback Camp and was named the 2005 EA Sports National Player of the Year.",
+    "title": "Matthew Stafford",
+    "url": "https://en.wikipedia.org/wiki/Matthew_Stafford"
+  },
+  {
+    "id": "matthew-stafford-3",
+    "category": "sports",
+    "fact": "Before Matthew Stafford had even started a game at the collegiate level, analyst Mel Kiper Jr. predicted, correctly, that Stafford would eventually be the first pick in the NFL draft.",
+    "source_sentence": "Before he had even started a game at the collegiate level, analyst Mel Kiper Jr. predicted, correctly, that Stafford would eventually be the first pick in the NFL draft.",
+    "title": "Matthew Stafford",
+    "url": "https://en.wikipedia.org/wiki/Matthew_Stafford"
+  },
+  {
+    "id": "drake-maye-1",
+    "category": "sports",
+    "fact": "Two of Drake Maye's brothers, Luke and Cole, won national championships playing collegiate sports.",
+    "source_sentence": "Two of his brothers, Luke and Cole, won national championships playing collegiate sports.",
+    "title": "Drake Maye",
+    "url": "https://en.wikipedia.org/wiki/Drake_Maye"
+  },
+  {
+    "id": "drake-maye-2",
+    "category": "sports",
+    "fact": "Drake Maye grew up a fan of the Carolina Panthers and attended Super Bowl 50 at Levi's Stadium.",
+    "source_sentence": "Maye grew up a fan of the Carolina Panthers and attended Super Bowl 50 at Levi's Stadium.",
+    "title": "Drake Maye",
+    "url": "https://en.wikipedia.org/wiki/Drake_Maye"
+  },
+  {
+    "id": "drake-maye-3",
+    "category": "sports",
+    "fact": "Drake Maye's first 10 passing touchdowns went to ten different receivers, making him the first NFL quarterback to accomplish that feat since Steve Ramsey did so in 1973.",
+    "source_sentence": "Maye's first 10 passing touchdowns went to ten different receivers, making him the first NFL quarterback to accomplish that feat since Steve Ramsey did so in 1973.",
+    "title": "Drake Maye",
+    "url": "https://en.wikipedia.org/wiki/Drake_Maye"
   }
 ]
