@@ -94,31 +94,31 @@ class ListSourcesValidationTests(unittest.TestCase):
 
     def test_unknown_category_in_list_sources_rejected(self):
         with self.assertRaisesRegex(ValueError, "'emperors'"):
-            load_with('"List of Roman emperors": "roman-emperors"',
-                      '"List of Roman emperors": "emperors"')
+            load_with('"category": "roman-emperors"', '"category": "emperors"')
 
-    def test_stray_strategy_entry_without_list_rejected(self):
-        with self.assertRaisesRegex(ValueError, "not in LIST_SOURCES.*Not A List"):
-            load_with("LIST_STRATEGY = {\n",
-                      "LIST_STRATEGY = {\n    \"Not A List\": \"all\",\n")
+    def test_entry_without_category_rejected(self):
+        # Replacing the category line leaves the entry with no 'category' setting.
+        with self.assertRaisesRegex(ValueError, "has no 'category'"):
+            load_with('"category": "roman-emperors",  # not yet checked against a fixture',
+                      '"strategy": "all"')
+
+    def test_misspelled_setting_name_rejected(self):
+        # A typo such as 'catgory' must fail at import, not be silently ignored.
+        with self.assertRaisesRegex(ValueError, "unknown settings.*catgory"):
+            load_with('"category": "european-monarchs",',
+                      '"catgory": "european-monarchs",')
 
     def test_unknown_strategy_rejected(self):
         with self.assertRaisesRegex(ValueError, "unknown strategies.*'rows'"):
-            load_with('"List of British monarchs": "row_subject",',
-                      '"List of British monarchs": "rows",')
+            load_with('"category": "european-monarchs",\n        "strategy": "row_subject",',
+                      '"category": "european-monarchs",\n        "strategy": "rows",')
 
     def test_invalid_exclude_pattern_rejected(self):
-        with self.assertRaisesRegex(ValueError, "invalid LIST_EXCLUDE_TITLES"):
+        with self.assertRaisesRegex(ValueError, "invalid exclude_titles"):
             load_with('r" NFL season$"', 'r"NFL season[" ')
 
-    def test_stray_member_of_entry_rejected(self):
-        with self.assertRaisesRegex(ValueError, "Not Registered"):
-            load_with("LIST_MEMBER_OF = {\n",
-                      "LIST_MEMBER_OF = {\n    \"Not Registered\": [\"Category:X\"],\n")
-
     def test_valid_variant_loads(self):
-        ns = load_with('"List of Roman emperors": "roman-emperors"',
-                       '"List of Roman emperors": "popes"')
+        ns = load_with('"category": "roman-emperors"', '"category": "popes"')
         self.assertEqual(ns["LIST_SOURCES"]["List of Roman emperors"], "popes")
 
 

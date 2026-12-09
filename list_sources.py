@@ -1,10 +1,14 @@
 """Wikipedia list pages that feed fact categories, for `generate --list "<title>"`.
 
-Each list is configured by up to three entries, keyed by the exact list title:
-  LIST_SOURCES     the fact category its entries get (must be in categories.py)
-  LIST_MEMBER_OF   optional: entries must also be in these Wikipedia categories
-  LIST_STRATEGY    optional: how table rows are read, 'all' or 'row_subject' (default 'all')
-  LIST_EXCLUDE_TITLES  optional: a regex; matching link titles are dropped (for example season links)
+Every list is defined once in LISTS, keyed by the exact list title. To add a list,
+add one entry there. Settings:
+  category       required: the fact category its entries get (must be in categories.py)
+  strategy       optional: how table rows are read: 'all', 'row_subject' or 'first_cell' (default 'all')
+  member_of      optional: list of Wikipedia categories an entry must directly belong to
+  exclude_titles optional: a regex; matching link titles are dropped (for example season links)
+
+The four tables the pipeline reads (LIST_SOURCES, LIST_STRATEGY, LIST_MEMBER_OF,
+LIST_EXCLUDE_TITLES) are derived from LISTS below. Do not edit them by hand.
 
 Lists not registered here still run with --fact-category. Per-list guidance and case
 notes are in LIST_PARSING.md. Always check the --dry-run output before generating.
@@ -13,57 +17,75 @@ import re
 
 from categories import ALLOWED_CATEGORIES
 
-STRATEGIES = ("all", "row_subject")
+STRATEGIES = ("all", "row_subject", "first_cell")
+SETTINGS = ("category", "strategy", "member_of", "exclude_titles")
 
-LIST_SOURCES = {
-    "List of British monarchs": "european-monarchs",
-    "NFL Most Valuable Player Award": "sports",
-    "List of rivers by length": "geography",
-    "List of Roman emperors": "roman-emperors",                  # not yet checked against a fixture
-    "List of United States cities by population": "us-cities",   # not yet checked against a fixture
+LISTS = {
+    "List of British monarchs": {
+        "category": "european-monarchs",
+        "strategy": "row_subject",
+        # Entries must also be in one of these categories, to drop events, royal houses,
+        # and publishers that share the page's tables.
+        "member_of": [
+            "Category:Monarchs of Great Britain",
+            "Category:Monarchs of the United Kingdom",
+        ],
+    },
+    "NFL Most Valuable Player Award": {
+        "category": "sports",
+        # Drops season links (for example "1938 NFL season"); they are never items.
+        "exclude_titles": r" NFL season$",
+    },
+    "List of rivers by length": {
+        "category": "geography",
+        "strategy": "row_subject",  # verify the page title on the dry run
+    },
+    "List of actors with two or more Academy Awards in acting categories": {
+        "category": "actors",
+        "strategy": "first_cell",
+    },
+    "List of Roman emperors": {
+        "category": "roman-emperors",  # not yet checked against a fixture
+    },
+    "List of United States cities by population": {
+        "category": "us-cities",  # not yet checked against a fixture
+    },
 }
 
-# Entries must also be in one of these categories. Use it when the list page also links to
-# things that are not the items wanted (events, royal houses, seasons, teams, publishers).
-LIST_MEMBER_OF = {
-    "List of British monarchs": [
-        "Category:Monarchs of Great Britain",
-        "Category:Monarchs of the United Kingdom",
-    ],
-}
+# --- Checks: each runs at import, so a bad entry fails before any Gemini call. ---
 
-# Entries whose title matches the regular expression are dropped before any lookup.
-# Use it for link types that are never items, such as season or team links.
-LIST_EXCLUDE_TITLES = {
-    "NFL Most Valuable Player Award": r" NFL season$",
-}
+for _title, _settings in LISTS.items():
+    _unknown = sorted(set(_settings) - set(SETTINGS))
+    if _unknown:
+        raise ValueError(f"list_sources.py entry {_title!r} has unknown settings: "
+                         + ", ".join(_unknown) + " (allowed: " + ", ".join(SETTINGS) + ")")
+    if "category" not in _settings:
+        raise ValueError(f"list_sources.py entry {_title!r} has no 'category'")
 
-# How table rows are read. See LIST_PARSING.md for when to use each.
-LIST_STRATEGY = {
-    "List of British monarchs": "row_subject",
-    "List of rivers by length": "row_subject",                    # verify the page title on the dry run
-}
-
-_stray = sorted((set(LIST_MEMBER_OF) | set(LIST_STRATEGY) | set(LIST_EXCLUDE_TITLES))
-                - set(LIST_SOURCES))
-if _stray:
-    raise ValueError("list_sources.py configures lists that are not in LIST_SOURCES: " + ", ".join(_stray))
-
-_bad_cats = {t: c for t, c in LIST_SOURCES.items() if c not in ALLOWED_CATEGORIES}
+_bad_cats = {t: s["category"] for t, s in LISTS.items() if s["category"] not in ALLOWED_CATEGORIES}
 if _bad_cats:
     raise ValueError("list_sources.py uses categories that are not in categories.py: "
                      + ", ".join(f"{t!r} -> {c!r}" for t, c in _bad_cats.items()))
 
-_bad_strategy = {t: s for t, s in LIST_STRATEGY.items() if s not in STRATEGIES}
+_bad_strategy = {t: s["strategy"] for t, s in LISTS.items()
+                 if "strategy" in s and s["strategy"] not in STRATEGIES}
 if _bad_strategy:
     raise ValueError("list_sources.py has unknown strategies: "
                      + ", ".join(f"{t!r} -> {s!r}" for t, s in _bad_strategy.items()))
 
 _bad_patterns = {}
-for _title, _pattern in LIST_EXCLUDE_TITLES.items():
-    try:
-        re.compile(_pattern)
-    except re.error as exc:
-        _bad_patterns[_title] = str(exc)
+for _title, _s in LISTS.items():
+    if "exclude_titles" in _s:
+        try:
+            re.compile(_s["exclude_titles"])
+        except re.error as exc:
+            _bad_patterns[_title] = str(exc)
 if _bad_patterns:
-    raise ValueError("list_sources.py has invalid LIST_EXCLUDE_TITLES patterns: " + repr(_bad_patterns))
+    raise ValueError("list_sources.py has invalid exclude_titles patterns: " + repr(_bad_patterns))
+
+# --- Derived tables read by generate_rewrites.py (names unchanged). ---
+
+LIST_SOURCES = {t: s["category"] for t, s in LISTS.items()}
+LIST_STRATEGY = {t: s["strategy"] for t, s in LISTS.items() if "strategy" in s}
+LIST_MEMBER_OF = {t: list(s["member_of"]) for t, s in LISTS.items() if "member_of" in s}
+LIST_EXCLUDE_TITLES = {t: s["exclude_titles"] for t, s in LISTS.items() if "exclude_titles" in s}
