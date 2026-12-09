@@ -38,6 +38,7 @@ CATEGORY_SOURCES = {
     "sports": ["Category:Olympic Games", "Category:Olympic Games by host country",
                "Category:NFL teams", "Category:NBA teams", "Category:Major League Baseball teams"],
     "languages": ["Category:Lingua francas"],
+    "actors": [],
 }
 
 check_sources_keys(CATEGORY_SOURCES, ALLOWED_CATEGORIES, "CATEGORY_SOURCES")

@@ -9,6 +9,7 @@ ALLOWED_CATEGORIES = frozenset({
     "animals", "european-capitals", "us-cities", "us-states", "european-monarchs",
     "history", "european-history", "american-history", "popes", "roman-emperors",
     "fruits", "vegetables", "astronomy", "chemistry", "geography", "sports", "languages",
+    "actors",
 })
 
 
