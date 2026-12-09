@@ -213,10 +213,60 @@ TABLE_STRUCTURE = ("{|", "|}", "|+", "|-", "!")
 ROW_HEADER = re.compile(r'^[!|].*scope="row"', re.I)
 # 'all': every data link in a table is an entry. 'row_subject': only the first article
 # link of each entry row is an entry (use for ranking tables, and tables where other
-# columns link to events, houses, or spouses).
-LIST_STRATEGIES = ("all", "row_subject")
+# columns link to events, houses, or spouses). 'first_cell': the subject of each row is
+# read from its first data cell, as a link or a {{sortname|First|Last}} template (use
+# when the first column names each item, and the name is not always a link).
+LIST_STRATEGIES = ("all", "row_subject", "first_cell")
 NON_ARTICLE_LINK = ("file:", "image:", "category:", "wikipedia:", "wp:", "help:", "portal:",
                     "template:", "special:", "draft:", "talk:", "user:", "module:", "media:")
+
+
+# {{sortname|First|Last}} gives the name shown as "First Last" (Wikipedia's sortname template).
+SORTNAME = re.compile(r"\{\{\s*sortname\s*\|\s*([^{}|]+?)\s*\|\s*([^{}|]+?)\s*(?:\||\}\})", re.I)
+FILE_LINK_START = re.compile(r"\[\[\s*(?:file|image)\s*:", re.I)
+
+
+def strip_file_links(text: str) -> str:
+    """Remove [[File:...]] and [[Image:...]] links, including the links nested in their
+    captions (a thumbnail caption can link to people or awards, which are not entries)."""
+    out, pos = [], 0
+    while True:
+        m = FILE_LINK_START.search(text, pos)
+        if not m:
+            out.append(text[pos:])
+            return "".join(out)
+        out.append(text[pos:m.start()])
+        depth, i = 0, m.start()
+        while i < len(text):
+            if text.startswith("[[", i):
+                depth, i = depth + 1, i + 2
+            elif text.startswith("]]", i):
+                depth, i = depth - 1, i + 2
+                if depth == 0:
+                    break
+            else:
+                i += 1
+        pos = i
+
+
+def first_cell_subject(row):
+    """The subject named in a table row's first data cell, or None. Accepts a wiki link or a
+    {{sortname|First|Last}} template. Cell attributes ('style="..." |') are ignored. Other
+    cells in the row are never read."""
+    line = next((l for l in row if _data_line(l)), None)
+    if line is None:
+        return None
+    cell = line.lstrip()[1:].split("||", 1)[0]
+    head, sep, rest = cell.partition("|")
+    if sep and "=" in head and "{{" not in head and "[[" not in head:
+        cell = rest  # attribute syntax: | style="..." | content
+    m = SORTNAME.search(cell)
+    if m:
+        return f"{m.group(1)} {m.group(2)}"
+    link = WIKILINK.search(cell)
+    if link and not norm(link.group(1)).lower().startswith(NON_ARTICLE_LINK):
+        return link.group(1)
+    return None
 
 
 def resolve_list_category(list_title: str, override=None) -> str:
@@ -336,15 +386,17 @@ def parse_list_wikitext(wikitext: str, strategy: str = "all"):
 
     Counted as entries:
       * bullet, numbered and definition lines outside tables;
-      * in tables, the data links of each row (strategy 'all'), or the first article link
-        of each row that has a row header (strategy 'row_subject').
+      * in tables, the data links of each row (strategy 'all'), the first article link
+        of each row that has a row header (strategy 'row_subject'), or the subject of the
+        first cell of each row (strategy 'first_cell').
+    Links inside [[File:]] and [[Image:]] captions are never counted.
     Never counted: prose, template parameter lines, table header cells, captions,
     references, comments, and sections such as 'See also'. Links to other 'List of'
     pages are not followed.
     """
     if strategy not in LIST_STRATEGIES:
         raise ValueError(f"unknown list strategy {strategy!r}; use one of {', '.join(LIST_STRATEGIES)}")
-    text = HTML_COMMENT.sub("", REF_TAG.sub("", wikitext))
+    text = strip_file_links(HTML_COMMENT.sub("", REF_TAG.sub("", wikitext)))
     sections, heading, last = [], "(lead)", 0
     for m in LIST_HEADING.finditer(text):
         sections.append((heading, text[last:m.start()]))
@@ -389,6 +441,15 @@ def parse_list_wikitext(wikitext: str, strategy: str = "all"):
                         if _data_line(line):
                             for m in WIKILINK.finditer(line):
                                 consider(m.group(1))
+            elif strategy == "first_cell":
+                for row in _table_rows(lines):
+                    if not any(_data_line(line) for line in row):
+                        continue  # header or caption rows: nothing to read
+                    subject = first_cell_subject(row)
+                    if subject is None:
+                        skips["table row without a subject in its first cell"] += 1
+                        continue
+                    consider(subject)
             else:  # row_subject
                 for row in _table_rows(lines):
                     data = [line for line in row if _data_line(line)]

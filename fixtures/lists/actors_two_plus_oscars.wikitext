@@ -1,0 +1,45 @@
+{{Short description|None}}
+[[File:Katharine Hepburn publicity photograph.jpg|thumb|[[Katharine Hepburn]] won four [[Academy Awards]] (all for [[Academy Award for Best Actress|Best Actress)]], more than any other actor or actress in the history of the award.]]
+The [[Academy of Motion Picture Arts and Sciences]] has given [[Academy Awards]] to actors and actresses for their performances in films since its inception.
+==List==
+* † = deceased[[File:Walter brennan real mccoys 1958.JPG|thumb|[[Walter Brennan]] is the only person to win three [[Academy Awards]] for supporting actor or actress, and the first person to win three acting awards.]][[File:Denzel Washington at the 2025 Cannes Film Festival.jpg|thumb|[[Denzel Washington]] is the first [[African Americans|African-American]] person to win two [[Academy Awards]] for acting.]]
+{| class="wikitable sortable"
+|-
+! Actor/Actress !! Best Actor/Actress Awards !! Best Supporting Actor/Actress Awards 
+!Year reached two wins!! Total awards !! Total nominations (for acting)
+|-
+| {{sortname|Katharine|Hepburn}} †
+| ''[[Morning Glory (1933 film)|Morning Glory]]'' ([[6th Academy Awards|1933]])<br>''[[Guess Who's Coming to Dinner]]'' ([[40th Academy Awards|1967]])
+|
+|style="text-align:center;" |1967
+| style="text-align:center;" | 4
+| style="text-align:center;"| 12
+|-
+| {{sortname|Meryl|Streep}}
+| ''[[Sophie's Choice (film)|Sophie's Choice]]'' ([[55th Academy Awards|1982]])<br>''[[The Iron Lady (film)|The Iron Lady]]'' ([[84th Academy Awards|2011]])
+| ''[[Kramer vs. Kramer]]'' ([[52nd Academy Awards|1979]])
+|style="text-align:center;" |1982
+| style="text-align:center;" | 3
+| style="text-align:center;"| 21
+|-
+| {{sortname|Walter|Brennan}} †
+|
+| ''[[Come and Get It (1936 film)|Come and Get It]]'' ([[9th Academy Awards|1936]])<br>''[[Kentucky (film)|Kentucky]]'' ([[11th Academy Awards|1938]])
+|style="text-align:center;" |1938
+| style="text-align:center;" | 3
+| style="text-align:center;"| 4
+|-
+| {{sortname|Elizabeth|Taylor}} †
+| ''[[BUtterfield 8]]'' ([[33rd Academy Awards|1960]])<br>''[[Who's Afraid of Virginia Woolf? (film)|Who's Afraid of Virginia Woolf?]]'' ([[39th Academy Awards|1966]])
+|
+|style="text-align:center;" |1966
+| style="text-align:center;" | 2
+| style="text-align:center;" | 5
+|-
+| {{sortname|Mahershala|Ali}}
+|
+| ''[[Moonlight (2016 film)|Moonlight]]'' ([[89th Academy Awards|2016]])<br>''[[Green Book (film)|Green Book]]'' ([[91st Academy Awards|2018]])
+|style="text-align:center;" |2018
+| style="text-align:center;" | 2
+| style="text-align:center;"| 2
+|}

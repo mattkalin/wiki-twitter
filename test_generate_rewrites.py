@@ -1793,5 +1793,57 @@ class PromptRuleTests(unittest.TestCase):
         self.assertIn("in his first at bat", rule)
 
 
+
+class FirstCellAndFileLinkTests(unittest.TestCase):
+    """'first_cell' reads the subject of each row from its first data cell (a link or a
+    sortname template). Links inside File/Image captions are never entries."""
+
+    PAGE = (
+        "* † = deceased[[File:A.jpg|thumb|[[Caption Link]] is a caption]][[File:B.jpg|thumb|[[Other Link]] too]]\n"
+        "==List==\n"
+        "{| class=\"wikitable sortable\"\n|-\n! Actor/Actress !! Awards\n!Year reached two wins\n"
+        "|-\n| {{sortname|Katharine|Hepburn}} †\n| ''[[Morning Glory (1933 film)|Morning Glory]]''\n|1967\n"
+        "|-\n| [[Meryl Streep]]\n| ''[[Sophie's Choice (film)|Sophie's Choice]]''\n"
+        "|-\n| {{sortname|Walter|Brennan}} †\n|\n| ''[[Come and Get It (1936 film)|Come and Get It]]''\n"
+        "|-\n| style=\"text-align:center;\" | [[Ann Lee]]\n|\n|\n|}\n"
+    )
+
+    def test_first_cell_reads_sortname_and_links_only_in_first_cell(self):
+        titles, skips = gr.parse_list_wikitext(self.PAGE, "first_cell")
+        self.assertEqual(titles, ["Katharine Hepburn", "Meryl Streep", "Walter Brennan", "Ann Lee"])
+        self.assertNotIn("Morning Glory (1933 film)", titles)
+        self.assertNotIn("Caption Link", titles)
+        self.assertNotIn("Other Link", titles)
+
+    def test_header_rows_are_not_counted_as_skips(self):
+        _, skips = gr.parse_list_wikitext(self.PAGE, "first_cell")
+        self.assertNotIn("table row without a subject in its first cell", skips)
+
+    def test_row_without_subject_is_counted(self):
+        page = "{| class=\"wikitable\"\n|-\n| just words\n|}\n"
+        titles, skips = gr.parse_list_wikitext(page, "first_cell")
+        self.assertEqual(titles, [])
+        self.assertEqual(skips["table row without a subject in its first cell"], 1)
+
+    def test_strip_file_links_removes_nested_caption_links(self):
+        text = "x [[File:P.jpg|thumb|[[Nested Person]] did [[a thing]]]] y"
+        self.assertEqual(gr.strip_file_links(text).replace("  ", " "), "x y")
+
+    def test_strip_file_links_leaves_ordinary_links(self):
+        self.assertEqual(gr.strip_file_links("see [[Walter Brennan]]"), "see [[Walter Brennan]]")
+
+    def test_unknown_strategy_still_rejected(self):
+        with self.assertRaisesRegex(ValueError, "unknown list strategy"):
+            gr.parse_list_wikitext(self.PAGE, "first_cells")
+
+    def test_actors_fixture_first_cell_gives_the_five_actors(self):
+        text = (FIXTURES / "actors_two_plus_oscars.wikitext").read_text(encoding="utf-8")
+        titles, _ = gr.parse_list_wikitext(text, "first_cell")
+        self.assertEqual(titles, ["Katharine Hepburn", "Meryl Streep", "Walter Brennan",
+                                  "Elizabeth Taylor", "Mahershala Ali"])
+        for not_an_actor in ("Denzel Washington", "Academy Awards", "African Americans"):
+            self.assertNotIn(not_an_actor, titles)
+
+
 if __name__ == "__main__":
     unittest.main()

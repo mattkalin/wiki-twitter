@@ -1,7 +1,9 @@
 # Parsing Wikipedia list pages for `--list`
 
-Version: describes `generate_rewrites.py` with table strategies `all` and `row_subject`,
-and `list_sources.py` with `LIST_SOURCES`, `LIST_MEMBER_OF`, and `LIST_STRATEGY`.
+Version: describes `generate_rewrites.py` with table strategies `all`, `row_subject` and `first_cell`,
+and `list_sources.py` with the `LISTS` table (settings `category`, `strategy`, `member_of`,
+`exclude_titles`), which derives `LIST_SOURCES`, `LIST_MEMBER_OF`, `LIST_STRATEGY`, and
+`LIST_EXCLUDE_TITLES` for the pipeline.
 If the code changes, update this file in the same commit.
 
 Purpose: turn a Wikipedia list article into the titles to generate facts from, so that
@@ -33,6 +35,8 @@ Inside a table (`{|` to `|}`):
 Always skipped, whatever the strategy:
 
 - `<ref>...</ref>`, `<ref ... />`, and HTML comments (removed first).
+- Links inside `[[File:...]]` and `[[Image:...]]` captions, including links nested in the
+  caption (a thumbnail caption can link to a person or an award, which is not an entry).
 - Sections named in `LIST_SKIP_SECTIONS` (See also, References, External links,
   Notes, Notes and references, Further reading, Bibliography, and similar).
 - Links to files, categories and other non-article namespaces.
@@ -52,6 +56,13 @@ links. Use it for:
 
 Risk: tables where other columns link to other things (spouses, houses, events,
 seasons, teams). Pair these with `LIST_MEMBER_OF`.
+
+**`first_cell`**. The subject of each row is its first data cell: a `[[link]]`, or a
+`{{sortname|First|Last}}` template, which reads as "First Last". Cell attributes such as
+`style="..." |` are ignored, and other cells are never read. Use it when the first column
+names each item and the name is not always a link (Wikipedia's actor tables use sortname).
+A row whose first cell has no subject is counted under "table row without a subject in
+its first cell". Header rows are not counted.
 
 **`row_subject`**. Only the first article link in each row counts, and only for rows
 whose first cell is a row header (`scope="row"`, on a `!` or `|` line). Use it for:
@@ -144,6 +155,14 @@ Config: `row_subject`; category `geography`. Dry run: 218 links read, 218 new, n
 such as Nile, Amazon River, Yangtze, Mississippi River. Status: plausible; not checked
 row by row. Tributaries and seas are excluded. Check the list against the page's
 ranking order before generating.
+
+**List of actors with two or more Academy Awards in acting categories.** Config:
+`first_cell`; category `actors`. The Actor/Actress column has 46 rows, matching the page's
+text ("46 actors and actresses"). Earlier, `row_subject` found 0 of these rows (the rows have
+no `scope="row"` header) and counted File-caption links as entries (Academy Awards, African
+Americans and others). Fixture: `fixtures/lists/actors_two_plus_oscars.wikitext` (trimmed).
+Status: working. Dry run verified: 46 new names, all actors, none excluded. "Elizabeth Taylor"
+resolved to a usable article, so no title override was needed.
 
 **List of Roman emperors** and **List of United States cities by population** are
 registered but not yet checked against a fixture or a dry run. Treat their configuration
