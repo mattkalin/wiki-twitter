@@ -187,7 +187,7 @@ python3 generate_rewrites.py approve <candidate-id> [<candidate-id> ...] [--max-
 | `--max-per-category N` | none | Stop approving a category once `facts.json` already has N facts in it. |
 | `--facts PATH` | `facts.json` | Where approved facts are appended. Use a staging file to test. |
 | `--review PATH` | `review/candidates.json` | Candidates file. Its statuses are updated. |
-| `--all` | off | Approve every pending candidate. **Do not use.** See below. |
+| `--all` | off | Approve every pending candidate, including flagged ones not yet reviewed. Use only when no flagged candidate is still pending. See Safety. |
 
 **Behavior:**
 
@@ -208,12 +208,24 @@ python3 generate_rewrites.py approve <candidate-id> [<candidate-id> ...] [--max-
 - Changes `facts.json`, which is the file the app reads. Check the list first with `list`.
 - `--facts` points the approval at another file. Use it for staging.
 - Do not commit `review/candidates.json` or `raw/`. Only `facts.json` is meant to be shared.
-- `approve --all` is ruled out. Do not use it. It approves every pending candidate in one step.
+- `--all` approves every pending candidate in one step, including flagged candidates that have not been reviewed. Use it only when no candidate is flagged for human review and still pending. If any flagged candidate is still pending, approve the recommended IDs from the QA approve list instead:
+
+  ```
+  python3 generate_rewrites.py approve $(cat qa-approve-YYYY-MM-DD.txt)
+  ```
+
+  The QA approve list holds only unflagged candidates that QA recommends approving, one ID per line.
 
 **Example:**
 
 ```
 python3 generate_rewrites.py approve <candidate-id-1> <candidate-id-2> --max-per-category 30
+```
+
+**Bulk example (only when no flagged candidate is still pending):**
+
+```
+python3 generate_rewrites.py approve --all
 ```
 
 ---
