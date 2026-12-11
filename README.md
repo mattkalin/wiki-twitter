@@ -108,6 +108,12 @@ python3 generate_rewrites.py reject ID3            # discard a candidate
 
 Approve candidates by ID. Check the list first. Approved candidates are added to `facts.json`.
 
+To approve a candidate with reworded text, pass the new text with `--fact`. The new text is checked against the Wikipedia sentence the candidate came from and against the cached article. A four-digit year that appears in the article but not in that sentence is allowed, and is saved as `context_years` on the entry. Use one candidate per command:
+
+```
+python3 generate_rewrites.py approve ID1 --fact "Replacement text that matches the article."
+```
+
 For the full list of options, see [COMMANDS.md](COMMANDS.md).
 
 ### Adding a category

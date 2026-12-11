@@ -55,7 +55,7 @@ The three source flags (`--titles`, `--category`, `--pageviews-month`) are mutua
 | `--limit N` | 100 for `--titles`, `--category`, `--pageviews-month`; no limit for a fact-category run | Maximum number of articles to process. |
 | `--model NAME` | `DEFAULT_MODEL` in code | Primary Gemini model. |
 | `--fallback-model NAME` | `DEFAULT_FALLBACK_MODEL` in code | Tried once per batch if the primary fails (quota or 503). Pass `''` to turn it off. |
-| `--batch-size N` | 25 (`DEFAULT_BATCH_SIZE`) | Articles per Gemini request. |
+| `--batch-size N` | 100 (`DEFAULT_BATCH_SIZE`) | Articles per Gemini request. |
 | `--delay S` | 1.0 | Seconds between Wikipedia requests. |
 | `--llm-delay S` | 13.0 | Seconds between Gemini requests. The default keeps under the free tier's per-minute limit. |
 | `--contact EMAIL` | `WIKI_CONTACT` | Contact for the Wikipedia User-Agent. Required. |
@@ -177,6 +177,7 @@ python3 generate_rewrites.py list --status approved --count
 
 ```
 python3 generate_rewrites.py approve <candidate-id> [<candidate-id> ...] [--max-per-category N] [--facts PATH]
+python3 generate_rewrites.py approve <candidate-id> --fact "<replacement text>" [--allow-year] [--raw-dir DIR]
 ```
 
 **Flags:**
@@ -188,18 +189,27 @@ python3 generate_rewrites.py approve <candidate-id> [<candidate-id> ...] [--max-
 | `--facts PATH` | `facts.json` | Where approved facts are appended. Use a staging file to test. |
 | `--review PATH` | `review/candidates.json` | Candidates file. Its statuses are updated. |
 | `--all` | off | Approve every pending candidate, including flagged ones not yet reviewed. Use only when no flagged candidate is still pending. See Safety. |
+| `--fact TEXT` | none | Approve ONE candidate with replacement wording. Needs exactly one id. The text is checked against the candidate's `source_sentence` and its cached article (see Behavior). The new text replaces `fact`; the old text is kept as `original_fact`. |
+| `--allow-year` | off | With `--fact`: allow one `as of YEAR` qualifier that the source sentence lacks. The qualifier's year is not checked against the article. |
+| `--raw-dir DIR` | `raw` | With `--fact`: where the article cache lives (`raw/articles/`). |
 
 **Behavior:**
 
 - A candidate that was rejected is refused.
 - A candidate whose id is already in `facts.json` is skipped as a duplicate and marked approved.
 - A candidate with a missing or unknown category is refused, with a message to regenerate it.
+- `--fact` checks the new text before it is saved. It is refused if the candidate is already approved, if no cached article text is found under `raw/articles/` (the lookup also follows redirects by title), or if any check fails. The checks are:
+  - `source_sentence` must appear verbatim in the cached article. Each part joined with ` ... ` is checked separately. This check does not depend on the new text.
+  - The new text is 30 to 300 characters, does not start with a pronoun, contains no banned word, and is at most twice the length of `source_sentence`.
+  - Every digit number in the new text must appear in `source_sentence`, with two exceptions: the `as of YEAR` qualifier when `--allow-year` is given, and the article-year rule below.
+- **Article-year rule (`--fact`):** a four-digit year from 1500 to 2099 that the source sentence lacks is accepted if it appears as a standalone number in the cached article. Accepted years are saved on the candidate and the new `facts.json` entry as `context_years` (for example `["1904"]`). A year that is in neither the sentence nor the article is rejected. Counts, percentages and amounts are never exempt.
+- Only `--fact` uses the article-year rule. Plain approval does not change the text, so it does not need it.
 - `--max-per-category` counts facts already in `facts.json` for that category. Once the cap is reached, further candidates in that category are refused.
 
 **Reads and writes:**
 
-- Reads: `review/candidates.json`, and `facts.json` (or the `--facts` file).
-- Writes: both files, atomically. `facts.json` gets the new entries and `review/candidates.json` gets the new statuses.
+- Reads: `review/candidates.json`, and `facts.json` (or the `--facts` file). With `--fact`, also the cached article under `raw/articles/`.
+- Writes: both files, atomically. `facts.json` gets the new entries and `review/candidates.json` gets the new statuses. An approved entry may carry `context_years` (see Behavior).
 
 **Network:** None.
 
@@ -401,6 +411,10 @@ Places where the code and the handoff, notes, docstrings, or help text disagree,
 12. **Open question in the code.** The banned pattern `\bkill` also rejects phrases like "killed in battle". The code comment flags this as open for Matt. Facts about wars may be rejected by it.
 
 13. **Lookup change.** The handoff expected a change letting `--category` take a Wikipedia name. The uploaded code appears to have it: `--category` resolves the fact category from `CATEGORY_SOURCES`, and `--fact-category` only confirms. I documented it that way from the argparse help and the docstring of `resolve_fact_category`. I did not read the body of that function.
+
+14. **`--fact` number check covers digits only.** The number rule finds digits, so number words such as "four" or "three" are not checked against `source_sentence`. A fact can say "four gold medals" when the source says "three". Extending the check to number words would change existing behaviour and needs Matt's decision.
+
+15. **`--allow-year` qualifier is not checked against the article.** The `as of YEAR` qualifier is removed before the number check, and its year is not looked up in the cached article. Only the article-year rule (above) checks years against the article.
 
 ---
 
