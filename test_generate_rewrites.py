@@ -1847,3 +1847,68 @@ class FirstCellAndFileLinkTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+# ---------- Article-sourced year context (approve --fact) ----------
+
+LORZ_ART = ("Frederick Lorz reached the finish line first in the 1904 marathon. "
+            "Lorz, suffering cramps, dropped out of the race after nine miles.")
+LORZ_SRC = "Lorz, suffering cramps, dropped out of the race after nine miles."
+LORZ_FACT = "Frederick Lorz dropped out of the 1904 marathon race after nine miles due to cramps."
+
+POLO_ART = ("The United States won three gold, two silver and one bronze. "
+            "Data current as of 2024. The United States has won four gold medals in total.")
+POLO_SRC = "The United States won three gold, two silver and one bronze."
+POLO_FACT = "The United States won three gold, two silver, and one bronze medal as of 2024."
+
+COUNT_ART = "The team won 3 gold. Elsewhere the team won 4 gold in the same era."
+COUNT_SRC = "The team won 3 gold."
+COUNT_FACT = "The team won 4 gold medals in total."
+
+YEAR_ART = "He was born in 1900. He later served in 1905."
+YEAR_SRC = "He was born in 1900."
+YEAR_FACT_MISSING = "Franklin served as a soldier in 1911."
+
+YEAR_IN_SRC_ART = "In 1904 he ran a marathon."
+YEAR_IN_SRC_SRC = "In 1904 he ran a marathon."
+YEAR_IN_SRC_FACT = "Lorz ran a marathon in 1904 in St. Louis."
+
+
+class YearContextTests(unittest.TestCase):
+    def run_case(self, fact, src, art, allow_year=False):
+        ctx = gr.context_years_for(fact, src, art)
+        return gr.verify_fact(fact, src, art, allow_year=allow_year, context_years=ctx), ctx
+
+    def test_lorz_year_from_article_approved(self):
+        reason, ctx = self.run_case(LORZ_FACT, LORZ_SRC, LORZ_ART)
+        self.assertIsNone(reason)
+        self.assertEqual(ctx, ["1904"])
+
+    def test_water_polo_as_of_year_from_article_approved(self):
+        reason, ctx = self.run_case(POLO_FACT, POLO_SRC, POLO_ART)
+        self.assertIsNone(reason)
+        self.assertEqual(ctx, ["2024"])
+
+    def test_year_not_in_article_rejected(self):
+        reason, ctx = self.run_case(YEAR_FACT_MISSING, YEAR_SRC, YEAR_ART)
+        self.assertIn("number 1911", reason)
+        self.assertEqual(ctx, [])
+
+    def test_count_not_in_sentence_rejected_even_if_in_article(self):
+        reason, ctx = self.run_case(COUNT_FACT, COUNT_SRC, COUNT_ART)
+        self.assertIn("number 4", reason)
+        self.assertEqual(ctx, [])
+
+    def test_edited_source_sentence_rejected(self):
+        reason, _ = self.run_case(LORZ_FACT, "Lorz quit the race after nine miles.", LORZ_ART)
+        self.assertIn("verbatim", reason)
+
+    def test_year_already_in_sentence_adds_no_context(self):
+        reason, ctx = self.run_case(YEAR_IN_SRC_FACT, YEAR_IN_SRC_SRC, YEAR_IN_SRC_ART)
+        self.assertIsNone(reason)
+        self.assertEqual(ctx, [])
+
+    def test_partial_digit_match_not_counted(self):
+        # "19045" in the article must not count as support for "1904"
+        art = "Catalogue number 19045 was issued."
+        self.assertEqual(gr.context_years_for("Issued in 1904 as catalogue 19045.", "Catalogue number 19045 was issued.", art), [])

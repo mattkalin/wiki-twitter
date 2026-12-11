@@ -602,11 +602,29 @@ def parse_titles_file(text: str, default_category=None):
 
 # ---------- Verification (never trust the model) ----------
 
-def verify_fact(fact, source_sentence, article_text, allow_year=False):
+YEAR = re.compile(r"^(1[5-9]\d\d|20\d\d)$")
+
+
+def context_years_for(fact, source_sentence, article_text):
+    """Four-digit years in the fact that the source sentence lacks but the cached article
+    contains as a whole word. Sorted, without repeats. Only four-digit years qualify."""
+    src_numbers = set(NUMBER.findall(norm(source_sentence)))
+    article = norm(article_text)
+    found = []
+    for num in NUMBER.findall(norm(fact)):
+        if YEAR.match(num) and num not in src_numbers and num not in found:
+            if re.search(r"(?<![\d.,])" + num + r"(?![\d.,]*\d)", article):
+                found.append(num)
+    return sorted(found)
+
+
+def verify_fact(fact, source_sentence, article_text, allow_year=False, context_years=()):
     """Return None if the fact passes, otherwise a short rejection reason.
 
     allow_year: a reviewer-written fact may add one 'as of YEAR' qualifier that the
-    source sentence does not contain. That is the only exception to the number rule.
+    source sentence does not contain.
+    context_years: four-digit years the cached article supports (see context_years_for).
+    Those are the only exceptions to the number rule.
     """
     fact = norm(fact)
     src = norm(source_sentence)
@@ -628,7 +646,7 @@ def verify_fact(fact, source_sentence, article_text, allow_year=False):
     src_numbers = set(NUMBER.findall(src))
     checked = AS_OF_YEAR.sub("", fact, count=1) if allow_year else fact
     for num in NUMBER.findall(checked):
-        if num not in src_numbers:
+        if num not in src_numbers and num not in context_years:
             return f"number {num} not in source sentence"
     return None
 
@@ -1539,8 +1557,10 @@ def _set_status_and_maybe_publish(args, approve: bool):
                 print(f"{cid} not approved: no cached article text for {c['title']!r} under raw/articles; "
                       "the new fact cannot be checked against it.", file=sys.stderr)
                 continue
+            ctx_years = context_years_for(new_fact, c["source_sentence"], article)
             reason = verify_fact(new_fact, c["source_sentence"], article,
-                                 allow_year=getattr(args, "allow_year", False))
+                                 allow_year=getattr(args, "allow_year", False),
+                                 context_years=ctx_years)
             if reason:
                 hint = (" (if this is an 'as of YEAR' qualifier, pass --allow-year)"
                         if reason.startswith("number ") and not getattr(args, "allow_year", False) else "")
@@ -1549,6 +1569,10 @@ def _set_status_and_maybe_publish(args, approve: bool):
             c.setdefault("original_fact", c["fact"])
             c["fact"] = norm(new_fact)
             c["reworded_at"] = dt.datetime.now(dt.timezone.utc).isoformat()
+            if ctx_years:
+                c["context_years"] = ctx_years
+            else:
+                c.pop("context_years", None)
         if cid in seen:
             print(f"{cid} already in {facts_path}; skipping duplicate")
             c["status"] = "approved"
@@ -1563,9 +1587,12 @@ def _set_status_and_maybe_publish(args, approve: bool):
             print(f"{cid} not approved: {cat} already at --max-per-category {cap}",
                   file=sys.stderr)
             continue
-        facts.append({"id": c["id"], "category": cat, "fact": c["fact"],
-                      "source_sentence": c["source_sentence"],
-                      "title": c["title"], "url": c["url"]})
+        entry = {"id": c["id"], "category": cat, "fact": c["fact"],
+                 "source_sentence": c["source_sentence"],
+                 "title": c["title"], "url": c["url"]}
+        if c.get("context_years"):
+            entry["context_years"] = c["context_years"]
+        facts.append(entry)
         seen.add(cid)
         per_category[cat] += 1
         added += 1
