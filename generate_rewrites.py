@@ -45,7 +45,8 @@ import requests
 
 from category_sources import CATEGORY_SOURCES
 from categories import ALLOWED_CATEGORIES
-from list_sources import LIST_EXCLUDE_TITLES, LIST_MEMBER_OF, LIST_SOURCES, LIST_STRATEGY
+from list_sources import (LIST_CELL, LIST_EXCLUDE_TITLES, LIST_MEMBER_OF, LIST_SOURCES,
+                          LIST_STRATEGY)
 from generate_facts import (ARTICLE_URL, MEDIAWIKI_URL, WikiClient,
                             fetch_category_titles, fetch_pageviews, notify,
                             select_pageviews_titles)
@@ -215,8 +216,10 @@ ROW_HEADER = re.compile(r'^[!|].*scope="row"', re.I)
 # link of each entry row is an entry (use for ranking tables, and tables where other
 # columns link to events, houses, or spouses). 'first_cell': the subject of each row is
 # read from its first data cell, as a link or a {{sortname|First|Last}} template (use
-# when the first column names each item, and the name is not always a link).
-LIST_STRATEGIES = ("all", "row_subject", "first_cell")
+# when the first column names each item, and the name is not always a link). 'cell': the
+# subject is the first article link in one fixed data cell of each row, counted from 1
+# (use for tables with a thumbnail and a rank column before the name, such as lake tables).
+LIST_STRATEGIES = ("all", "row_subject", "first_cell", "cell")
 NON_ARTICLE_LINK = ("file:", "image:", "category:", "wikipedia:", "wp:", "help:", "portal:",
                     "template:", "special:", "draft:", "talk:", "user:", "module:", "media:")
 
@@ -292,6 +295,11 @@ def list_strategy(list_title: str):
     return LIST_STRATEGY.get(norm(list_title.replace("_", " ")), "all")
 
 
+def list_cell(list_title: str):
+    """Data cell number that holds the entry for a list (LIST_CELL), or None."""
+    return LIST_CELL.get(norm(list_title.replace("_", " ")))
+
+
 def list_exclude_pattern(list_title: str):
     """Compiled regex of titles to drop for a list (LIST_EXCLUDE_TITLES), or None."""
     pattern = LIST_EXCLUDE_TITLES.get(norm(list_title.replace("_", " ")))
@@ -343,23 +351,33 @@ def fetch_list_wikitext(client, title, raw_dir: Path, use_cache=True):
 
 
 def _table_blocks(lines):
-    """Split a section's lines into ('text', lines) and ('table', lines) blocks."""
-    blocks, current, in_table = [], [], False
+    """Split a section's lines into ('text', lines) and ('table', lines) blocks.
+
+    A table nested inside another table (for example a colour key) is dropped from the
+    outer table, along with its rows and cells. Its links are not list entries."""
+    blocks, current, depth = [], [], 0
     for line in lines:
         s = line.lstrip()
-        if not in_table and s.startswith("{|"):
-            if current:
-                blocks.append(("text", current))
-            current, in_table = [line], True
-        elif in_table:
+        if depth == 0:
+            if s.startswith("{|"):
+                if current:
+                    blocks.append(("text", current))
+                current, depth = [line], 1
+            else:
+                current.append(line)
+            continue
+        if s.startswith("{|"):
+            depth += 1  # nested table opens: its lines are not kept
+            continue
+        if depth == 1:
             current.append(line)
-            if s.startswith("|}"):
+        if s.startswith("|}"):
+            depth -= 1
+            if depth == 0:
                 blocks.append(("table", current))
-                current, in_table = [], False
-        else:
-            current.append(line)
+                current = []
     if current:
-        blocks.append(("table" if in_table else "text", current))
+        blocks.append(("table" if depth else "text", current))
     return blocks
 
 
@@ -376,12 +394,35 @@ def _table_rows(table_lines):
     return rows
 
 
+def _row_cells(row):
+    """The data cells of one table row, as their text after the leading '|'.
+    A line that does not start with '|' continues the cell above it."""
+    cells = []
+    for line in row:
+        if not _data_line(line):
+            continue
+        s = line.lstrip()
+        if s.startswith("|"):
+            cells.append(s[1:])
+        elif cells:
+            cells[-1] += "\n" + s
+    return cells
+
+
+def _cell_content(cell_text):
+    """Cell text without attribute syntax: ' align="left" |[[X]]' gives '[[X]]'."""
+    head, sep, rest = cell_text.partition("|")
+    if sep and "=" in head and "{{" not in head and "[[" not in head:
+        return rest
+    return cell_text
+
+
 def _data_line(line):
     """True for table lines that can hold entry links (not structure or header cells)."""
     return not line.lstrip().startswith(TABLE_STRUCTURE)
 
 
-def parse_list_wikitext(wikitext: str, strategy: str = "all"):
+def parse_list_wikitext(wikitext: str, strategy: str = "all", cell=None):
     """Entries of a list page as (titles in order, skip counts).
 
     Counted as entries:
@@ -396,6 +437,8 @@ def parse_list_wikitext(wikitext: str, strategy: str = "all"):
     """
     if strategy not in LIST_STRATEGIES:
         raise ValueError(f"unknown list strategy {strategy!r}; use one of {', '.join(LIST_STRATEGIES)}")
+    if strategy == "cell" and (not isinstance(cell, int) or cell < 1):
+        raise ValueError("strategy 'cell' needs a cell number of 1 or more (counted from the first data cell)")
     text = strip_file_links(HTML_COMMENT.sub("", REF_TAG.sub("", wikitext)))
     sections, heading, last = [], "(lead)", 0
     for m in LIST_HEADING.finditer(text):
@@ -409,6 +452,9 @@ def parse_list_wikitext(wikitext: str, strategy: str = "all"):
         target = norm(raw_target).replace("_", " ").lstrip(":").strip()
         if not target:
             return
+        # MediaWiki capitalises the first letter of a link target, so [[bay]] and [[Bay]]
+        # are the same article. Do it here so title filters see the same text Wikipedia does.
+        target = target[:1].upper() + target[1:]
         low = target.lower()
         if low.startswith(NON_ARTICLE_LINK):
             skips["file, category or other non-article link"] += 1
@@ -448,6 +494,21 @@ def parse_list_wikitext(wikitext: str, strategy: str = "all"):
                     subject = first_cell_subject(row)
                     if subject is None:
                         skips["table row without a subject in its first cell"] += 1
+                        continue
+                    consider(subject)
+            elif strategy == "cell":
+                for row in _table_rows(lines):
+                    cells = _row_cells(row)
+                    if not cells:
+                        continue  # header or caption rows: nothing to read
+                    if len(cells) < cell:
+                        skips[f"table row with fewer than {cell} data cells"] += 1
+                        continue
+                    found = [m.group(1) for m in WIKILINK.finditer(_cell_content(cells[cell - 1]))]
+                    subject = next((t for t in found
+                                    if not norm(t).lower().startswith(NON_ARTICLE_LINK)), None)
+                    if subject is None:
+                        skips[f"table row without an article link in cell {cell}"] += 1
                         continue
                     consider(subject)
             else:  # row_subject
@@ -504,12 +565,12 @@ def resolve_list_titles(client, titles, raw_dir: Path):
 
 
 def plan_list(client, list_title, category, raw_dir: Path, exclude=frozenset(), use_cache=True,
-              member_of=(), strategy="all", exclude_pattern=None):
+              member_of=(), strategy="all", exclude_pattern=None, cell=None):
     """Plan a --list run without fetching article text. Returns ([(article, category)] for
     the new entries, report). The report is what the dry run prints. If member_of is given,
     an entry must also belong to one of those Wikipedia categories to be kept."""
     page_title, revid, wikitext = fetch_list_wikitext(client, list_title, raw_dir, use_cache)
-    links, parse_skips = parse_list_wikitext(wikitext, strategy)
+    links, parse_skips = parse_list_wikitext(wikitext, strategy, cell)
     excluded = []
     if exclude_pattern is not None:
         excluded = [t for t in links if exclude_pattern.search(t)]
@@ -527,6 +588,11 @@ def plan_list(client, list_title, category, raw_dir: Path, exclude=frozenset(), 
             redirect_dups += 1
             continue
         seen.add(article)
+        # The title filter also checks the article a link resolves to, so a redirect into an
+        # excluded title (for example [[Bays]] -> Bay) is excluded too.
+        if exclude_pattern is not None and exclude_pattern.search(article):
+            excluded.append(article)
+            continue
         if article in exclude:
             known.append(article)
         elif member_of and article not in members:
@@ -1236,6 +1302,7 @@ def pick_titles(args, client, raw_dir: Path, exclude=frozenset()):
             client, args.list, args.fact_category, raw_dir, exclude,
             use_cache=not getattr(args, "refetch", False),
             member_of=list_member_of(args.list), strategy=list_strategy(args.list),
+            cell=list_cell(args.list),
             exclude_pattern=list_exclude_pattern(args.list))
     else:
         # No source flag: the fact category's Wikipedia categories from CATEGORY_SOURCES.

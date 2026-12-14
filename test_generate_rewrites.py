@@ -1848,9 +1848,6 @@ class FirstCellAndFileLinkTests(unittest.TestCase):
             self.assertNotIn(not_an_actor, titles)
 
 
-if __name__ == "__main__":
-    unittest.main()
-
 
 # ---------- Article-sourced year context (approve --fact) ----------
 
@@ -1915,3 +1912,143 @@ class YearContextTests(unittest.TestCase):
         # "19045" in the article must not count as support for "1904"
         art = "Catalogue number 19045 was issued."
         self.assertEqual(gr.context_years_for("Issued in 1904 as catalogue 19045.", "Catalogue number 19045 was issued.", art), [])
+
+
+class CellStrategyTests(unittest.TestCase):
+    """'cell' reads the first article link in one fixed data cell of each row. Used for the
+    lakes list, whose name is cell 3 after a thumbnail and a rank column. Also covers the
+    nested-table fix (colour keys inside a list table are not entries) and the seas filter."""
+
+    LAKES = ["Caspian Sea", "Lake Superior", "Lake Rukwa", "Nettilling Lake", "Lake Vostok",
+             "Lake Michigan–Huron"]
+
+    def test_lakes_fixture_cell_3_gives_the_names_in_order(self):
+        titles, _ = gr.parse_list_wikitext(_fixture("lakes_by_area.wikitext"), "cell", 3)
+        self.assertEqual(titles, self.LAKES)
+
+    def test_thumbnail_and_rank_cells_are_never_entries(self):
+        titles, _ = gr.parse_list_wikitext(_fixture("lakes_by_area.wikitext"), "cell", 3)
+        for absent in ("Caspian_outline.png", "Superior outline.gif", "Scale outline.png", "1", "25"):
+            self.assertNotIn(absent, titles)
+
+    def test_nested_colour_key_links_are_not_entries(self):
+        titles, _ = gr.parse_list_wikitext(_fixture("lakes_by_area.wikitext"), "cell", 3)
+        for absent in ("Africa", "Antarctica", "Asia", "Continent"):
+            self.assertNotIn(absent, titles)
+
+    def test_prose_and_see_also_are_not_entries(self):
+        titles, _ = gr.parse_list_wikitext(_fixture("lakes_by_area.wikitext"), "cell", 3)
+        for absent in ("Lake", "List of lakes by volume", "Aral Sea"):
+            self.assertNotIn(absent, titles)
+
+    def test_nested_table_under_all_strategy_is_also_dropped(self):
+        titles, _ = gr.parse_list_wikitext(_fixture("lakes_by_area.wikitext"), "all")
+        self.assertNotIn("Asia", titles)
+        self.assertNotIn("Antarctica", titles)
+
+    def test_cell_strategy_needs_a_cell_number(self):
+        with self.assertRaisesRegex(ValueError, "cell number"):
+            gr.parse_list_wikitext("{|\n|-\n| [[A]]\n|}", "cell")
+        with self.assertRaisesRegex(ValueError, "cell number"):
+            gr.parse_list_wikitext("{|\n|-\n| [[A]]\n|}", "cell", 0)
+
+    def test_row_with_too_few_cells_is_counted_not_read(self):
+        page = "{| class=\"wikitable\"\n|-\n| [[Only One]]\n|}\n"
+        titles, skips = gr.parse_list_wikitext(page, "cell", 3)
+        self.assertEqual(titles, [])
+        self.assertEqual(skips["table row with fewer than 3 data cells"], 1)
+
+    def test_continuation_line_stays_in_its_cell(self):
+        page = ("{| class=\"wikitable\"\n|-\n| a\n[[File:X.jpg]]\n| b\n| [[Named Lake]]\n|}\n")
+        titles, _ = gr.parse_list_wikitext(page, "cell", 3)
+        self.assertEqual(titles, ["Named Lake"])
+
+    def test_lakes_registered_with_cell_3_and_geography(self):
+        name = "List of lakes by area"
+        self.assertEqual(gr.list_strategy(name), "cell")
+        self.assertEqual(gr.list_cell(name), 3)
+        self.assertEqual(gr.resolve_list_category(name), "geography")
+
+    def test_other_lists_have_no_cell_number(self):
+        self.assertIsNone(gr.list_cell("List of British monarchs"))
+        self.assertIsNone(gr.list_cell("List of seas"))
+
+    def test_cell_only_allowed_with_cell_strategy(self):
+        with self.assertRaisesRegex(ValueError, "only used with strategy 'cell'"):
+            list_sources.check_lists({"Bad List": {"category": "geography",
+                                                   "strategy": "all", "cell": 3}})
+
+    def test_cell_strategy_without_cell_is_refused(self):
+        with self.assertRaisesRegex(ValueError, "needs 'cell'"):
+            list_sources.check_lists({"Bad List": {"category": "geography", "strategy": "cell"}})
+
+    def test_plan_list_passes_cell_through(self):
+        pages = {t: {} for t in self.LAKES}
+        wiki = _ListWiki(_fixture("lakes_by_area.wikitext"), pages)
+        pairs, report = gr.plan_list(wiki, "List of lakes by area", "geography",
+                                     Path(tempfile.mkdtemp()) / "raw", use_cache=False,
+                                     strategy="cell", cell=3)
+        self.assertEqual([a for a, _ in pairs], self.LAKES)
+        self.assertEqual(report["links"], 6)
+
+
+class LinkCaseTests(unittest.TestCase):
+    """Lowercase link targets are read as Wikipedia reads them: first letter capitalised."""
+
+    def test_lowercase_link_target_is_capitalised(self):
+        titles, _ = gr.parse_list_wikitext("* [[bay]]\n* [[Bay]]\n* [[island]]s\n", "all")
+        self.assertEqual(titles, ["Bay", "Island"])
+
+    def test_lowercase_prose_style_link_matches_title_filter(self):
+        pattern = gr.list_exclude_pattern("List of seas")
+        titles, _ = gr.parse_list_wikitext("* [[glacier]]\n* [[Gulf of Mexico]]\n", "all")
+        kept = [x for x in titles if not pattern.search(x)]
+        self.assertEqual(kept, ["Gulf of Mexico"])
+
+
+class ResolvedTitleFilterTests(unittest.TestCase):
+    """The title filter also applies to the article a link redirects to."""
+
+    def test_redirect_into_excluded_title_is_excluded(self):
+        pattern = gr.list_exclude_pattern("List of seas")
+        wiki = _ListWiki("* [[Rivers]]\n* [[Gulf of Mexico]]\n",
+                         pages={"River": {}, "Gulf of Mexico": {}},
+                         redirects={"Rivers": "River"})
+        pairs, report = gr.plan_list(wiki, "List of seas", "geography",
+                                     Path(tempfile.mkdtemp()) / "raw", use_cache=False,
+                                     exclude_pattern=pattern)
+        self.assertEqual([a for a, _ in pairs], ["Gulf of Mexico"])
+        self.assertIn("River", report["excluded_by_pattern"])
+
+
+class SeasFilterTests(unittest.TestCase):
+    """The seas list keeps named bodies of water and drops concepts, organisations, countries,
+    and Caspian Sea (which is a lake here)."""
+
+    def _excluded(self, title):
+        return gr.list_exclude_pattern("List of seas").search(title) is not None
+
+    def test_gulfs_bays_straits_and_named_seas_are_kept(self):
+        for kept in ("Gulf of Mexico", "Bay of Bengal", "Aral Sea", "Dead Sea", "Salton Sea",
+                     "Sea of Galilee", "Bermuda Triangle", "Sargasso Sea", "Bay of Biscay",
+                     "Strait of Hormuz", "Lake Maracaibo", "Bohai Bay", "Port Jackson"):
+            self.assertFalse(self._excluded(kept), kept)
+
+    def test_concepts_organisations_countries_and_caspian_are_dropped(self):
+        for dropped in ("Strait", "River", "Tributary", "Glacier", "Fjord", "Lake",
+                        "Salt lake", "Ocean gyre", "North Atlantic Gyre", "Oceanic basin",
+                        "International Hydrographic Organization", "Haiti", "Myanmar",
+                        "Greenland", "Ireland", "Great Britain", "Caspian Sea"):
+            self.assertTrue(self._excluded(dropped), dropped)
+
+    def test_bay_is_kept_as_a_body_of_water(self):
+        self.assertFalse(self._excluded("Bay"))
+
+    def test_pattern_matches_whole_titles_only(self):
+        self.assertFalse(self._excluded("Bay of Kotor"))
+        self.assertFalse(self._excluded("Irish Sea"))
+        self.assertFalse(self._excluded("Caspian Sea Basin"))
+
+
+if __name__ == "__main__":
+    unittest.main()

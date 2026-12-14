@@ -1,0 +1,93 @@
+Following are two lists of terrestrial [[lake]]s that have surface areas of more than approximately 3000 km2.
+
+==Conventional list==
+Following are conventionally identified lakes larger than 3000 km2 in area.
+
+{| border="0"
+|-
+|colspan="2" align="center"|
+{| class="wikitable" align="center"
+|- bgcolor="#CCCCCC"
+!colspan="7" align="center"| [[Continent]] colour key
+|-
+|bgcolor="#CCCCFF"|[[Africa]]
+|bgcolor="#FFFFFF"|[[Antarctica]]
+|bgcolor="#98FF98"|[[Asia]]
+|}
+|}
+
+{| class="wikitable sortable" style="text-align:right;"
+|- style="vertical-align:bottom;"
+! class=unsortable | Thumbnail, <br/>at fixed scale[[File:Scale outline.png]]
+!
+! style="text-align:left;" | Name
+! style="text-align:left;" | Countries with shoreline
+! Type
+! Area
+|- style="vertical-align:top;" pics
+| align="center" | [[File:Caspian_outline.png]]
+| bgcolor="#FFFF99"|{{nts|1}}
+| align="left" |[[Caspian Sea]]
+| align="left" | {{IRN}}<br/>{{KAZ}}
+| align="center" | [[Salt lake|Saline]] 1.2%
+| {{convert|389000|km2|sqmi|abbr=on|sortable=on|disp=br}}
+|- style="vertical-align:top;"
+| align="center" | [[File:Superior outline.gif]]
+| bgcolor="#CCFFFF" |{{nts|2}}
+| align="left" | [[Lake Superior|Superior]]
+| align="left" | {{CAN}}<br />{{USA}}
+| align="center" | [[Fresh water|Fresh]]
+| {{convert|82100|km2|sqmi|abbr=on|sortable=on|disp=br}}<ref name="USGovernment" />
+|-
+| align="center" |
+| bgcolor="#CCCCFF" | {{nts|25}}
+| align="left" | [[Lake Rukwa|Rukwa]]
+| align="left" | {{TZA}}<br />
+| align="center" | Saline
+| {{convert|5614.7|km2|sqmi|abbr=on|sortable=on|disp=br}}
+|-
+| align="center" |
+[[File:Nettilling outline.gif]]
+| bgcolor="#CCFFFF" | {{nts|27}}
+| align="left" | [[Nettilling Lake|Nettilling]]
+| align="left" | {{CAN}}
+| align="center" | Fresh
+|
+{{convert|5542|km2|sqmi|abbr=on|sortable=on|disp=br}}
+|-
+| align="center" | [[File:Vostok outline.gif]]
+| bgcolor="#FFFFFF" | {{nts|16}}
+| align="left" | [[Lake Vostok|Vostok]]
+| align="left" | {{flag|Antarctica}}
+| align="center" | Fresh
+| {{convert|12500|km2|sqmi|abbr=on|sortable=on|disp=br}}
+|}
+
+==Geological list==
+Following are the dozen largest lakes under geological definitions.
+
+{| class="wikitable sortable" style="text-align:right;"
+|- style="vertical-align:bottom;"
+! class=unsortable | Thumbnail, <br/>at fixed scale[[File:Scale outline.png]]
+!
+! style="text-align:left;" | Name
+! Type
+|- style="vertical-align:top;"
+| align="center" | [[File:Michigan-Huron outline.png]]
+| bgcolor="#CCFFFF" |{{nts|1}}
+| align="left" | [[Lake Michigan–Huron|Michigan–Huron]]
+| align="left" | {{CAN}}<br />{{USA}}
+| align="center" | Fresh
+| {{convert|117620|km2|sqmi|abbr=on|sortable=on|disp=br}}<ref name="USGovernment" />
+|- style="vertical-align:top;"
+| align="center" | [[File:Superior outline.gif]]
+| bgcolor="#CCFFFF" |{{nts|2}}
+| align="left" | [[Lake Superior|Superior]]
+| align="left" | {{CAN}}<br />{{USA}}
+| align="center" | [[Fresh water|Fresh]]
+| {{convert|82100|km2|sqmi|abbr=on|sortable=on|disp=br}}
+|}
+
+==See also==
+* [[List of lakes by volume]]
+* [[Aral Sea]], formerly the third largest lake

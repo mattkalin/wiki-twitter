@@ -1,9 +1,9 @@
 # Parsing Wikipedia list pages for `--list`
 
-Version: describes `generate_rewrites.py` with table strategies `all`, `row_subject` and `first_cell`,
-and `list_sources.py` with the `LISTS` table (settings `category`, `strategy`, `member_of`,
-`exclude_titles`), which derives `LIST_SOURCES`, `LIST_MEMBER_OF`, `LIST_STRATEGY`, and
-`LIST_EXCLUDE_TITLES` for the pipeline.
+Version: describes `generate_rewrites.py` with table strategies `all`, `row_subject`, `first_cell`
+and `cell`, and `list_sources.py` with the `LISTS` table (settings `category`, `strategy`, `cell`,
+`member_of`, `exclude_titles`), which derives `LIST_SOURCES`, `LIST_MEMBER_OF`, `LIST_STRATEGY`,
+`LIST_CELL`, and `LIST_EXCLUDE_TITLES` for the pipeline.
 If the code changes, update this file in the same commit.
 
 Purpose: turn a Wikipedia list article into the titles to generate facts from, so that
@@ -30,6 +30,9 @@ Inside a table (`{|` to `|}`):
 
 - Header cells (lines starting with `!`), captions (`|+`), row markers (`|-`), and the
   table open and close lines are never entries.
+- A table nested inside another table (for example a continent colour key) is dropped
+  with its rows and cells. Its links are not entries. (Added with the 'cell' strategy;
+  before this, nested key links leaked into the outer table's rows.)
 - Data lines are everything else. How their links are used depends on the strategy.
 
 Always skipped, whatever the strategy:
@@ -42,6 +45,9 @@ Always skipped, whatever the strategy:
 - Links to files, categories and other non-article namespaces.
 - Links to other "List of" pages (nested lists are not followed).
 - Repeated titles.
+
+Link targets get their first letter capitalised, as MediaWiki does, so `[[bay]]` and
+`[[Bay]]` are one entry. Title filters (`exclude_titles`, `member_of`) see the capitalised form.
 
 Redirects and red links are handled by `resolve_list_titles` after parsing. Red links
 and disambiguation pages are listed under "Not usable" in the dry run.
@@ -63,6 +69,14 @@ seasons, teams). Pair these with `LIST_MEMBER_OF`.
 names each item and the name is not always a link (Wikipedia's actor tables use sortname).
 A row whose first cell has no subject is counted under "table row without a subject in
 its first cell". Header rows are not counted.
+
+**`cell`**. The entry is the first article link in one fixed data cell of each row,
+counted from 1 (the `cell` setting, required with this strategy and refused with any other).
+Use it when the name sits behind other columns that have no links to entries, such as a
+thumbnail and a rank: lake tables use cell 3. Cell attributes (`align="left" |`) are ignored.
+A line that does not start with `|` continues the cell above it. Rows with fewer data cells
+than the setting are counted under "table row with fewer than N data cells"; header rows are
+not counted.
 
 **`row_subject`**. Only the first article link in each row counts, and only for rows
 whose first cell is a row header (`scope="row"`, on a `!` or `|` line). Use it for:
@@ -163,6 +177,30 @@ no `scope="row"` header) and counted File-caption links as entries (Academy Awar
 Americans and others). Fixture: `fixtures/lists/actors_two_plus_oscars.wikitext` (trimmed).
 Status: working. Dry run verified: 46 new names, all actors, none excluded. "Elizabeth Taylor"
 resolved to a usable article, so no title override was needed.
+
+**List of seas.** Config: no strategy (bullet lists, read by `all`); category `geography`;
+`exclude_titles` = `SEAS_NOT_WATER` in `list_sources.py`. The page's terminology and reference
+sections link concepts (Bay, River, Strait, Lake), organisations (IHO, IMO), countries
+(Haiti, Myanmar), and a few others. The exclusion removes those by exact title. Gulfs, bays,
+straits, and named seas (Aral Sea, Dead Sea, Bermuda Triangle) are kept on purpose. Caspian
+Sea is excluded here because the lakes list holds it. Dry run before the filter: 520 new.
+Red links Kissamou Gulf and Mahomilla Bay are skipped automatically. First run after the
+cell change: 490 new, with Oceanic basin, Island, Archipelago, Peninsula, Bay and Glacier
+still present, because lowercase link targets were not matched by the filter. Fixed by
+capitalising link targets. Second run: 485 new, with Bay still present, because it came in
+through a redirect (a link that resolves to Bay, not written as Bay). The title filter now
+also checks the resolved article, so redirects into excluded titles are dropped too.
+Bay was then kept on purpose (a body of water, per Matt), so it is no longer in the
+exclusion. Expected after this change: 485 new, 36 excluded. Status: awaiting dry-run recheck.
+
+**List of lakes by area.** Config: `cell`, `cell` = 3; category `geography`. Each row is
+thumbnail (cell 1), rank (cell 2), name (cell 3). The page has two tables: the conventional
+list (47 rows) and the geological list (12 rows, of which 11 are already in the conventional
+list). Expected dry run: 48 new (the 47 conventional lakes plus Lake Michigan–Huron). Caspian
+Sea is included here. The nested continent colour key is dropped. Fixture:
+`fixtures/lists/lakes_by_area.wikitext` (trimmed). Before the cell strategy, `row_subject`
+found 0 links and `first_cell` would read the thumbnail. Status: configured; the dry run
+has not been reviewed yet.
 
 **List of Roman emperors** and **List of United States cities by population** are
 registered but not yet checked against a fixture or a dry run. Treat their configuration
