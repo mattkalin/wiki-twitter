@@ -1787,6 +1787,12 @@ class PromptRuleTests(unittest.TestCase):
         self.assertIn('join them with " ... "', rule)
         self.assertNotIn("exact sentence", rule)
 
+    def test_rule_four_requires_every_detail_in_source_sentence(self):
+        rule = next(l for l in gr.PROMPT_RULES.splitlines() if l.startswith("4. "))
+        self.assertIn("Every detail in the fact", rule)
+        self.assertIn("must appear in source_sentence", rule)
+        self.assertIn("Do not add a detail to the fact that the source sentence does not state", rule)
+
     def test_rule_two_names_subject_once_then_uses_pronouns(self):
         rule = next(l for l in gr.PROMPT_RULES.splitlines() if l.startswith("2. "))
         self.assertIn("use the name only once", rule)
