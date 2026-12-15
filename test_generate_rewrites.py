@@ -1795,6 +1795,13 @@ class PromptRuleTests(unittest.TestCase):
         self.assertIn("more than one subject", rule)
         self.assertIn("in his first at bat", rule)
 
+    def test_rule_three_keeps_qualifiers_for_uncertain_claims_only(self):
+        rule = next(l for l in gr.PROMPT_RULES.splitlines() if l.startswith("3. "))
+        self.assertIn("Use only information stated in the article text", rule)
+        self.assertIn("Keep a qualifier the article uses", rule)
+        self.assertIn("uncertain, disputed, alleged, or attributed", rule)
+        self.assertIn("Do not add qualifiers to claims the article states as settled", rule)
+
 
 
 class FirstCellAndFileLinkTests(unittest.TestCase):
