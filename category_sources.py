@@ -37,7 +37,10 @@ CATEGORY_SOURCES = {
     "geography": ["Category:Rivers of the United States", "Category:Seven Summits",
                   "Category:Oceans"],
     "sports": ["Category:Olympic Games", "Category:Olympic Games by host country",
-               "Category:NFL teams", "Category:NBA teams", "Category:Major League Baseball teams"],
+               "Category:NFL teams", "Category:NBA teams", "Category:Major League Baseball teams",
+               "Category:Pro Football Hall of Fame inductees", "Category:National Baseball Hall of Fame inductees",
+               "Category:Naismith Memorial Basketball Hall of Fame inductees", 
+               "Category:College Football Hall of Fame inductees"],
     "languages": ["Category:Lingua francas"],
     "actors": [],
 }
