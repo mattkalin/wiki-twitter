@@ -26324,5 +26324,1853 @@
     "source_sentence": "The word michigan is believed to come from the Ojibwe ᒥᓯᑲᒥ (michi-gami or mishigami), meaning \"great water\".",
     "title": "Lake Michigan",
     "url": "https://en.wikipedia.org/wiki/Lake_Michigan"
+  },
+  {
+    "id": "sargasso-sea-1",
+    "category": "geography",
+    "fact": "The Sargasso Sea is the only named sea without land boundaries.",
+    "source_sentence": "The Sargasso Sea () is a region of the Atlantic Ocean bounded by four currents forming an ocean gyre. It is the only named sea without land boundaries.",
+    "title": "Sargasso Sea",
+    "url": "https://en.wikipedia.org/wiki/Sargasso_Sea"
+  },
+  {
+    "id": "sargasso-sea-2",
+    "category": "geography",
+    "fact": "The Sargasso Sea is distinctive for its deep blue color and exceptional clarity, with underwater visibility reaching up to 60 m (200 ft).",
+    "source_sentence": "While all of the above currents deposit marine plants and refuse into the sea, ocean water in the Sargasso Sea is distinctive for its deep blue color and exceptional clarity, with underwater visibility of up to 60 m (200 ft).",
+    "title": "Sargasso Sea",
+    "url": "https://en.wikipedia.org/wiki/Sargasso_Sea"
+  },
+  {
+    "id": "philippine-sea-1",
+    "category": "geography",
+    "fact": "The Philippine Sea is the largest sea in the world, occupying an estimated surface area of 5 million square kilometers (2×10^6 sq mi).",
+    "source_sentence": "The Philippine Sea is a marginal sea of the Western Pacific Ocean east of the Philippine Archipelago and the largest sea in the world, occupying an estimated surface area of 5 million square kilometers (2×10^6 sq mi).",
+    "title": "Philippine Sea",
+    "url": "https://en.wikipedia.org/wiki/Philippine_Sea"
+  },
+  {
+    "id": "philippine-sea-2",
+    "category": "geography",
+    "fact": "The Verde Island Passage, located within the Philippine Sea, is dubbed as the center of the center of marine fish biodiversity.",
+    "source_sentence": "With its inclusion in the Coral Triangle, the Philippine Sea encompasses over 3,212 fish species, 486 coral species, 800 seaweed species, and 820 benthic algae species, wherein the Verde Island Passage is dubbed as \"the center of the center of marine fish biodiversity\".",
+    "title": "Philippine Sea",
+    "url": "https://en.wikipedia.org/wiki/Philippine_Sea"
+  },
+  {
+    "id": "coral-sea-1",
+    "category": "geography",
+    "fact": "The Coral Sea contains the world's largest reef system, the Great Barrier Reef, which was declared a World Heritage Site by UNESCO in 1981.",
+    "source_sentence": "The Coral Sea is a marginal sea of the South Pacific off the northeast coast of Australia, and classified as an interim Australian bioregion. ... The sea contains numerous islands and reefs (hence the name), as well as the world's largest reef system, the Great Barrier Reef (GBR), which was declared a World Heritage Site by UNESCO in 1981.",
+    "title": "Coral Sea",
+    "url": "https://en.wikipedia.org/wiki/Coral_Sea"
+  },
+  {
+    "id": "american-mediterranean-sea-1",
+    "category": "geography",
+    "fact": "The American Mediterranean Sea is a scientific name for the basin that includes the Caribbean Sea and the Gulf of Mexico, but it is not recognized by international hydrological bodies.",
+    "source_sentence": "The American Mediterranean Sea is a scientific name for the mediterranean dilution basin that includes the Caribbean Sea and the Gulf of Mexico. The name, which has been employed particularly by German oceanographers, is not recognized by the International Hydrographic Organization, the United States Geological Survey or other international hydrological bodies.",
+    "title": "American Mediterranean Sea",
+    "url": "https://en.wikipedia.org/wiki/American_Mediterranean_Sea"
+  },
+  {
+    "id": "arabian-sea-1",
+    "category": "geography",
+    "fact": "The Arabian Sea forms the majority of a large marine ecosystem that is considered to be one of the most biologically productive regions on the planet.",
+    "source_sentence": "The Arabian Sea forms the predominance of the Arabian Sea large marine ecosystem, a marine environment stretching from the Laccadive to the Red Sea and the Persian Gulf that is considered to be one of the most, if not the most biologically productive regions on the planet.",
+    "title": "Arabian Sea",
+    "url": "https://en.wikipedia.org/wiki/Arabian_Sea"
+  },
+  {
+    "id": "south-china-sea-1",
+    "category": "geography",
+    "fact": "The South China Sea saw 3.4 trillion dollars of the world's 16 trillion dollars in maritime shipping pass through it in 2016.",
+    "source_sentence": "$3.4 trillion of the world's $16 trillion maritime shipping passed through the South China Sea in 2016.",
+    "title": "South China Sea",
+    "url": "https://en.wikipedia.org/wiki/South_China_Sea"
+  },
+  {
+    "id": "south-china-sea-2",
+    "category": "geography",
+    "fact": "The South China Sea was called Zhang Hai, meaning distended sea, by China's rulers during the Eastern Han dynasty.",
+    "source_sentence": "During the Eastern Han dynasty (23–220 CE), China's rulers called the sea Zhang Hai (Chinese: 漲海; pinyin: Zhǎng Hǎi; lit. 'distended sea').",
+    "title": "South China Sea",
+    "url": "https://en.wikipedia.org/wiki/South_China_Sea"
+  },
+  {
+    "id": "weddell-sea-1",
+    "category": "geography",
+    "fact": "The Weddell Sea has been deemed by scientists to have the clearest water of any sea, matching the clarity of distilled water.",
+    "source_sentence": "The Weddell Sea has been deemed by scientists to have the clearest water of any sea. Researchers from the Alfred Wegener Institute, on finding a Secchi disc visible at a depth of 80 metres (260 ft) on 13 October 1986, ascertained that the clarity corresponded to that of distilled water.",
+    "title": "Weddell Sea",
+    "url": "https://en.wikipedia.org/wiki/Weddell_Sea"
+  },
+  {
+    "id": "caribbean-sea-1",
+    "category": "geography",
+    "fact": "The Caribbean Sea contains the world's second-largest barrier reef, the Mesoamerican Barrier Reef, which stretches 1,000 km (620 mi) along four national coasts.",
+    "source_sentence": "The Caribbean Sea has the world's second-largest barrier reef, the Mesoamerican Barrier Reef. It runs 1,000 km (620 mi) along the Mexico, Belize, Guatemala, and Honduras coasts.",
+    "title": "Caribbean Sea",
+    "url": "https://en.wikipedia.org/wiki/Caribbean_Sea"
+  },
+  {
+    "id": "mediterranean-sea-1",
+    "category": "geography",
+    "fact": "The Mediterranean Sea was partly or completely desiccated around 5.9 million years ago during the Messinian salinity crisis before being refilled by the Zanclean flood.",
+    "source_sentence": "Geological evidence indicates that around 5.9 million years ago, the Mediterranean was cut off from the Atlantic and was partly or completely desiccated over a period of some 600,000 years during the Messinian salinity crisis before being refilled by the Zanclean flood about 5.3 million years ago.",
+    "title": "Mediterranean Sea",
+    "url": "https://en.wikipedia.org/wiki/Mediterranean_Sea"
+  },
+  {
+    "id": "gulf-of-guinea-1",
+    "category": "geography",
+    "fact": "Null Island, defined as the intersection of the Equator and Prime Meridian, is located in the Gulf of Guinea.",
+    "source_sentence": "The Gulf of Guinea (French: Golfe de Guinée; Spanish: Golfo de Guinea; Portuguese: Golfo da Guiné) is the northeasternmost part of the tropical Atlantic Ocean from Cape Lopez in Gabon, north and west to Cape Palmas in Liberia. Null Island, defined as the intersection of the Equator and Prime Meridian (zero degrees latitude and longitude), is in the gulf.",
+    "title": "Gulf of Guinea",
+    "url": "https://en.wikipedia.org/wiki/Gulf_of_Guinea"
+  },
+  {
+    "id": "bering-sea-1",
+    "category": "geography",
+    "fact": "The Bering Sea contains 16 submarine canyons, including Zhemchug Canyon, which is the largest submarine canyon in the world.",
+    "source_sentence": "The Bering Sea contains 16 submarine canyons including the largest submarine canyon in the world, Zhemchug Canyon.",
+    "title": "Bering Sea",
+    "url": "https://en.wikipedia.org/wiki/Bering_Sea"
+  },
+  {
+    "id": "bering-sea-2",
+    "category": "geography",
+    "fact": "A large meteor exploded above the Bering Sea on December 18, 2018, releasing 49 kilotons of energy at an altitude of 25.6 km.",
+    "source_sentence": "On 18 December 2018, a large meteor exploded above the Bering Sea. The meteor exploded at an altitude of 25.6km, releasing 49 kilotons of energy.",
+    "title": "Bering Sea",
+    "url": "https://en.wikipedia.org/wiki/Bering_Sea"
+  },
+  {
+    "id": "sea-of-okhotsk-1",
+    "category": "geography",
+    "fact": "The Sea of Okhotsk is the southernmost sea in the Northern Hemisphere that freezes over seasonally.",
+    "source_sentence": "The Sea of Okhotsk has a subarctic maritime climate and is the coldest sea in East Asia, with winter conditions in its northern and western reaches approaching those of the Arctic. It is the southernmost sea in the Northern Hemisphere that freezes over seasonally.",
+    "title": "Sea of Okhotsk",
+    "url": "https://en.wikipedia.org/wiki/Sea_of_Okhotsk"
+  },
+  {
+    "id": "gulf-of-mexico-1",
+    "category": "geography",
+    "fact": "The Gulf of Mexico was called Chalchiuhtlicueyecatl, meaning house of Chalchiuhtlicue, in the Aztec religion.",
+    "source_sentence": "As with the name of Mexico, the gulf's name is associated with the ethnonym Mexica, which refers to the Nahuatl-speaking people of the Valley of Mexico better known as the Aztecs. In Aztec religion, the gulf was called Chalchiuhtlicueyecatl, or \"house of Chalchiuhtlicue\", after the deity of the seas.",
+    "title": "Gulf of Mexico",
+    "url": "https://en.wikipedia.org/wiki/Gulf_of_Mexico"
+  },
+  {
+    "id": "gulf-of-alaska-1",
+    "category": "geography",
+    "fact": "The Gulf of Alaska remains ice-free throughout the year due to the North Pacific Current.",
+    "source_sentence": "Due to the North Pacific Current, which is in turn fed by the warm Kuroshio Current, the Gulf of Alaska remains ice-free throughout the year.",
+    "title": "Gulf of Alaska",
+    "url": "https://en.wikipedia.org/wiki/Gulf_of_Alaska"
+  },
+  {
+    "id": "barents-sea-1",
+    "category": "geography",
+    "fact": "The Barents Sea has a southern half that remains ice-free year-round due to the warm North Atlantic drift.",
+    "source_sentence": "The southern half of the Barents Sea, including the ports of Murmansk (Russia) and Vardø (Norway) remain ice-free year-round due to the warm North Atlantic drift.",
+    "title": "Barents Sea",
+    "url": "https://en.wikipedia.org/wiki/Barents_Sea"
+  },
+  {
+    "id": "norwegian-sea-1",
+    "category": "geography",
+    "fact": "The Norwegian Sea remains ice-free throughout the year because the warm North Atlantic Current ensures relatively stable and high water temperatures for it.",
+    "source_sentence": "The warm North Atlantic Current ensures relatively stable and high water temperatures, so that unlike the Arctic seas, the Norwegian Sea is ice-free throughout the year.",
+    "title": "Norwegian Sea",
+    "url": "https://en.wikipedia.org/wiki/Norwegian_Sea"
+  },
+  {
+    "id": "norwegian-sea-2",
+    "category": "geography",
+    "fact": "The Norwegian Sea was formed about 250 million years ago, when the Eurasian Plate of Norway and the North American Plate started to move apart.",
+    "source_sentence": "The Norwegian Sea was formed about 250 million years ago, when the Eurasian Plate of Norway and the North American Plate, including Greenland, started to move apart.",
+    "title": "Norwegian Sea",
+    "url": "https://en.wikipedia.org/wiki/Norwegian_Sea"
+  },
+  {
+    "id": "east-china-sea-1",
+    "category": "geography",
+    "fact": "The East China Sea is called the East Sea in Chinese and is recognized as one of the Four Seas of Chinese literature.",
+    "source_sentence": "The East China Sea is a marginal sea of the Western Pacific Ocean, located directly offshore from East China. ... The sea is called the East Sea in Chinese (东海; 東海; Dōng Hǎi), and is one of the Four Seas of Chinese literature.",
+    "title": "East China Sea",
+    "url": "https://en.wikipedia.org/wiki/East_China_Sea"
+  },
+  {
+    "id": "east-china-sea-2",
+    "category": "geography",
+    "fact": "The East China Sea is mostly shallow, with almost three-fourths of it being less than 200 metres deep.",
+    "source_sentence": "Most of the East China Sea is shallow, with almost three-fourths of it being less than 200 metres (660 ft) deep, its average depth being 350 metres (1,150 ft), while the maximum depth, reached in the Okinawa Trough, is 2,716 metres (8,911 ft).",
+    "title": "East China Sea",
+    "url": "https://en.wikipedia.org/wiki/East_China_Sea"
+  },
+  {
+    "id": "hudson-bay-1",
+    "category": "geography",
+    "fact": "Hudson Bay is the second-largest body of water in the world to use the term bay in its name.",
+    "source_sentence": "Hudson Bay encompasses 1,230,000 km2 (470,000 sq mi), making it the second-largest water body using the term \"bay\" in the world (after the Bay of Bengal).",
+    "title": "Hudson Bay",
+    "url": "https://en.wikipedia.org/wiki/Hudson_Bay"
+  },
+  {
+    "id": "greenland-sea-2",
+    "category": "geography",
+    "fact": "The Greenland Sea was a popular whaling ground for 300 years until 1911, when its whale population became so depleted that the industry was no longer profitable.",
+    "source_sentence": "The Greenland Sea was a popular hunting ground for the whaling industry for 300 years, until 1911, primarily based in Spitsbergen. At that point, the formerly rich whale population here, was so depleted that the industry was no longer profitable.",
+    "title": "Greenland Sea",
+    "url": "https://en.wikipedia.org/wiki/Greenland_Sea"
+  },
+  {
+    "id": "somov-sea-1",
+    "category": "geography",
+    "fact": "The Somov Sea was proposed to honor Russian oceanologist Mikhail Somov, who commanded the first Soviet Antarctic Expedition.",
+    "source_sentence": "The Somov Sea would be named in honor of Russian oceanologist and polar explorer Mikhail Somov (1908–1973), who between 1955 and 1957 was the commander of the first Soviet Antarctic Expedition.",
+    "title": "Somov Sea",
+    "url": "https://en.wikipedia.org/wiki/Somov_Sea"
+  },
+  {
+    "id": "mar-de-grau-1",
+    "category": "geography",
+    "fact": "The Mar de Grau was officially named in honor of Miguel Grau Seminario, who defended the coast by holding off the Chilean Navy for six consecutive months.",
+    "source_sentence": "This maritime domain was officially named on May 24, 1984, in honor of Miguel Grau Seminario, a Peruvian military officer and national hero in Peru and Bolivia for his actions during the War of the Pacific. During the war, Grau led the defense of the Peruvian and Bolivian coasts by holding off the Chilean Navy for six consecutive months before dying at sea during the decisive Battle of Angamos.",
+    "title": "Mar de Grau",
+    "url": "https://en.wikipedia.org/wiki/Mar_de_Grau"
+  },
+  {
+    "id": "riiser-larsen-sea-1",
+    "category": "geography",
+    "fact": "The Riiser-Larsen Sea contains the largest submarine canyons in Antarctica, which were formed by long-term erosion of its bedrock.",
+    "source_sentence": "The bedrock in the Riiser-Larsen Sea is one of the oldest around Antarctica (145 Ma) and erosion over this long timespan has produced the largest submarine canyons of the continent.",
+    "title": "Riiser-Larsen Sea",
+    "url": "https://en.wikipedia.org/wiki/Riiser-Larsen_Sea"
+  },
+  {
+    "id": "sea-of-japan-1",
+    "category": "geography",
+    "fact": "The Sea of Japan has almost no tides because of its nearly complete enclosure from the Pacific Ocean.",
+    "source_sentence": "The Sea of Japan (see § Names for other names) is the marginal sea between the Japanese archipelago, Sakhalin, the Korean Peninsula, and the mainland of the Russian Far East. ... Like the Mediterranean Sea, it has almost no tides due to its nearly complete enclosure from the Pacific Ocean.",
+    "title": "Sea of Japan",
+    "url": "https://en.wikipedia.org/wiki/Sea_of_Japan"
+  },
+  {
+    "id": "sea-of-japan-2",
+    "category": "geography",
+    "fact": "The Sea of Japan protected Japan for centuries from land invasions, particularly by the Mongols.",
+    "source_sentence": "The Sea of Japan (see § Names for other names) is the marginal sea between the Japanese archipelago, Sakhalin, the Korean Peninsula, and the mainland of the Russian Far East. ... For centuries, the sea had protected Japan from land invasions, particularly by the Mongols.",
+    "title": "Sea of Japan",
+    "url": "https://en.wikipedia.org/wiki/Sea_of_Japan"
+  },
+  {
+    "id": "argentine-sea-2",
+    "category": "geography",
+    "fact": "The Argentine Sea is morphologically similar to Extra-Andean Patagonia because of its stair-shaped plateaux.",
+    "source_sentence": "Because of its stair-shaped plateaux, the Argentine Sea is similar morphologically to the Extra-Andean Patagonia.",
+    "title": "Argentine Sea",
+    "url": "https://en.wikipedia.org/wiki/Argentine_Sea"
+  },
+  {
+    "id": "east-siberian-sea-1",
+    "category": "geography",
+    "fact": "The East Siberian Sea experiences fog along its coasts for 90 to 100 days per year, mostly during the summer.",
+    "source_sentence": "The East Siberian Sea (Russian: Восто́чно-Сиби́рское мо́ре, romanized: Vostochno-Sibirskoye more; Yakut: Илин Сибиирдээҕи байҕал, romanized: İlin Sibiirdeeği bayğal) is a marginal sea in the Arctic Ocean. ... Along the coasts, fogs occur 90–100 days per year, mostly in summer (68–75 days).",
+    "title": "East Siberian Sea",
+    "url": "https://en.wikipedia.org/wiki/East_Siberian_Sea"
+  },
+  {
+    "id": "scotia-sea-1",
+    "category": "geography",
+    "fact": "The Scotia Sea was famously traversed in 1916 by Sir Ernest Shackleton and five others who sailed nearly 900 miles in an adapted lifeboat.",
+    "source_sentence": "The Scotia Sea, also named Southern Antillan Sea (Mar de las Antillas del Sur) is a sea located at the northern edge of the Southern Ocean at its boundary with the South Atlantic Ocean. ... The most famous traverse of this frigid sea was made near the end of the Imperial Trans-Antarctic Expedition in 1916 by Sir Ernest Shackleton and five others in the adapted lifeboat James Caird. They left Elephant Island, just off the tip of the Antarctic Peninsula, and reached South Georgia Island two weeks later. It was a distance of nearly 900 miles and the sun was only sighted for navigational fixes four times during the entire journey.",
+    "title": "Scotia Sea",
+    "url": "https://en.wikipedia.org/wiki/Scotia_Sea"
+  },
+  {
+    "id": "labrador-sea-1",
+    "category": "geography",
+    "fact": "The Labrador Sea contains one of the world's largest turbidity current channel systems, which runs for thousands of kilometres along its bottom.",
+    "source_sentence": "The Labrador Sea (French: mer du Labrador; Danish: Labradorhavet) is an arm of the North Atlantic Ocean between the Labrador Peninsula and Greenland. ... It contains one of the world's largest turbidity current channel systems, the Northwest Atlantic Mid-Ocean Channel (NAMOC), that runs for thousands of kilometres along the sea bottom toward the Atlantic Ocean.",
+    "title": "Labrador Sea",
+    "url": "https://en.wikipedia.org/wiki/Labrador_Sea"
+  },
+  {
+    "id": "andaman-sea-1",
+    "category": "geography",
+    "fact": "The Andaman Sea contains the boundary between two tectonic plates whose activity causes high seismic levels in the region.",
+    "source_sentence": "Running in a rough north–south line on the seabed of the Andaman Sea is the boundary between two tectonic plates, the Burma Plate and the Sunda Plate. ... The boundary between two major tectonic plates results in high seismic activity in the region (see List of earthquakes in Indonesia).",
+    "title": "Andaman Sea",
+    "url": "https://en.wikipedia.org/wiki/Andaman_Sea"
+  },
+  {
+    "id": "irminger-sea-1",
+    "category": "geography",
+    "fact": "The Irminger Sea was named after Danish vice-admiral Carl Ludvig Christian Irminger.",
+    "source_sentence": "The Irminger Sea is a marginal sea of the North Atlantic Ocean. ... It was named after Danish vice-admiral Carl Ludvig Christian Irminger (1802–1888), after whom the Irminger Current was also named.",
+    "title": "Irminger Sea",
+    "url": "https://en.wikipedia.org/wiki/Irminger_Sea"
+  },
+  {
+    "id": "solomon-sea-1",
+    "category": "geography",
+    "fact": "The Solomon Sea was named after an archipelago that received its name from the biblical legend of King Solomon's wealth.",
+    "source_sentence": "The Solomon Sea is named after the Solomon Islands archipelago. These islands received their name \"Islas Salomón\" from the legend of the biblical land of Ophir — fabled as the source of King Solomon's wealth which was hoped to be discovered, in the first 1568 voyage by their discoverer Spanish navigator Álvaro de Mendaña de Neira.",
+    "title": "Solomon Sea",
+    "url": "https://en.wikipedia.org/wiki/Solomon_Sea"
+  },
+  {
+    "id": "mozambique-channel-1",
+    "category": "geography",
+    "fact": "The Mozambique Channel was the site where the German battleship Admiral Graf Spee intercepted and sank a British tanker in 1939.",
+    "source_sentence": "On 15 November 1939, under the command of Captain Patrick (Paddy) Dove, the British Coastal Tanker Africa Shell was sailing through the Mozambique Channel en-passage from Quelimane to Lourenço Marques. During the morning, at a point 10 nautical miles (19 km; 12 mi) south-southwest from the lighthouse at Cape Zavora, she was spotted by the German Pocket Battleship Admiral Graf Spee, under the command of Captain Hans Langsdorff, and which was embarked upon a raiding sortie. ... The detonation of the charges sank the Africa Shell.",
+    "title": "Mozambique Channel",
+    "url": "https://en.wikipedia.org/wiki/Mozambique_Channel"
+  },
+  {
+    "id": "baffin-bay-1",
+    "category": "geography",
+    "fact": "Baffin Bay was the epicenter of a 7.3 magnitude earthquake in 1933, which is the largest known earthquake north of the Arctic Circle.",
+    "source_sentence": "Baffin Bay was the epicenter of a 7.3 magnitude earthquake in 1933. This is the largest known earthquake north of the Arctic Circle.",
+    "title": "Baffin Bay",
+    "url": "https://en.wikipedia.org/wiki/Baffin_Bay"
+  },
+  {
+    "id": "laptev-sea-1",
+    "category": "geography",
+    "fact": "The Laptev Sea contains several dozen islands, many of which contain well-preserved mammoth remains.",
+    "source_sentence": "The Laptev Sea () is a marginal sea of the Arctic Ocean. ... The sea contains several dozen islands, many of which contain well-preserved mammoth remains.",
+    "title": "Laptev Sea",
+    "url": "https://en.wikipedia.org/wiki/Laptev_Sea"
+  },
+  {
+    "id": "arafura-sea-1",
+    "category": "geography",
+    "fact": "The Arafura Sea stands out as among the richest marine fisheries on Earth at a time when many marine ecosystems around the world are diminished or collapsing.",
+    "source_sentence": "At a time when many marine ecosystems and fish stocks around the world are diminished or collapsing, the Arafura Sea stands out as among the richest marine fisheries on Earth.",
+    "title": "Arafura Sea",
+    "url": "https://en.wikipedia.org/wiki/Arafura_Sea"
+  },
+  {
+    "id": "arafura-sea-2",
+    "category": "geography",
+    "fact": "The Arafura Shelf formed a large, flat land bridge with the Gulf of Carpentaria and the Torres Strait when sea levels were low during the last glacial maximum.",
+    "source_sentence": "When sea levels were low during the last glacial maximum, the Arafura Shelf, the Gulf of Carpentaria and the Torres Strait formed a large, flat, land bridge that connected Australia and New Guinea and eased the migration of humans from Asia into Australia.",
+    "title": "Arafura Sea",
+    "url": "https://en.wikipedia.org/wiki/Arafura_Sea"
+  },
+  {
+    "id": "ross-sea-1",
+    "category": "geography",
+    "fact": "The Ross Sea is the southernmost sea on Earth.",
+    "source_sentence": "The Ross Sea is a deep bay of the Southern Ocean in Antarctica, between Victoria Land and Marie Byrd Land and within the Ross Embayment, and is the southernmost sea on Earth.",
+    "title": "Ross Sea",
+    "url": "https://en.wikipedia.org/wiki/Ross_Sea"
+  },
+  {
+    "id": "ross-sea-2",
+    "category": "geography",
+    "fact": "The Ross Sea overlies a continental shelf with an average depth of about 500 meters, compared to the global average depth of about 130 meters for continental shelves.",
+    "source_sentence": "The Ross Sea (and Ross Ice Shelf) overlies a deep continental shelf. ... Although the average depth of the world's continental shelves (at the shelf break joining the continental slope) is about 130 meters, the Ross shelf average depth is about 500 meters.",
+    "title": "Ross Sea",
+    "url": "https://en.wikipedia.org/wiki/Ross_Sea"
+  },
+  {
+    "id": "chukchi-sea-1",
+    "category": "geography",
+    "fact": "The Chukchi Corridor acts as a passageway for one of the largest marine mammal migrations in the world.",
+    "source_sentence": "Within this shelf, the 50-mile (80 km) Chukchi Corridor acts as a passageway for one of the largest marine mammal migrations in the world.",
+    "title": "Chukchi Sea",
+    "url": "https://en.wikipedia.org/wiki/Chukchi_Sea"
+  },
+  {
+    "id": "chukchi-sea-2",
+    "category": "geography",
+    "fact": "Captain Robert Bartlett walked hundreds of kilometers on sea ice with Kataktovik to look for help after their expedition ship sank in 1913.",
+    "source_sentence": "In 1913, Karluk, abandoned by expedition leader Vilhjalmur Stefansson, drifted in the ice along the northern expanses of the Chukchi Sea and sank, crushed by ice near Herald Island. ... Then Captain Robert Bartlett walked hundreds of kilometers with Kataktovik, an Inuk man, on the ice of the Chukchi Sea in order to look for help.",
+    "title": "Chukchi Sea",
+    "url": "https://en.wikipedia.org/wiki/Chukchi_Sea"
+  },
+  {
+    "id": "timor-sea-1",
+    "category": "geography",
+    "fact": "The Timor Sea contains a 50-kilometer-wide crater discovered on its seabed in May 2010.",
+    "source_sentence": "In May 2010, it was announced that a crater about 50 km (31 mi) wide has been discovered on the seabed of the Timor Sea.",
+    "title": "Timor Sea",
+    "url": "https://en.wikipedia.org/wiki/Timor_Sea"
+  },
+  {
+    "id": "timor-sea-2",
+    "category": "geography",
+    "fact": "The Timor Sea is often referred to in Tetum by the expression tasi mane, which translates to 'male sea'.",
+    "source_sentence": "In Tetum, the sea is often referred to by the expression tasi mane (lit. transl. 'male sea').",
+    "title": "Timor Sea",
+    "url": "https://en.wikipedia.org/wiki/Timor_Sea"
+  },
+  {
+    "id": "north-sea-1",
+    "category": "geography",
+    "fact": "The Dogger Bank is a vast accumulation of glacial debris in the North Sea that rises to 15 to 30 meters below the surface and serves as its finest fishing location.",
+    "source_sentence": "The Dogger Bank, a vast moraine, or accumulation of unconsolidated glacial debris, rises to a mere 15 to 30 m (50 to 100 ft) below the surface. This feature has produced the finest fishing location of the North Sea.",
+    "title": "North Sea",
+    "url": "https://en.wikipedia.org/wiki/North_Sea"
+  },
+  {
+    "id": "north-sea-2",
+    "category": "geography",
+    "fact": "The Devil's Hole is a series of asymmetrical trenches in the North Sea that reach up to 230 meters deep.",
+    "source_sentence": "The Devil's Hole lies 320 kilometres (200 mi) east of Dundee, Scotland. The feature is a series of asymmetrical trenches between 20 and 30 kilometres (12 and 19 mi) long, one and two kilometres (0.6 and 1.2 mi) wide and up to 230 metres (750 ft) deep.",
+    "title": "North Sea",
+    "url": "https://en.wikipedia.org/wiki/North_Sea"
+  },
+  {
+    "id": "bellingshausen-sea-1",
+    "category": "geography",
+    "fact": "The Bellingshausen Sea contains the world's only known impact crater in a deep-ocean basin, formed when an asteroid struck its edge around 2.15 million years ago.",
+    "source_sentence": "The sea contains the only known impact in a deep-ocean basin in the world. This crater formed during the early Pleistocene Epoch around 2.15 million years ago when the Eltanin asteroid (about 1-4 km in diameter) impacted at the edge of the Bellingshausen sea.",
+    "title": "Bellingshausen Sea",
+    "url": "https://en.wikipedia.org/wiki/Bellingshausen_Sea"
+  },
+  {
+    "id": "beaufort-sea-1",
+    "category": "geography",
+    "fact": "The Beaufort Sea contains a wedge-shaped slice of water that is the subject of an unresolved border dispute between Canada and the United States.",
+    "source_sentence": "There is an unresolved dispute involving a wedge-shaped slice on the International Boundary in the Beaufort Sea, between the Canadian territory of Yukon and the U.S. state of Alaska.",
+    "title": "Beaufort Sea",
+    "url": "https://en.wikipedia.org/wiki/Beaufort_Sea"
+  },
+  {
+    "id": "celebes-sea-1",
+    "category": "geography",
+    "fact": "The Celebes Sea originated as a piece of an ancient ocean basin formed 42 million years ago far away from any landmass.",
+    "source_sentence": "The Celebes Sea is a piece of an ancient ocean basin that formed 42 million years ago in a locale removed from any landmass.",
+    "title": "Celebes Sea",
+    "url": "https://en.wikipedia.org/wiki/Celebes_Sea"
+  },
+  {
+    "id": "celebes-sea-2",
+    "category": "geography",
+    "fact": "The Celebes Sea harbors about 580 of the world's 793 species of reef-building corals in its warm, clear waters.",
+    "source_sentence": "The tropical setting and warm clear waters permit it to harbor about 580 of the world's 793 species of reef-building corals, which grow as some of the most bio-diverse coral reefs in the world, and an impressive array of marine life, including whales and dolphins, sea turtles, manta rays, eagle rays, barracuda, marlin and other reef and pelagic species.",
+    "title": "Celebes Sea",
+    "url": "https://en.wikipedia.org/wiki/Celebes_Sea"
+  },
+  {
+    "id": "banda-sea-1",
+    "category": "geography",
+    "fact": "The Banda Sea contains the Weber Deep, an exposed oceanic fault that is the world's deepest forearc basin at over 7.2 kilometers deep.",
+    "source_sentence": "The deepest point of the sea, Weber Deep, is an exposed oceanic fault and the world's deepest forearc basin, with depth more than 7.2 kilometres (4.5 miles).",
+    "title": "Banda Sea",
+    "url": "https://en.wikipedia.org/wiki/Banda_Sea"
+  },
+  {
+    "id": "red-sea-1",
+    "category": "geography",
+    "fact": "The Red Sea is the world's northernmost tropical sea.",
+    "source_sentence": "The Red Sea is the world's northernmost tropical sea and has been designated a Global 200 ecoregion.",
+    "title": "Red Sea",
+    "url": "https://en.wikipedia.org/wiki/Red_Sea"
+  },
+  {
+    "id": "red-sea-2",
+    "category": "geography",
+    "fact": "The Red Sea may get its name from an ancient convention of using colors to refer to cardinal directions, with red representing south.",
+    "source_sentence": "A theory favored by some modern scholars is that the name red refers to the direction south, just as the Black Sea's name may refer to the north. The basis of this theory is that some Pre-Indo-European languages used color words to refer to the cardinal directions.",
+    "title": "Red Sea",
+    "url": "https://en.wikipedia.org/wiki/Red_Sea"
+  },
+  {
+    "id": "black-sea-1",
+    "category": "geography",
+    "fact": "The Black Sea has a permanent layer of deep anoxic water that preserves ancient shipwrecks.",
+    "source_sentence": "This creates a significant and permanent layer of deep water that does not drain or mix and is therefore anoxic. This anoxic layer is responsible for the preservation of ancient shipwrecks which have been found in the Black Sea, which ultimately drains into the Atlantic Ocean, via the Turkish Straits and the Aegean Sea into the Mediterranean Sea, and from it to the Atlantic proper through the Strait of Gibraltar.",
+    "title": "Black Sea",
+    "url": "https://en.wikipedia.org/wiki/Black_Sea"
+  },
+  {
+    "id": "black-sea-2",
+    "category": "geography",
+    "fact": "The Black Sea undersea river is a current of highly saline water flowing along the seabed, making it the first of its kind ever discovered.",
+    "source_sentence": "The Black Sea undersea river is a current of particularly saline water flowing through the Bosporus Strait and along the seabed of the Black Sea, the first of its kind discovered.",
+    "title": "Black Sea",
+    "url": "https://en.wikipedia.org/wiki/Black_Sea"
+  },
+  {
+    "id": "gulf-of-aden-1",
+    "category": "geography",
+    "fact": "The Gulf of Aden is widening by about 15 millimeters per year due to tectonic activity along its central ridge.",
+    "source_sentence": "The Aden Ridge lies along the middle of the gulf, and tectonic activity at the ridge is causing the gulf to widen by about 15 mm (0.59 in) per year.",
+    "title": "Gulf of Aden",
+    "url": "https://en.wikipedia.org/wiki/Gulf_of_Aden"
+  },
+  {
+    "id": "yellow-sea-1",
+    "category": "geography",
+    "fact": "The Yellow Sea experiences extreme tidal variations that temporarily open a 2.9-kilometer-long land pass between Jindo and Modo islands.",
+    "source_sentence": "The tide-related sea level variations result in a land pass 2.9 km (1.8 mi) long and 10–40 meters (33–131 ft) wide opening for approximately an hour between Jindo and Modo islands. The event occurs about twice a year, at the beginning of May and in the middle of June.",
+    "title": "Yellow Sea",
+    "url": "https://en.wikipedia.org/wiki/Yellow_Sea"
+  },
+  {
+    "id": "baltic-sea-1",
+    "category": "geography",
+    "fact": "The Baltic Sea is the largest brackish water basin in the world.",
+    "source_sentence": "The Baltic Sea is an arm of the Atlantic Ocean that is enclosed by the countries of Denmark, Estonia, Finland, Germany, Latvia, Lithuania, Poland, Russia, and Sweden. ... It is the world's largest brackish water basin.",
+    "title": "Baltic Sea",
+    "url": "https://en.wikipedia.org/wiki/Baltic_Sea"
+  },
+  {
+    "id": "libyan-sea-1",
+    "category": "geography",
+    "fact": "The Libyan Sea received its name prior to the modern state of Libya, drawing from an ancient geographical term that encompassed much of North Africa.",
+    "source_sentence": "The term \"Libyan Sea\" predates the modern state of Libya and derives from the much broader ancient geographical name \"Libya\". In antiquity, \"Libya\" (Greek: Λιβύη, Libyē) encompassed much of North Africa west of the Nile River and referred to its lands and peoples, including groups such as the Libu and Meshwesh.",
+    "title": "Libyan Sea",
+    "url": "https://en.wikipedia.org/wiki/Libyan_Sea"
+  },
+  {
+    "id": "levantine-sea-1",
+    "category": "geography",
+    "fact": "The Levantine Sea contains the Herodotus Basin, which is believed to be the oldest known ocean crust in the world.",
+    "source_sentence": "To the west of the Levantine Deep Marine Basin is the Nile Delta Basin, followed by the Herodotus Basin, 130,000 km2 (50,000 sq mi) large and up to 3,200 m (10,500 ft) deep, which – at a possible age of 340 million years – is believed to be the oldest known ocean crust worldwide.",
+    "title": "Levantine Sea",
+    "url": "https://en.wikipedia.org/wiki/Levantine_Sea"
+  },
+  {
+    "id": "java-sea-1",
+    "category": "geography",
+    "fact": "The Java Sea has an almost uniformly flat bottom with drainage channels that indicate its seabed was once a dry land area.",
+    "source_sentence": "Its almost uniformly flat bottom, and the presence of drainage channels (traceable to the mouths of island rivers), indicate that the Sunda Shelf was once a stable, dry, low-relief land area (peneplain) above which were left standing a few monadnocks (granite hills that, due to their resistance to erosion, form the present islands).",
+    "title": "Java Sea",
+    "url": "https://en.wikipedia.org/wiki/Java_Sea"
+  },
+  {
+    "id": "gulf-of-thailand-1",
+    "category": "geography",
+    "fact": "The Gulf of Thailand contained no seawater during the Last Glacial Maximum because global sea levels dropped by about 120 meters.",
+    "source_sentence": "During the Last Glacial Maximum (26,000-20,000 years ago) the 3–4 km thick ice sheets in the Northern hemisphere lowered the global sea level by about 120 meters. ... The sea level was 125 meters lower so there was no seawater in the Gulf of Thailand which has a max depth of 85 meters.",
+    "title": "Gulf of Thailand",
+    "url": "https://en.wikipedia.org/wiki/Gulf_of_Thailand"
+  },
+  {
+    "id": "celtic-sea-1",
+    "category": "geography",
+    "fact": "E. W. L. Holt proposed the name for the Celtic Sea at a 1921 meeting of fisheries experts from Great Britain, France, and the Republic of Ireland.",
+    "source_sentence": "The Celtic Sea receives its name from the Celtic heritage of the bounding lands to the north and east. E. W. L. Holt proposed the name at a 1921 meeting of fisheries experts from Great Britain, France, and the Republic of Ireland in Dublin.",
+    "title": "Celtic Sea",
+    "url": "https://en.wikipedia.org/wiki/Celtic_Sea"
+  },
+  {
+    "id": "gulf-of-carpentaria-1",
+    "category": "geography",
+    "fact": "The Gulf of Carpentaria was dry land at the peak of the last ice age, when a large, shallow lake occupied its center.",
+    "source_sentence": "The Gulf and adjacent Sahul Shelf were dry land at the peak of the last ice age 18,000 years ago when global sea level was around 120 m (390 ft) below its present position. At that time a large, shallow lake occupied the centre of what is now the Gulf.",
+    "title": "Gulf of Carpentaria",
+    "url": "https://en.wikipedia.org/wiki/Gulf_of_Carpentaria"
+  },
+  {
+    "id": "gulf-of-carpentaria-2",
+    "category": "geography",
+    "fact": "Jan Carstenszoon visited the Gulf of Carpentaria in 1623 and named it in honor of Pieter de Carpentier, who was then the Governor-General of the Dutch East Indies.",
+    "source_sentence": "His fellow countryman, Jan Carstenszoon (or Carstensz), visited in 1623 and named the gulf in honour of Pieter de Carpentier, at that time the Governor-General of the Dutch East Indies.",
+    "title": "Gulf of Carpentaria",
+    "url": "https://en.wikipedia.org/wiki/Gulf_of_Carpentaria"
+  },
+  {
+    "id": "tyrrhenian-sea-1",
+    "category": "geography",
+    "fact": "The Tyrrhenian Sea was believed in Greek mythology to have cliffs above it that housed the four winds kept by Aeolus.",
+    "source_sentence": "In Greek mythology, it is believed that the cliffs above the Tyrrhenian Sea housed the four winds kept by Aeolus.",
+    "title": "Tyrrhenian Sea",
+    "url": "https://en.wikipedia.org/wiki/Tyrrhenian_Sea"
+  },
+  {
+    "id": "persian-gulf-1",
+    "category": "geography",
+    "fact": "King Darius ordered a canal dug from the Nile to the sea that begins in Persia so that ships could sail directly from Egypt to his homeland.",
+    "source_sentence": "An inscription and engraving of Darius the Great, dating to the fifth century BC states: King Darius says: ... I ordered to dig this (Canal of the Pharaohs) canal from the river that is called Nile (Pirâva) and flows in Egypt (Mudrâyâ), to the sea that begins in Persia (Pârsa). Therefore, when this canal had been dug as I had ordered, ships went from Egypt through this canal to Persia, as I had intended.",
+    "title": "Persian Gulf",
+    "url": "https://en.wikipedia.org/wiki/Persian_Gulf"
+  },
+  {
+    "id": "gulf-of-st-lawrence-1",
+    "category": "geography",
+    "fact": "Jacques Cartier named the shores of the St. Lawrence River 'The Country of Canadas', which ultimately led to the naming of Canada.",
+    "source_sentence": "The first documented voyage by a European in its waters was by the French explorer Jacques Cartier in 1534. Cartier named the shores of the St. Lawrence River \"The Country of Canadas\", after an indigenous word meaning \"village\" or \"settlement\", thus naming the world's second largest country.",
+    "title": "Gulf of St. Lawrence",
+    "url": "https://en.wikipedia.org/wiki/Gulf_of_St._Lawrence"
+  },
+  {
+    "id": "bay-of-biscay-1",
+    "category": "geography",
+    "fact": "Plaiaundi Ecological Park is a 24-hectare coastal wetland located where the Bidasoa River meets the Bay of Biscay.",
+    "source_sentence": "The Plaiaundi Ecological Park is a 24-hectare coastal wetland lying where the Bidasoa River meets the sea in the Bay of Biscay.",
+    "title": "Bay of Biscay",
+    "url": "https://en.wikipedia.org/wiki/Bay_of_Biscay"
+  },
+  {
+    "id": "gulf-of-anadyr-1",
+    "category": "geography",
+    "fact": "The Gulf of Anadyr is normally covered with ice for ten months of the year.",
+    "source_sentence": "The Gulf of Anadyr is covered with ice normally ten months a year.",
+    "title": "Gulf of Anadyr",
+    "url": "https://en.wikipedia.org/wiki/Gulf_of_Anadyr"
+  },
+  {
+    "id": "molucca-sea-1",
+    "category": "geography",
+    "fact": "The Molucca Sea sits over a microplate that is being subducted in two opposite directions, resulting in periodic earthquakes.",
+    "source_sentence": "The sea known for periodic earthquakes, stemming from the sea overlying a microplate, the Molucca Sea Plate, which is being subducted in two opposite directions: one in the direction of the Eurasian Plate to the west and the other in the direction of the Philippine Sea Plate to the east.",
+    "title": "Molucca Sea",
+    "url": "https://en.wikipedia.org/wiki/Molucca_Sea"
+  },
+  {
+    "id": "molucca-sea-2",
+    "category": "geography",
+    "fact": "The Portuguese, Dutch, British, and Spanish Empires fought one another for control of spice islands accessible only through the Molucca Sea.",
+    "source_sentence": "The Portuguese, Dutch, British, and Spanish Empires fought each other for control of the spice islands that can only be accessed through the Molucca Sea.",
+    "title": "Molucca Sea",
+    "url": "https://en.wikipedia.org/wiki/Molucca_Sea"
+  },
+  {
+    "id": "gulf-of-california-1",
+    "category": "geography",
+    "fact": "The Gulf of California contains over 900 islands and islets that were designated as a wildlife refuge and bird sanctuary in 1978.",
+    "source_sentence": "The gulf has more than 900 islets and islands which together total about 420 hectares. All of them as a whole were enacted as \"Area Reserve and Migratory Bird Refuge and Wildlife\" on August 2, 1978.",
+    "title": "Gulf of California",
+    "url": "https://en.wikipedia.org/wiki/Gulf_of_California"
+  },
+  {
+    "id": "kara-strait-1",
+    "category": "geography",
+    "fact": "The Kara Strait can stay ice-free for most of the winter during warm years when the Gulf Stream exerts a strong influence on it.",
+    "source_sentence": "Usually the strait is covered with ice for most of the year, but in warm years, with the strong influence of the warm Gulf Stream, it can be ice-free for most of the winter.",
+    "title": "Kara Strait",
+    "url": "https://en.wikipedia.org/wiki/Kara_Strait"
+  },
+  {
+    "id": "white-sea-1",
+    "category": "geography",
+    "fact": "The White Sea is one of four seas named after common color terms.",
+    "source_sentence": "The White Sea is one of the four seas named (not only in English) after common colour terms—the others being the Black, Red and Yellow seas.",
+    "title": "White Sea",
+    "url": "https://en.wikipedia.org/wiki/White_Sea"
+  },
+  {
+    "id": "queen-victoria-sea-1",
+    "category": "geography",
+    "fact": "Valentin Akkuratov claimed that a branch of the warm Gulf Stream reached as far north as the Queen Victoria Sea.",
+    "source_sentence": "Russian Arctic explorer Valentin Akkuratov claimed that a branch of the Gulf Stream reached as far north as the Queen Victoria Sea.",
+    "title": "Queen Victoria Sea",
+    "url": "https://en.wikipedia.org/wiki/Queen_Victoria_Sea"
+  },
+  {
+    "id": "lincoln-sea-1",
+    "category": "geography",
+    "fact": "The Lincoln Sea is covered year-round with sea ice up to 15 meters thick, making it the thickest ice in the Arctic Ocean.",
+    "source_sentence": "The Lincoln Sea (French: Mer de Lincoln; Danish: Lincolnhavet) is a body of water in the Arctic Ocean, stretching from Cape Columbia, Canada, in the west to Cape Morris Jesup, Greenland, in the east. ... It is covered with sea ice throughout the year, the thickest sea ice in the Arctic Ocean, which can be up to 15 m (49 ft) thick.",
+    "title": "Lincoln Sea",
+    "url": "https://en.wikipedia.org/wiki/Lincoln_Sea"
+  },
+  {
+    "id": "northwest-passage-1",
+    "category": "geography",
+    "fact": "Robert McClure discovered an ice-bound route through the Northwest Passage in 1850 by hauling sledges across the ice.",
+    "source_sentence": "An ice-bound northern route was discovered in 1850 by the Irish explorer Robert McClure, whose expedition completed the passage by hauling sledges.",
+    "title": "Northwest Passage",
+    "url": "https://en.wikipedia.org/wiki/Northwest_Passage"
+  },
+  {
+    "id": "prince-gustaf-adolf-sea-1",
+    "category": "geography",
+    "fact": "Otto Sverdrup named the Prince Gustaf Adolf Sea in 1898 after the Swedish prince who later became King Gustav VI Adolf.",
+    "source_sentence": "The Sea was named in 1898 by Otto Sverdrup after the Swedish prince (and later king) Gustav VI Adolf.",
+    "title": "Prince Gustaf Adolf Sea",
+    "url": "https://en.wikipedia.org/wiki/Prince_Gustaf_Adolf_Sea"
+  },
+  {
+    "id": "amundsen-gulf-1",
+    "category": "geography",
+    "fact": "Sockeye and pink salmon were first spotted in waters near the Amundsen Gulf between 1999 and 2001.",
+    "source_sentence": "Beluga whales, seals, Arctic char, cod, and even salmon use the waters of the gulf. Sockeye and pink salmon appeared for the first time in nearby waters between 1999 and 2001.",
+    "title": "Amundsen Gulf",
+    "url": "https://en.wikipedia.org/wiki/Amundsen_Gulf"
+  },
+  {
+    "id": "bay-of-greifswald-2",
+    "category": "geography",
+    "fact": "The Bay of Greifswald features a heavily indented coastline, effectively making it a bay of bays.",
+    "source_sentence": "The bay itself has a heavily indented coastline, making it a bay of bays.",
+    "title": "Bay of Greifswald",
+    "url": "https://en.wikipedia.org/wiki/Bay_of_Greifswald"
+  },
+  {
+    "id": "strelasund-1",
+    "category": "geography",
+    "fact": "The Strelasund was the site of two battles in 1362 and 1369 that pitted King Valdemar IV of Denmark against the Hanseatic fleet.",
+    "source_sentence": "The Strelasund has been the site of two battles. The first in 1362 and the second in 1369 both pitted Danish king Valdemar IV against the Hanseatic fleet.",
+    "title": "Strelasund",
+    "url": "https://en.wikipedia.org/wiki/Strelasund"
+  },
+  {
+    "id": "bay-of-l-beck-1",
+    "category": "geography",
+    "fact": "The Pötenitzer Wiek Lake gained historical attention because it allowed refugees to flee from East Germany into West Germany.",
+    "source_sentence": "The Pötenitzer Wiek Lake splits the states of Schleswig-Holstein and Mecklenburg-Vorpommern and got historical attention, as it gave East Germany refugees the possibility to flee from East Germany into West Germany.",
+    "title": "Bay of Lübeck",
+    "url": "https://en.wikipedia.org/wiki/Bay_of_Lübeck"
+  },
+  {
+    "id": "bay-of-kiel-1",
+    "category": "geography",
+    "fact": "Eckernförde Bay hosted the sailing competitions for the 1936 Summer Olympics, which were primarily held in Berlin.",
+    "source_sentence": "Eckernförde Bay is about 16 km long and turns at the mouth, with the south bank on approximately ten km of the Bay of Kiel. ... The bay itself hosted the sailing events for the 1936 Summer Olympics mainly held in Berlin.",
+    "title": "Bay of Kiel",
+    "url": "https://en.wikipedia.org/wiki/Bay_of_Kiel"
+  },
+  {
+    "id": "bay-of-kiel-2",
+    "category": "geography",
+    "fact": "The Schlei hosted the sailing events for the 1972 Summer Olympics, which were mostly based in Munich.",
+    "source_sentence": "The 42-km Schlei forms the border between the historical regions Angeln and Schwansen. This part of the bay hosted the sailing competitions for the 1972 Summer Olympics held in mainly held Munich, Bavaria.",
+    "title": "Bay of Kiel",
+    "url": "https://en.wikipedia.org/wiki/Bay_of_Kiel"
+  },
+  {
+    "id": "kalmar-strait-1",
+    "category": "geography",
+    "fact": "The Kalmar Strait was crossed by Mesolithic people on an ice bridge as glaciers receded from Öland.",
+    "source_sentence": "Moreover, Mesolithic people crossed the strait on an ice bridge in the early Holocene period as glaciers began to recede from Öland.",
+    "title": "Kalmar Strait",
+    "url": "https://en.wikipedia.org/wiki/Kalmar_Strait"
+  },
+  {
+    "id": "danish-straits-1",
+    "category": "geography",
+    "fact": "The Danish Straits feature five waterways named 'belt', which are the only ones in the world.",
+    "source_sentence": "Five straits are named 'belt' (Danish: bælt), the only ones in the world.",
+    "title": "Danish Straits",
+    "url": "https://en.wikipedia.org/wiki/Danish_Straits"
+  },
+  {
+    "id": "danish-straits-2",
+    "category": "geography",
+    "fact": "Hamburg and Copenhagen have been linked without using ferries since 1999.",
+    "source_sentence": "Most significantly, since 1999 the cities of Hamburg and Copenhagen have been linked without the use of ferries.",
+    "title": "Danish Straits",
+    "url": "https://en.wikipedia.org/wiki/Danish_Straits"
+  },
+  {
+    "id": "fehmarn-belt-1",
+    "category": "geography",
+    "fact": "Christof Wandratsch was the first person to swim across the Fehmarn Belt.",
+    "source_sentence": "It was initially swum across by Christof Wandratsch.",
+    "title": "Fehmarn Belt",
+    "url": "https://en.wikipedia.org/wiki/Fehmarn_Belt"
+  },
+  {
+    "id": "little-belt-2",
+    "category": "geography",
+    "fact": "Harbour porpoise hunting in the Little Belt faded as electric lighting replaced lamp oil made from whale oil.",
+    "source_sentence": "Porpoise oil, a type of whale oil, was in widespread use as a lamp oil until the spread of electric lighting undermined the porpoise hunting economy.",
+    "title": "Little Belt",
+    "url": "https://en.wikipedia.org/wiki/Little_Belt"
+  },
+  {
+    "id": "irish-sea-2",
+    "category": "geography",
+    "fact": "The Irish Sea was likely a long freshwater lake during the peak of the last ice age.",
+    "source_sentence": "At the height of the glaciation, the central part of the modern sea was probably a long freshwater lake.",
+    "title": "Irish Sea",
+    "url": "https://en.wikipedia.org/wiki/Irish_Sea"
+  },
+  {
+    "id": "iroise-sea-1",
+    "category": "geography",
+    "fact": "The Iroise Sea was designated as the first marine park in France in October 2007.",
+    "source_sentence": "It is also one of the richest areas for marine life and was designated as one of UNESCO's biosphere reserves in 1988 and as France's first marine park in October 2007.",
+    "title": "Iroise Sea",
+    "url": "https://en.wikipedia.org/wiki/Iroise_Sea"
+  },
+  {
+    "id": "iroise-sea-2",
+    "category": "geography",
+    "fact": "The Iroise Sea contains approximately 300 species of seaweed, making it the richest environment for seaweed in Europe.",
+    "source_sentence": "The sea is also recognized as the richest environment for seaweed in Europe, with some 300 species.",
+    "title": "Iroise Sea",
+    "url": "https://en.wikipedia.org/wiki/Iroise_Sea"
+  },
+  {
+    "id": "gulf-of-c-diz-1",
+    "category": "geography",
+    "fact": "The Gulf of Cádiz contains over forty mud volcanoes at depths between 200 and 4,000 meters.",
+    "source_sentence": "The accretionary wedge formed by subduction represents an extensive area which encompasses over forty mud volcanoes (a type of cold seep), at depths ranging from 200 to 4,000 m (660 to 13,120 ft) (confirmed by coring), and active methane seepage has been documented on several locations.",
+    "title": "Gulf of Cádiz",
+    "url": "https://en.wikipedia.org/wiki/Gulf_of_Cádiz"
+  },
+  {
+    "id": "alboran-sea-1",
+    "category": "geography",
+    "fact": "The Alboran Sea contains Cabliers Bank, which features the only growing cold-water coral reef known in the Mediterranean Sea.",
+    "source_sentence": "In 2023, the European Union, Morocco, and Algeria agreed to ban bottom fishing practices around Cabliers Bank, protecting the only cold-water coral reef known to be growing in the Mediterranean.",
+    "title": "Alboran Sea",
+    "url": "https://en.wikipedia.org/wiki/Alboran_Sea"
+  },
+  {
+    "id": "dardanelles-1",
+    "category": "geography",
+    "fact": "The Dardanelles took its ancient Greek name, Hellespont, from Helle, who drowned in it after falling off a flying golden ram.",
+    "source_sentence": "These names derived from that of Helle, daughter of King Athamas, who drowned here after falling from a flying golden ram in the mythology of the Golden Fleece.",
+    "title": "Dardanelles",
+    "url": "https://en.wikipedia.org/wiki/Dardanelles"
+  },
+  {
+    "id": "gulf-of-valencia-1",
+    "category": "geography",
+    "fact": "The Gulf of Valencia is bisected by the Prime Meridian.",
+    "source_sentence": "The Gulf of Valencia is bisected by the Prime Meridian.",
+    "title": "Gulf of Valencia",
+    "url": "https://en.wikipedia.org/wiki/Gulf_of_Valencia"
+  },
+  {
+    "id": "strait-of-bonifacio-1",
+    "category": "geography",
+    "fact": "The Strait of Bonifacio prohibited passage for French and Italian flag ships carrying dangerous goods following a 1993 tanker disaster.",
+    "source_sentence": "After a tanker disaster in 1993, the passage through the Strait of Bonifacio has been prohibited for French and Italian flag ships with dangerous goods.",
+    "title": "Strait of Bonifacio",
+    "url": "https://en.wikipedia.org/wiki/Strait_of_Bonifacio"
+  },
+  {
+    "id": "strait-of-messina-1",
+    "category": "geography",
+    "fact": "The Strait of Messina experiences strong currents that occasionally cause deep sea fish like Sloane's viperfish to be found stranded on its shore at sunrise.",
+    "source_sentence": "In its waters there is a strong presence of deep sea fish like the Sloane's viperfish which, due to the particular and peculiar currents of the strait, are occasionally found stranded on the shore at sunrise.",
+    "title": "Strait of Messina",
+    "url": "https://en.wikipedia.org/wiki/Strait_of_Messina"
+  },
+  {
+    "id": "strait-of-messina-2",
+    "category": "geography",
+    "fact": "Jaan Roose crossed the Strait of Messina on a slackline spanned between two Messina pylons, completing a distance of 3,600 meters.",
+    "source_sentence": "On 10 July 2024, Estonian athlete Jaan Roose crossed the Strait of Messina on a slackline spanned between the two Messina pylons. He surpassed the previous longest slackline walk of 2,710 meters and completed a distance of 3,600 meters.",
+    "title": "Strait of Messina",
+    "url": "https://en.wikipedia.org/wiki/Strait_of_Messina"
+  },
+  {
+    "id": "bay-of-kotor-2",
+    "category": "geography",
+    "fact": "Dušan the Mighty was notorious for his aggressive law enforcement, which made the Bay of Kotor a particularly safe place for doing business during the 14th century.",
+    "source_sentence": "The area flourished during the 14th century under the rule of Emperor of the Serbs Dušan the Mighty who, notorious for his aggressive law enforcement, made the Bay of Kotor a particularly safe place for doing business.",
+    "title": "Bay of Kotor",
+    "url": "https://en.wikipedia.org/wiki/Bay_of_Kotor"
+  },
+  {
+    "id": "kvarner-gulf-1",
+    "category": "geography",
+    "fact": "The Kvarner Gulf has a depth of more than 100 meters, allowing the city of Rijeka to have a sea port that can accommodate Capesize ships.",
+    "source_sentence": "The bay is notable for its depth (more than 100 meters), which allows for the city of Rijeka at its northernmost point to have a sea port that can accommodate Capesize ships.",
+    "title": "Kvarner Gulf",
+    "url": "https://en.wikipedia.org/wiki/Kvarner_Gulf"
+  },
+  {
+    "id": "gulf-of-drin-1",
+    "category": "geography",
+    "fact": "The Gulf of Drin serves as an important nesting and foraging ground for endangered green sea turtles and loggerhead sea turtles.",
+    "source_sentence": "The gulf is one of the most important places in the Adriatic Sea for sea turtles. Its beaches are nesting and foraging grounds for 2 important and endangered species of sea turtles including the green sea and loggerhead sea turtle.",
+    "title": "Gulf of Drin",
+    "url": "https://en.wikipedia.org/wiki/Gulf_of_Drin"
+  },
+  {
+    "id": "gulf-of-venice-1",
+    "category": "geography",
+    "fact": "The Republic of Venice held such great importance during the High Middle Ages, Renaissance, and Early Modern era that its name was given to the entire Adriatic Sea.",
+    "source_sentence": "The importance of the Republic of Venice during the High Middle Ages, Renaissance, and Early Modern Italy gave the name of the Gulf of Venice to the entire Adriatic Sea.",
+    "title": "Gulf of Venice",
+    "url": "https://en.wikipedia.org/wiki/Gulf_of_Venice"
+  },
+  {
+    "id": "gulf-of-trieste-1",
+    "category": "geography",
+    "fact": "The Gulf of Trieste contains the entirety of Slovenia's coastline.",
+    "source_sentence": "The entirety of Slovenia's coastline is part of the Gulf of Trieste.",
+    "title": "Gulf of Trieste",
+    "url": "https://en.wikipedia.org/wiki/Gulf_of_Trieste"
+  },
+  {
+    "id": "venetian-lagoon-1",
+    "category": "geography",
+    "fact": "The Venetian Lagoon gave security in the fifth and sixth centuries to Romanised people who were fleeing invaders like the Huns and the Lombards.",
+    "source_sentence": "In the fifth and sixth centuries, the Lagoon gave security to Romanised people fleeing invaders (mostly the Huns and the Lombards).",
+    "title": "Venetian Lagoon",
+    "url": "https://en.wikipedia.org/wiki/Venetian_Lagoon"
+  },
+  {
+    "id": "gulf-of-taranto-1",
+    "category": "geography",
+    "fact": "The Gulf of Taranto is claimed entirely by Italy as national waters closed to international traffic, a stance that is not recognized by countries such as the United States and the United Kingdom.",
+    "source_sentence": "Italy claims the whole gulf as national waters, thus closed to international traffic. This position, which is similar to that of Libya on the Gulf of Sidra, is not recognized by some other countries, such as the United States and the United Kingdom.",
+    "title": "Gulf of Taranto",
+    "url": "https://en.wikipedia.org/wiki/Gulf_of_Taranto"
+  },
+  {
+    "id": "ambracian-gulf-1",
+    "category": "geography",
+    "fact": "The Ambracian Gulf was the site of the Battle of Actium, where the forces of Augustus defeated those of Mark Antony and Cleopatra.",
+    "source_sentence": "The Ambracian Gulf was the site of the Battle of Actium, in which Augustus' forces defeated those of Mark Antony and Cleopatra.",
+    "title": "Ambracian Gulf",
+    "url": "https://en.wikipedia.org/wiki/Ambracian_Gulf"
+  },
+  {
+    "id": "gulf-of-patras-1",
+    "category": "geography",
+    "fact": "The Gulf of Patras was the site of the Battle of Lepanto in 1571, which was one of the largest naval battles ever fought.",
+    "source_sentence": "A number of major naval battles took place in the Gulf of Patras: the Battle of Patras in 1772, and the Battle of Lepanto in 1571, one of the largest naval battles ever fought.",
+    "title": "Gulf of Patras",
+    "url": "https://en.wikipedia.org/wiki/Gulf_of_Patras"
+  },
+  {
+    "id": "gulf-of-corinth-1",
+    "category": "geography",
+    "fact": "The Gulf of Corinth expands by 10 millimeters per year due to the westward movement of the Anatolian Plate.",
+    "source_sentence": "The gulf was created by the expansion of a tectonic rift due to the westward movement of the Anatolian Plate, and is expanding by 10 mm (0.39 in) per year.",
+    "title": "Gulf of Corinth",
+    "url": "https://en.wikipedia.org/wiki/Gulf_of_Corinth"
+  },
+  {
+    "id": "gulf-of-kyparissia-1",
+    "category": "geography",
+    "fact": "The Gulf of Kyparissia serves as one of the main breeding grounds for the endangered loggerhead sea turtle along its 45 kilometers of continuous sandy beach.",
+    "source_sentence": "Its southern part is also one of the main breeding grounds of the endangered loggerhead sea turtle, with 45 kilometers of continuous sandy beach.",
+    "title": "Gulf of Kyparissia",
+    "url": "https://en.wikipedia.org/wiki/Gulf_of_Kyparissia"
+  },
+  {
+    "id": "laconian-gulf-1",
+    "category": "geography",
+    "fact": "The Laconian Gulf gained notoriety after the 2022 Russian invasion of Ukraine because Russia used it regularly to conduct ship-to-ship oil transfers by its Ghost Fleet.",
+    "source_sentence": "The Laconian Gulf gained notoriety in the early years after the 2022 Russian invasion of Ukraine because Russia used it regularly to conduct ship-to-ship (STS) transfers of oil by its Ghost Fleet.",
+    "title": "Laconian Gulf",
+    "url": "https://en.wikipedia.org/wiki/Laconian_Gulf"
+  },
+  {
+    "id": "myrtoan-sea-1",
+    "category": "geography",
+    "fact": "The Myrtoan Sea is said to have been named after the mythical hero Myrtilus, who was thrown into it by an enraged Pelops.",
+    "source_sentence": "It is said to have been named after the mythical hero Myrtilus, who was thrown into this sea by an enraged Pelops.",
+    "title": "Myrtoan Sea",
+    "url": "https://en.wikipedia.org/wiki/Myrtoan_Sea"
+  },
+  {
+    "id": "argolic-gulf-1",
+    "category": "geography",
+    "fact": "The Argolic Gulf contains the small island of Bourtzi, which features a Venetian fortress that protects the port of Nafplio.",
+    "source_sentence": "The main islands in the gulf are Psili, Plateia and Bourtzi, a small island with a Venetian fortress that protects the port of Nafplio.",
+    "title": "Argolic Gulf",
+    "url": "https://en.wikipedia.org/wiki/Argolic_Gulf"
+  },
+  {
+    "id": "saronic-gulf-1",
+    "category": "geography",
+    "fact": "The Saronic Gulf was the site of the Battle of Salamis in 480 BCE, where an Athenian-led Greek fleet defeated the much larger Persian forces of Xerxes I.",
+    "source_sentence": "The Battle of Salamis, fought in 480 BCE in the Saronic Gulf near modern-day Piraeus, was a major naval engagement in which the Athenian-led Greek fleet defeated the much larger Persian forces of Xerxes I.",
+    "title": "Saronic Gulf",
+    "url": "https://en.wikipedia.org/wiki/Saronic_Gulf"
+  },
+  {
+    "id": "malian-gulf-1",
+    "category": "geography",
+    "fact": "The Malian Gulf was struck by a tsunami in the summer of 426 BC between the northwest tip of Euboea and Lamia.",
+    "source_sentence": "In the summer of 426 BC, a tsunami hit the gulf between the northwest tip of Euboea and Lamia.",
+    "title": "Malian Gulf",
+    "url": "https://en.wikipedia.org/wiki/Malian_Gulf"
+  },
+  {
+    "id": "pagasetic-gulf-1",
+    "category": "geography",
+    "fact": "The Pagasetic Gulf is named after its historic port of Pagasae, where mythology says Jason built his ship the Argo.",
+    "source_sentence": "The gulf is named after its historic major port, Pagasae, from which mythology says that Jason built his ship the Argo and from which he sailed on his adventurous voyage.",
+    "title": "Pagasetic Gulf",
+    "url": "https://en.wikipedia.org/wiki/Pagasetic_Gulf"
+  },
+  {
+    "id": "thermaic-gulf-1",
+    "category": "geography",
+    "fact": "The Thermaic Gulf was significantly larger in classical times, but extensive silting has left many ancient seaside cities like Pella several kilometers inland.",
+    "source_sentence": "The Thermaic Gulf was significantly larger in classical times, with many ancient seaside cities (e.g. Pella) are now found several kilometers inland. The extensive silting mainly affects the northern and western parts of the gulf, which receive the bulk of alluvial outflow.",
+    "title": "Thermaic Gulf",
+    "url": "https://en.wikipedia.org/wiki/Thermaic_Gulf"
+  },
+  {
+    "id": "thracian-sea-1",
+    "category": "geography",
+    "fact": "The Thracian Sea provides a habitat in its northern part for the endangered Black Sea harbor porpoise.",
+    "source_sentence": "The northern part of the Thracian Sea is a habitat for the endangered Black Sea harbor porpoise (Phocoena phocoena relicta).",
+    "title": "Thracian Sea",
+    "url": "https://en.wikipedia.org/wiki/Thracian_Sea"
+  },
+  {
+    "id": "gulf-of-saros-1",
+    "category": "geography",
+    "fact": "The Gulf of Saros was the site of a 1992 military incident in which the Turkish destroyer Muavenet was hit by two missiles fired by an American aircraft carrier.",
+    "source_sentence": "In the fall of 1992, the Turkish destroyer Muavenet was hit by two Sea Sparrow missiles fired by the U.S. aircraft carrier USS Saratoga during the NATO exercise \"Display Determination\" held in the bay.",
+    "title": "Gulf of Saros",
+    "url": "https://en.wikipedia.org/wiki/Gulf_of_Saros"
+  },
+  {
+    "id": "toronean-gulf-1",
+    "category": "geography",
+    "fact": "The Toronean Gulf contains the harbour of Torone, which was historically known as the deaf harbour due to its quietness and calmness.",
+    "source_sentence": "The harbour of Torone, the only city on the gulf, was known as the \"deaf\" harbour due to the gulf's quietness and calmness.",
+    "title": "Toronean Gulf",
+    "url": "https://en.wikipedia.org/wiki/Toronean_Gulf"
+  },
+  {
+    "id": "edremit-gulf-1",
+    "category": "geography",
+    "fact": "The Edremit Gulf is famous for its production of European sprat, olives, and olive oil.",
+    "source_sentence": "The gulf is famous for European sprat, olive and olive oil production.",
+    "title": "Edremit Gulf",
+    "url": "https://en.wikipedia.org/wiki/Edremit_Gulf"
+  },
+  {
+    "id": "gulf-of-i-zmir-1",
+    "category": "geography",
+    "fact": "The Gulf of İzmir contains the wrecks of two ships off Sancakburnu Castle that crashed into each other in 1957.",
+    "source_sentence": "At a depth of 16.4 meters off the Sancakburnu Castle, there are wrecks of two ships, one of which is 118 meters and the other is 86 meters long, which crashed into each other in 1957.",
+    "title": "Gulf of İzmir",
+    "url": "https://en.wikipedia.org/wiki/Gulf_of_İzmir"
+  },
+  {
+    "id": "aegean-sea-1",
+    "category": "geography",
+    "fact": "Aegeus is said to have drowned himself in the Aegean Sea after he mistakenly believed that his son Theseus had died fighting the Minotaur.",
+    "source_sentence": "Aegeus, the father of Theseus, who is said to have drowned himself in the sea. According to the story, Aegeus instructed Theseus to raise white sails if he succeeded in killing the Minotaur, when Theseus forgot to do so, Aegeus believed his son had died and leapt into the sea.",
+    "title": "Aegean Sea",
+    "url": "https://en.wikipedia.org/wiki/Aegean_Sea"
+  },
+  {
+    "id": "gulf-of-g-kova-1",
+    "category": "geography",
+    "fact": "The Gulf of Gökova includes Sedir Island, an ancient site known as Cedrae that was prized by visitors for its beach.",
+    "source_sentence": "Across Ceramus (Gereme) (in the modern township of Ören), at a short distance from the gulf's southern shore and not far from its outlying waters, was another historical site of note, called Cedrae in ancient times. Cedrae was located in Sedir Island, which was prized by visitors for its beach and of which some remains still exist.",
+    "title": "Gulf of Gökova",
+    "url": "https://en.wikipedia.org/wiki/Gulf_of_Gökova"
+  },
+  {
+    "id": "sea-of-crete-1",
+    "category": "geography",
+    "fact": "The Sea of Crete reaches a maximum depth of near 3,293 meters just off the coastline of northeastern Crete.",
+    "source_sentence": "Just off the coastline of Northeastern Crete, the sea reaches a maximum depth of near 3,293 m (10,000 ft).",
+    "title": "Sea of Crete",
+    "url": "https://en.wikipedia.org/wiki/Sea_of_Crete"
+  },
+  {
+    "id": "gulf-of-chania-1",
+    "category": "geography",
+    "fact": "The Gulf of Chania was commanded in prehistory by the city of Kydonia, which later fended off an attack by Rome in a naval battle in 74 BC.",
+    "source_sentence": "In prehistory the powerful city of Kydonia commanded the Gulf of Chania and was a center of early Cretan art and culture in western Crete. By 74 BC the city-state of Kydonia fended off an attack by Rome in a naval battle in the Gulf of Chania.",
+    "title": "Gulf of Chania",
+    "url": "https://en.wikipedia.org/wiki/Gulf_of_Chania"
+  },
+  {
+    "id": "mirabello-bay-1",
+    "category": "geography",
+    "fact": "Mirabello Bay was the site of a 1936 incident where an Imperial Airways flying boat sank after a heavy landing caused by a strong downdraft.",
+    "source_sentence": "On 22 August 1936, a Short S.17 Kent of Imperial Airways, Scipio (G-ABFA), sank after a heavy landing in the bay with a strong downdraft.",
+    "title": "Mirabello Bay",
+    "url": "https://en.wikipedia.org/wiki/Mirabello_Bay"
+  },
+  {
+    "id": "sea-of-marmara-1",
+    "category": "geography",
+    "fact": "The Sea of Marmara is considered the smallest sea in the world.",
+    "source_sentence": "It has an area of 11,350 km2 (4,380 sq mi), and its dimensions are roughly 280 km × 80 km (174 mi × 50 mi), considered as the smallest sea in the world.",
+    "title": "Sea of Marmara",
+    "url": "https://en.wikipedia.org/wiki/Sea_of_Marmara"
+  },
+  {
+    "id": "gulf-of-i-zmit-1",
+    "category": "geography",
+    "fact": "The Osman Gazi Bridge over the Gulf of İzmit has pylons that rest on concrete bases over gravel beds to enable them to slide during earthquakes.",
+    "source_sentence": "Because it is in one of the most earthquake-prone regions on Earth, its pylons rest on a concrete base that is over a bed of gravel, which enable them to slide to a certain extent.",
+    "title": "Gulf of İzmit",
+    "url": "https://en.wikipedia.org/wiki/Gulf_of_İzmit"
+  },
+  {
+    "id": "gulf-of-antalya-1",
+    "category": "geography",
+    "fact": "King Attalus II Philadelphus of Pergamon founded the ancient city of Attalia on the Gulf of Antalya to secure his southern border and establish a naval base.",
+    "source_sentence": "Attalus II Philadelphus (220–138 BC), the king of Pergamon, founded the ancient city of Attalia (modern-day Antalya, which is situated on the northern coast of the gulf) to secure his southern border and establish a naval base. Thus the city, the province and the gulf are all named after him.",
+    "title": "Gulf of Antalya",
+    "url": "https://en.wikipedia.org/wiki/Gulf_of_Antalya"
+  },
+  {
+    "id": "gulf-of-alexandretta-1",
+    "category": "geography",
+    "fact": "The Gulf of Alexandretta forms the easternmost bay or inlet of the Mediterranean Sea.",
+    "source_sentence": "The Gulf of Alexandretta forms the easternmost bay or inlet of the Mediterranean Sea.",
+    "title": "Gulf of Alexandretta",
+    "url": "https://en.wikipedia.org/wiki/Gulf_of_Alexandretta"
+  },
+  {
+    "id": "gulf-of-alexandretta-2",
+    "category": "geography",
+    "fact": "The Gulf of Alexandretta was known as the Armenian Gulf between the 9th and 12th centuries due to Armenian presence and eventual statehood in Cilicia.",
+    "source_sentence": "Between the 9th and 12th centuries, the gulf was known as the Armenian Gulf or the Armenian Bay (Armenian: Հայկական ծոց) due to the Armenian presence and eventually statehood in Cilicia.",
+    "title": "Gulf of Alexandretta",
+    "url": "https://en.wikipedia.org/wiki/Gulf_of_Alexandretta"
+  },
+  {
+    "id": "gulf-of-sidra-1",
+    "category": "geography",
+    "fact": "The Gulf of Sidra has been a major center for tuna fishing in the Mediterranean for centuries.",
+    "source_sentence": "The Gulf of Sidra or Sirte has been a major center for tuna fishing in the Mediterranean for centuries.",
+    "title": "Gulf of Sidra",
+    "url": "https://en.wikipedia.org/wiki/Gulf_of_Sidra"
+  },
+  {
+    "id": "gulf-of-gab-s-1",
+    "category": "geography",
+    "fact": "The Gulf of Gabès is underlain by minerals and evaporites deposited during the Permian and Triassic periods that now form salt domes and diapirs.",
+    "source_sentence": "During the Permian Period and Triassic Period, carbonate minerals and evaporites were deposited in the Gulf of Gabes which now form salt domes and diapirs.",
+    "title": "Gulf of Gabès",
+    "url": "https://en.wikipedia.org/wiki/Gulf_of_Gabès"
+  },
+  {
+    "id": "strait-of-sicily-1",
+    "category": "geography",
+    "fact": "The Strait of Sicily earned the title of Crossroads of the Mediterranean due to its historical importance and strategic location at the exact center of the sea.",
+    "source_sentence": "Due to its historical importance and strategic location at the exact center of the sea, the strait earned its title as the Crossroads of the Mediterranean.",
+    "title": "Strait of Sicily",
+    "url": "https://en.wikipedia.org/wiki/Strait_of_Sicily"
+  },
+  {
+    "id": "strait-of-sicily-2",
+    "category": "geography",
+    "fact": "The Strait of Sicily features an unusual water flow where its deep currents move from east to west while the current nearer the surface travels from west to east.",
+    "source_sentence": "The Strait of Sicily (also known as Sicilian Strait, Sicilian Channel, Channel of Sicily, Sicilian Narrows, Strait of Tunis, and Pantelleria Channel; Italian: Canale di Sicilia or the Stretto di Sicilia; Sicilian: Canali di Sicilia or Strittu di Sicilia, Arabic: مضيق صقلية Maḍīq Ṣiqillīyah or مضيق الوطن القبلي Maḍīq al-Waṭan al-Qiblī) is the strait between Sicily and Tunisia. ... Deep currents in the strait flow from east to west, and the current nearer the surface travels from west to east.",
+    "title": "Strait of Sicily",
+    "url": "https://en.wikipedia.org/wiki/Strait_of_Sicily"
+  },
+  {
+    "id": "gulf-of-tunis-1",
+    "category": "geography",
+    "fact": "The Gulf of Tunis had the famous city of Carthage built on its shores.",
+    "source_sentence": "The Gulf of Tunis (Tunisian Arabic: خليج تونس) is a large Mediterranean bay in north-eastern Tunisia, extending for 39 miles (63 km) from Cape Farina in the west to Cape Bon in the east. ... The famous city of Carthage was built on the gulf shores.",
+    "title": "Gulf of Tunis",
+    "url": "https://en.wikipedia.org/wiki/Gulf_of_Tunis"
+  },
+  {
+    "id": "inland-sea-gozo-1",
+    "category": "geography",
+    "fact": "The Inland Sea on the island of Gozo was reportedly described by Jacques Cousteau as being among his top ten dives.",
+    "source_sentence": "The Inland Sea, sometimes called Il-Qawra in Maltese and also known as Dwejra, is a lagoon of seawater on the island of Gozo linked to the Mediterranean Sea through an opening formed by a narrow natural arch. ... It is reported that Jacques Cousteau said the Inland Sea was among his top ten dives.",
+    "title": "Inland Sea, Gozo",
+    "url": "https://en.wikipedia.org/wiki/Inland_Sea,_Gozo"
+  },
+  {
+    "id": "sea-of-sardinia-1",
+    "category": "geography",
+    "fact": "The Sea of Sardinia is not recognized by the International Hydrographic Organization, which classifies the area simply as generic Mediterranean Sea in the Western Basin.",
+    "source_sentence": "The International Hydrographic Organization defines the area as generic Mediterranean Sea, in the Western Basin. It does not recognize the label 'Sea of Sardinia'.",
+    "title": "Sea of Sardinia",
+    "url": "https://en.wikipedia.org/wiki/Sea_of_Sardinia"
+  },
+  {
+    "id": "gulf-of-asinara-1",
+    "category": "geography",
+    "fact": "The Gulf of Asinara forms the northern end of a long geological depression extending the entire island of Sardinia south to the Gulf of Cagliari.",
+    "source_sentence": "Geologically, the Gulf of Asinara is the northern end of a long depression extending the entire island of Sardinia south to the Gulf of Cagliari.",
+    "title": "Gulf of Asinara",
+    "url": "https://en.wikipedia.org/wiki/Gulf_of_Asinara"
+  },
+  {
+    "id": "gulf-of-burgas-1",
+    "category": "geography",
+    "fact": "The Gulf of Burgas forms the westernmost point of the Black Sea.",
+    "source_sentence": "Gulf of Burgas or Burgas Bay (Bulgarian: Бургаски залив, Burgaski zaliv) between the coastline and the straight line joining Cape Emine and Cape Maslen nos is the largest bay of the Bulgarian Black Sea Coast and one of the largest in the Black Sea. ... The Burgas Bay is the Black Sea's westernmost point.",
+    "title": "Gulf of Burgas",
+    "url": "https://en.wikipedia.org/wiki/Gulf_of_Burgas"
+  },
+  {
+    "id": "karkinit-bay-1",
+    "category": "geography",
+    "fact": "Karkinit Bay was named after the early Greek settlement of Kerkinitis on the Crimean coast.",
+    "source_sentence": "Karkinit, Karkinitski, Carcinites, or Karkinitsky Bay (Ukrainian: Каркінітська затока, Karkinits'ka zatoka; Russian: Каркинитский залив, Karkinitskiy zaliv, Crimean Tatar: Karkinit körfezi) is a bay of the Black Sea that separates the northwestern Crimean Peninsula from the mainland Ukraine. It was named after the early Greek settlement of Kerkinitis (Κερκινίτης) on the Crimean coast in place of modern Yevpatoria.",
+    "title": "Karkinit Bay",
+    "url": "https://en.wikipedia.org/wiki/Karkinit_Bay"
+  },
+  {
+    "id": "kalamita-bay-1",
+    "category": "geography",
+    "fact": "Kalamita Bay has an arm called Yevpatoria Bay that forms a 24-kilometer arch approximately following a geological fault.",
+    "source_sentence": "For a 24 km arch east from Cape Karantinny approximately following a geological fault, Yevpatoria Bay forms an arm of Kalamita Bay with a change of current direction from the main bay.",
+    "title": "Kalamita Bay",
+    "url": "https://en.wikipedia.org/wiki/Kalamita_Bay"
+  },
+  {
+    "id": "sea-of-azov-1",
+    "category": "geography",
+    "fact": "The Sea of Azov is the shallowest sea in the world, with a depth ranging between 0.9 and 14 meters.",
+    "source_sentence": "The Sea of Azov is the shallowest sea in the world, with the depth varying between 0.9 and 14 metres (3 and 46 ft).",
+    "title": "Sea of Azov",
+    "url": "https://en.wikipedia.org/wiki/Sea_of_Azov"
+  },
+  {
+    "id": "syvash-1",
+    "category": "geography",
+    "fact": "The Syvash can appear red in color due to the presence of a salt-tolerant micro-alga.",
+    "source_sentence": "The Syvash may appear red in color due to the salt-tolerant micro-alga Dunaliella salina.",
+    "title": "Syvash",
+    "url": "https://en.wikipedia.org/wiki/Syvash"
+  },
+  {
+    "id": "taganrog-bay-1",
+    "category": "geography",
+    "fact": "Taganrog Bay has an uneven salt concentration, with its shallower eastern section being mostly desalinized by the Don River while its western end remains completely salt water.",
+    "source_sentence": "Taganrog Bay (Russian: Таганрогский залив; Ukrainian: Таганрозька затока) is the northeastern arm of the Sea of Azov. ... The concentration of salt water in the Gulf is uneven. The water in the eastern and shallower part of the bay, which receives water from the Don River, is mostly desalinized. The western end of the bay is completely salt water.",
+    "title": "Taganrog Bay",
+    "url": "https://en.wikipedia.org/wiki/Taganrog_Bay"
+  },
+  {
+    "id": "bay-of-arguin-1",
+    "category": "geography",
+    "fact": "The Bay of Arguin is known as the location where the French frigate Méduse was shipwrecked in 1816.",
+    "source_sentence": "The Bay of Arguin (French: Baie d'Arguin; Portuguese: Baía de Arguim) is a bay on the Atlantic shore of Mauritania and the former mouth of the Tamanrasset River, now a Paleo-river. ... The area is also known as the place where the French frigate Méduse was famously wrecked in 1816.",
+    "title": "Bay of Arguin",
+    "url": "https://en.wikipedia.org/wiki/Bay_of_Arguin"
+  },
+  {
+    "id": "dakhlet-nouadhibou-1",
+    "category": "geography",
+    "fact": "Dakhlet Nouadhibou contains one of the world's largest ship graveyards, serving as the final resting place of over 300 vessels.",
+    "source_sentence": "Dakhlet Nouadhibou is a bay on the Atlantic shore of Mauritania. ... The Bay of Nouadhibou is the final resting place of over 300 ships and one of the world's largest ship graveyards.",
+    "title": "Dakhlet Nouadhibou",
+    "url": "https://en.wikipedia.org/wiki/Dakhlet_Nouadhibou"
+  },
+  {
+    "id": "yawri-bay-1",
+    "category": "geography",
+    "fact": "Yawri Bay has been designated an Important Bird Area because it supports significant populations of species such as flamingos, pelicans, and Timneh parrots.",
+    "source_sentence": "Yawri Bay is a bay on the coast of Sierra Leone on the Atlantic Ocean. ... The site has been designated an Important Bird Area (IBA) by BirdLife International because it supports significant populations of lesser flamingos, western reef egrets, pink-backed and great white pelicans, Eurasian oystercatchers, pied avocets, Eurasian curlews, bar-tailed and black-tailed godwits, red knots, curlew sandpipers, little terns and Timneh parrots.",
+    "title": "Yawri Bay",
+    "url": "https://en.wikipedia.org/wiki/Yawri_Bay"
+  },
+  {
+    "id": "bight-of-benin-1",
+    "category": "geography",
+    "fact": "The Bight of Benin was the inspiration for the naming of the Republic of Benin, which had formerly been known as Dahomey.",
+    "source_sentence": "The Bight of Benin was named for the Kingdom of Benin in modern-day Nigeria. (The Republic of Benin, formerly Dahomey, took its name from the bight, not the other way around.)",
+    "title": "Bight of Benin",
+    "url": "https://en.wikipedia.org/wiki/Bight_of_Benin"
+  },
+  {
+    "id": "bight-of-biafra-1",
+    "category": "geography",
+    "fact": "The Bight of Biafra has occasionally been referred to as the Bight of Africa because the western coastline of the continent prominently changes from a north-south to an east-west orientation at this location.",
+    "source_sentence": "The Bight of Biafra, also known as the Bight of Bonny, is a bight off the west-central African coast, in the easternmost part of the Gulf of Guinea. It has also occasionally been referred to as the Bight of Africa because it is at this point where the direction of the Western coastline of the African continent most prominently changes from a north-south orientation to an east-west orientation.",
+    "title": "Bight of Biafra",
+    "url": "https://en.wikipedia.org/wiki/Bight_of_Biafra"
+  },
+  {
+    "id": "corisco-1",
+    "category": "geography",
+    "fact": "Corisco was named after the Portuguese word for lightning by sailors who experienced gales around the island.",
+    "source_sentence": "Corisco, whose name derives from the Portuguese word for lightning, has an area of 14 km2 (5 sq mi), and its highest point is 35 m (115 ft) above sea level. ... When Portuguese sailors arrived in the Mino Estuary in 1471, they noted that the islands in the area were mainly unpopulated. They named Corisco after 'lightning', due to the gales they experienced around the island.",
+    "title": "Corisco",
+    "url": "https://en.wikipedia.org/wiki/Corisco"
+  },
+  {
+    "id": "luanda-bay-1",
+    "category": "geography",
+    "fact": "Luanda Bay was divided into northern and southern sections in the first half of the 20th century when an avenue was constructed across its natural channel, creating a new body of water named Samba bay.",
+    "source_sentence": "Luanda Bay was an immense bay that extended from cape of the Lagostas (Cacuaco Cove) to Corimba cape, close to the Vala do Samba River, isolated in the Atlantic Ocean by another major geographical accident, the island of Luanda. This geographical configuration lasted until the first half of the 20th century, when the natural channel that formed the great bay of Luanda was earthworks for the construction of a passage on Avenida 4 de Fevereiro (English: 4 February Avenue). Thus, an avenue separated the northern portion from the southern portion of the Luanda bay, forming a new geographical accident, which received the name of Samba bay, but with characteristics similar to an estuary.",
+    "title": "Luanda Bay",
+    "url": "https://en.wikipedia.org/wiki/Luanda_Bay"
+  },
+  {
+    "id": "walvis-bay-1",
+    "category": "geography",
+    "fact": "Walvis Bay was named 'O Golfo de Santa Maria da Conceição' by Bartolomeu Dias when he anchored his flagship there in 1487.",
+    "source_sentence": "There followed Bartolomeu Dias, who anchored his flagship São Cristóvão in what is now Walvis Bay on 8 December 1487, on his expedition to discover a sea route to the East via the Cape of Good Hope. He named the bay \"O Golfo de Santa Maria da Conceição\".",
+    "title": "Walvis Bay",
+    "url": "https://en.wikipedia.org/wiki/Walvis_Bay"
+  },
+  {
+    "id": "walvis-bay-2",
+    "category": "geography",
+    "fact": "Walvis Bay draws large numbers of southern right whales because its waters are rich in plankton and marine life.",
+    "source_sentence": "Walvis Bay (Afrikaans: Walvisbaai; German: Walfischbucht or Walfischbai) is a city in Namibia and the name of the bay on which it lies. ... Being rich in plankton and marine life, these waters also draw large numbers of southern right whales, attracting whalers and fishing vessels.",
+    "title": "Walvis Bay",
+    "url": "https://en.wikipedia.org/wiki/Walvis_Bay"
+  },
+  {
+    "id": "saldanha-bay-1",
+    "category": "geography",
+    "fact": "Saldanha Bay is cited in the first edition of John Locke's Two Treatises of Government as an example of the state of nature.",
+    "source_sentence": "Saldanha Bay (Afrikaans: Saldanhabaai) is a natural harbour on the south-western coast of South Africa. ... The place is mentioned in the first edition of John Locke's Two Treatises of Government as an example of the state of nature.",
+    "title": "Saldanha Bay",
+    "url": "https://en.wikipedia.org/wiki/Saldanha_Bay"
+  },
+  {
+    "id": "table-bay-1",
+    "category": "geography",
+    "fact": "Table Bay is dominated by the flat-topped Table Mountain, from which it takes its name.",
+    "source_sentence": "Table Bay (Afrikaans: Tafelbaai) is a natural bay on the Atlantic Ocean at the northern end of the Cape Peninsula, which stretches south to the Cape of Good Hope. Overlooked by Cape Town, the bay is dominated by the flat-topped Table Mountain, from which it takes its name.",
+    "title": "Table Bay",
+    "url": "https://en.wikipedia.org/wiki/Table_Bay"
+  },
+  {
+    "id": "false-bay-1",
+    "category": "geography",
+    "fact": "False Bay received its name at least 300 years ago from returning sailors who confused Cape Point and Cape Hangklip due to their similar profiles.",
+    "source_sentence": "The name \"False Bay\" was applied at least 300 years ago by sailors returning from the east, who confused Cape Point and Cape Hangklip, which are somewhat similar in profile when approached from the southeast.",
+    "title": "False Bay",
+    "url": "https://en.wikipedia.org/wiki/False_Bay"
+  },
+  {
+    "id": "north-water-polynya-1",
+    "category": "geography",
+    "fact": "The North Water Polynya is the world's largest Arctic polynya, creating a warm microclimate that serves as a feeding and resting refuge for marine mammals such as narwhals and walruses.",
+    "source_sentence": "The North Water Polynya (NOW), or Pikialasorsuaq to Inuit in Greenland and Sarvarjuaq to Inuit in Canada, is a polynya (area of year-round open water surrounded by sea ice) that lies between Greenland and Canada in northern Baffin Bay. The world's largest Arctic polynya at about 85,000 km2 (33,000 sq mi), it creates a warm microclimate that provides a refuge for narwhal, beluga, walrus, and bowhead whales to feed and rest.",
+    "title": "North Water Polynya",
+    "url": "https://en.wikipedia.org/wiki/North_Water_Polynya"
+  },
+  {
+    "id": "davis-strait-1",
+    "category": "geography",
+    "fact": "Davis Strait is the world's broadest strait.",
+    "source_sentence": "The Davis Strait is underlain by complex geological features of buried grabens (basins) and ridges, formed by strike-slip faulting of the Ungava Fault Zone during Paleogene times about 45 million to 62 million years ago. ... It is the world's broadest strait.",
+    "title": "Davis Strait",
+    "url": "https://en.wikipedia.org/wiki/Davis_Strait"
+  },
+  {
+    "id": "davis-strait-2",
+    "category": "geography",
+    "fact": "Davis Strait is known for its fierce tides, which can reach heights between 9.1 and 18.3 meters.",
+    "source_sentence": "Davis Strait (Danish: Davisstrædet; Inuktitut: ᕿᑭᖅᑖᓘᑉ ᐃᑭᖓ, romanized: Qikiqtaaluup Ikinga) is a southern arm of the Arctic Ocean that lies north of the Labrador Sea. ... The strait is famous for its fierce tides that can range from 9.1 to 18.3 m (30 to 60 ft), which discouraged many earlier explorers and were a challenge for whaling ships in the age of sail.",
+    "title": "Davis Strait",
+    "url": "https://en.wikipedia.org/wiki/Davis_Strait"
+  },
+  {
+    "id": "cumberland-sound-1",
+    "category": "geography",
+    "fact": "Cumberland Sound was shown to British explorer William Penny in 1839 by an Inuk named Eenoolooapik, who had described it as being full of whales.",
+    "source_sentence": "Cumberland Sound (French: Baie Cumberland; Inuit: Kangiqtualuk) is an Arctic waterway in the Qikiqtaaluk Region, Nunavut, Canada. ... After that it was unvisited by Europeans until 1839, when the British whaler and explorer William Penny persuaded Eenoolooapik (brother of interpreter and guide Taqulittuq) to show him the inland sea. The Inuk had described the sound, known to him as Tenudiackbeek, as full of whales, and soon the British set up a whaling station there.",
+    "title": "Cumberland Sound",
+    "url": "https://en.wikipedia.org/wiki/Cumberland_Sound"
+  },
+  {
+    "id": "frobisher-bay-1",
+    "category": "geography",
+    "fact": "Frobisher Bay was the location of the first recorded Church of England service on North American soil, which was celebrated in 1578.",
+    "source_sentence": "The first Church of England service recorded on North American soil was a celebration of Holy Communion at Frobisher Bay in the last days of August or early September 1578.",
+    "title": "Frobisher Bay",
+    "url": "https://en.wikipedia.org/wiki/Frobisher_Bay"
+  },
+  {
+    "id": "frobisher-bay-2",
+    "category": "geography",
+    "fact": "Frobisher Bay was believed by Europeans to be a strait separating Baffin Island from another island until Hall's voyage in 1861.",
+    "source_sentence": "Frobisher Bay is named for the English navigator Sir Martin Frobisher, who, during his search for the Northwest Passage in 1576, became the first European to visit it. Until Hall's voyage in 1861, the Bay was thought by Europeans to be a strait separating Baffin Island from another island.",
+    "title": "Frobisher Bay",
+    "url": "https://en.wikipedia.org/wiki/Frobisher_Bay"
+  },
+  {
+    "id": "fortune-bay-1",
+    "category": "geography",
+    "fact": "Fortune Bay is one of the oldest surviving place names in Newfoundland, having appeared on Maggiolo's map in 1527.",
+    "source_sentence": "Fortune Bay (French: baie Fortune) is a fairly large natural bay located in the Gulf of St. Lawrence on the south coast of Newfoundland, Canada. ... It is also one of the oldest surviving names in Newfoundland when it appeared on Maggiolo's map from 1527.",
+    "title": "Fortune Bay",
+    "url": "https://en.wikipedia.org/wiki/Fortune_Bay"
+  },
+  {
+    "id": "fortune-bay-2",
+    "category": "geography",
+    "fact": "Fortune Bay, along with the town of Fortune, gave its name to the Fortunian geological stage.",
+    "source_sentence": "The Geological stage Fortunian is named after Fortune Bay and Fortune.",
+    "title": "Fortune Bay",
+    "url": "https://en.wikipedia.org/wiki/Fortune_Bay"
+  },
+  {
+    "id": "champlain-sea-1",
+    "category": "geography",
+    "fact": "The Champlain Sea left behind ancient fossils of whales, walruses, and marine shells that have been discovered near Ottawa and Montreal.",
+    "source_sentence": "The Champlain Sea (French: Mer de Champlain) was a prehistoric inlet of the Atlantic Ocean into the North American continent, created by the retreating ice sheets during the closure of the last glacial period. ... Other modern evidence of the sea can be seen in the form of fossils of whales (belugas, fin whales, and bowhead whales), walruses and other pinnipeds, and marine shells that have been found near the cities of Ottawa, Ontario, and Montreal, Quebec.",
+    "title": "Champlain Sea",
+    "url": "https://en.wikipedia.org/wiki/Champlain_Sea"
+  },
+  {
+    "id": "goldthwait-sea-1",
+    "category": "geography",
+    "fact": "The Goldthwait Sea emerged around 13,000 years ago across land that had been depressed under the weight of an ice sheet up to two kilometers thick.",
+    "source_sentence": "The Goldthwait Sea was a sea that emerged during the last deglaciation, starting around 13,000 years ago, covering what is now the Gulf of Saint Lawrence and surrounding areas. At that time, the land had been depressed under the weight of the Laurentide Ice Sheet, which was up to 2 kilometres (1.2 mi) thick.",
+    "title": "Goldthwait Sea",
+    "url": "https://en.wikipedia.org/wiki/Goldthwait_Sea"
+  },
+  {
+    "id": "gulf-of-maine-1",
+    "category": "geography",
+    "fact": "The Gulf of Maine features undersea mountains that rise 800 feet (240 m) from its sea floor, almost reaching the surface or even exceeding it to create islands.",
+    "source_sentence": "Undersea valleys in the central basin can reach depths of 1,500 feet (500 m), while undersea mountains rise up 800 feet (240 m) from the sea floor, almost reaching the surface in some locations, or even exceeding it, creating islands.",
+    "title": "Gulf of Maine",
+    "url": "https://en.wikipedia.org/wiki/Gulf_of_Maine"
+  },
+  {
+    "id": "bay-of-fundy-1",
+    "category": "geography",
+    "fact": "The Bay of Fundy has the highest tidal range in the world, with around 100 billion tonnes (110 billion short tons) of water flowing in and out of its basin during a single half-day tidal cycle.",
+    "source_sentence": "It has the highest tidal range in the world, averaging about 16 metres (52 ft) due to tidal resonance in its funnel-shaped basin. In one half-day tidal cycle, around 100 billion tonnes (110 billion short tons) of water flows in and out, twice the combined flow of all the world's rivers.",
+    "title": "Bay of Fundy",
+    "url": "https://en.wikipedia.org/wiki/Bay_of_Fundy"
+  },
+  {
+    "id": "bay-of-fundy-2",
+    "category": "geography",
+    "fact": "The Petitcodiac River had one of the world's largest tidal bores before a causeway was built in 1968, and in 2013 surfers rode its returning wave for a record-breaking 29 kilometres (18 mi).",
+    "source_sentence": "Before the construction of a causeway in 1968 and subsequent siltation of the river, the Petitcodiac River had one of the world's largest tidal bores, up to two metres (6.6 ft) high. Since the opening of the causeway gates in 2010, the bore has been coming back, and in 2013 surfers rode it a record-breaking 29 kilometres (18 mi).",
+    "title": "Bay of Fundy",
+    "url": "https://en.wikipedia.org/wiki/Bay_of_Fundy"
+  },
+  {
+    "id": "massachusetts-bay-1",
+    "category": "geography",
+    "fact": "The Massachusetts Bay Disposal Site has been used to dump chemical warfare munitions between 1919 and 1970, the majority of which later washed up on its nearby shores.",
+    "source_sentence": "The Massachusetts Bay Disposal Site in deep water off the coast has been used for ocean dumping, to dispose of munitions, dredged material, rock and construction debris and sunken vessels. Chemical warfare munitions were dumped between 1919 and 1970, and hundreds of thousands of tons of surplus artillery and munitions were dumped after World War II. The majority later washed up on shore.",
+    "title": "Massachusetts Bay",
+    "url": "https://en.wikipedia.org/wiki/Massachusetts_Bay"
+  },
+  {
+    "id": "cape-cod-bay-1",
+    "category": "geography",
+    "fact": "Giovanni da Verrazzano was the first European to discover Cape Cod Bay in 1524, his claim proved by a 1529 map that clearly outlined the area.",
+    "source_sentence": "In 1524, Italian navigator Giovanni da Verrazzano was the first European to discover Cape Cod Bay, his claim proved by a map of 1529 which clearly outlined Cape Cod.",
+    "title": "Cape Cod Bay",
+    "url": "https://en.wikipedia.org/wiki/Cape_Cod_Bay"
+  },
+  {
+    "id": "cape-cod-bay-2",
+    "category": "geography",
+    "fact": "The Pilgrims shot at a whale unsuccessfully while they were anchored in Provincetown Harbor in 1620.",
+    "source_sentence": "The Pilgrims shot at a whale unsuccessfully while they were anchored in Provincetown Harbor in 1620.",
+    "title": "Cape Cod Bay",
+    "url": "https://en.wikipedia.org/wiki/Cape_Cod_Bay"
+  },
+  {
+    "id": "nantucket-sound-1",
+    "category": "geography",
+    "fact": "Nantucket Sound sits at a confluence of the cold Labrador Currents and the warm Gulf Stream, creating a unique coastal habitat that represents the southern range for Northern Atlantic species and the northern range for Mid-Atlantic species.",
+    "source_sentence": "The Sound is located at a confluence of the cold Labrador Currents and the warm Gulf Stream. This creates a unique coastal habitat representing the southern range for Northern Atlantic species and the northern range for Mid-Atlantic species.",
+    "title": "Nantucket Sound",
+    "url": "https://en.wikipedia.org/wiki/Nantucket_Sound"
+  },
+  {
+    "id": "vineyard-sound-1",
+    "category": "geography",
+    "fact": "Vineyard Sound holds some of the largest summer flounder in Massachusetts.",
+    "source_sentence": "Vineyard Sound holds some of the largest summer flounder in Massachusetts.",
+    "title": "Vineyard Sound",
+    "url": "https://en.wikipedia.org/wiki/Vineyard_Sound"
+  },
+  {
+    "id": "buzzards-bay-1",
+    "category": "geography",
+    "fact": "Buzzards Bay received its name from a misidentification of the osprey native to its shores as a buzzard.",
+    "source_sentence": "The term Buzzards Bay comes from a misidentification of the osprey native to the bay as buzzards.",
+    "title": "Buzzards Bay",
+    "url": "https://en.wikipedia.org/wiki/Buzzards_Bay"
+  },
+  {
+    "id": "buzzards-bay-2",
+    "category": "geography",
+    "fact": "The Battle off Fairhaven was the first naval engagement of the American Revolution, occurring in Buzzards Bay when patriots retrieved two vessels that had been captured by the British.",
+    "source_sentence": "The first naval engagement of the American Revolution, the Battle off Fairhaven, occurred in Buzzards Bay when patriots retrieved two vessels that were captured by the British sloop of war Falcon.",
+    "title": "Buzzards Bay",
+    "url": "https://en.wikipedia.org/wiki/Buzzards_Bay"
+  },
+  {
+    "id": "narragansett-bay-1",
+    "category": "geography",
+    "fact": "Narragansett Bay forms New England's largest estuary, functioning as an expansive natural harbor that includes more than 30 islands.",
+    "source_sentence": "The bay forms New England's largest estuary, which functions as an expansive natural harbor and includes a small archipelago. ... There are more than 30 islands in the bay; the three largest ones are Aquidneck Island, Conanicut Island, and Prudence Island.",
+    "title": "Narragansett Bay",
+    "url": "https://en.wikipedia.org/wiki/Narragansett_Bay"
+  },
+  {
+    "id": "rhode-island-sound-1",
+    "category": "geography",
+    "fact": "Rhode Island Sound has a higher kelp population density compared to other temperate locations, though individual plants produce less due to lower biomass accumulation.",
+    "source_sentence": "Kelp population density is higher in the Rhode Island Sound compared to other temperate locations, particularly locations north of Rhode Island. However, even though annual kelp production is higher, the productivity of individual plants is lower due to lower biomass accumulation of fucoid algae.",
+    "title": "Rhode Island Sound",
+    "url": "https://en.wikipedia.org/wiki/Rhode_Island_Sound"
+  },
+  {
+    "id": "block-island-sound-1",
+    "category": "geography",
+    "fact": "Block Island Sound has had three United States Navy warships named after it.",
+    "source_sentence": "Three United States Navy warships have been named after the sound.",
+    "title": "Block Island Sound",
+    "url": "https://en.wikipedia.org/wiki/Block_Island_Sound"
+  },
+  {
+    "id": "long-island-sound-1",
+    "category": "geography",
+    "fact": "Long Island Sound contained a freshwater lake named Lake Connecticut until about 8,000 years ago, when rising sea levels overflowed into its basin and transformed it into a tidal arm of the sea.",
+    "source_sentence": "Glacial meltwater formed \"Lake Connecticut\", a freshwater lake in the basin, until about 8,000 years ago, when the sea level rose to about 80 feet (24 m) below today's level. Seawater then overflowed into the basin, transforming it from a nontidal, freshwater lake to a tidal, saline arm of the sea.",
+    "title": "Long Island Sound",
+    "url": "https://en.wikipedia.org/wiki/Long_Island_Sound"
+  },
+  {
+    "id": "peconic-bay-1",
+    "category": "geography",
+    "fact": "Peconic Bay is divided by Robins Island into Great Peconic Bay, which is less than 30 feet deep, and Little Peconic Bay, which reaches depths of over 80 feet.",
+    "source_sentence": "Peconic Bay is divided by Robins Island into the Great Peconic Bay on the west and Little Peconic Bay on the east. ... Great Peconic is a shallow bay, less than 30 feet (9.1 m) deep, while Little Peconic reaches depths of over 80 feet (24 m).",
+    "title": "Peconic Bay",
+    "url": "https://en.wikipedia.org/wiki/Peconic_Bay"
+  },
+  {
+    "id": "gardiners-bay-1",
+    "category": "geography",
+    "fact": "Gardiners Bay was controlled by the British during the American Revolutionary War and the War of 1812, serving as a staging ground before their fleet sailed to attack Washington, D.C.",
+    "source_sentence": "During the American Revolutionary War and the War of 1812, the bay was controlled by the British, who used Gardiners Island to store provisions. The British fleet assembled in Cherry Harbor in the bay before sailing to the Chesapeake Bay to attack Washington, D.C. and burn the United States Capitol.",
+    "title": "Gardiners Bay",
+    "url": "https://en.wikipedia.org/wiki/Gardiners_Bay"
+  },
+  {
+    "id": "fort-pond-bay-1",
+    "category": "geography",
+    "fact": "Captain John Dayton feigned having more men than he had at Fort Pond Bay by having his local militia turn their coats inside out while marching.",
+    "source_sentence": "Local militia under Captain John Dayton, feigned they had more men than they had, turning their coats inside out as they marched back and forth on top of a high hill to the south. The tactic is called Dayton's Ruse.",
+    "title": "Fort Pond Bay",
+    "url": "https://en.wikipedia.org/wiki/Fort_Pond_Bay"
+  },
+  {
+    "id": "fort-pond-bay-2",
+    "category": "geography",
+    "fact": "HMS Culloden ran aground in Fort Pond Bay during a 1781 storm, leaving a debris field and wreck site that is now the only underwater park on Long Island.",
+    "source_sentence": "In 1781 HMS Culloden ran aground while pursuing a French frigate during a January storm. The ship, which survived the initial ground hit a rock and had to be scuttled in the bay at Culloden Point and burned with its canons thrown overboard. Its debris field and wreck site is now the only underwater park on Long Island.",
+    "title": "Fort Pond Bay",
+    "url": "https://en.wikipedia.org/wiki/Fort_Pond_Bay"
+  },
+  {
+    "id": "new-york-bay-1",
+    "category": "geography",
+    "fact": "Giovanni da Verrazzano was the first European to discover New York Bay in 1524, giving it the name New Angoulême in honor of King Francis I of France.",
+    "source_sentence": "Commissioned by King Francis I of France, the Florentine explorer Giovanni da Verrazzano is the first European to discover the Bay in 1524. He gave it the name of New Angoulême, in honor of the King who was also Count of Angoulême.",
+    "title": "New York Bay",
+    "url": "https://en.wikipedia.org/wiki/New_York_Bay"
+  },
+  {
+    "id": "new-york-harbor-1",
+    "category": "geography",
+    "fact": "New York Harbor historically contained one of the largest oyster beds in the world, which provided a staple diet for citizens until its beds succumbed to pollution at the end of the 19th century.",
+    "source_sentence": "The reef was historically one of the largest oyster beds in the world and provided a staple for the diet of all classes of citizens both locally and regionally until the end of the 19th century, when the beds succumbed to pollution.",
+    "title": "New York Harbor",
+    "url": "https://en.wikipedia.org/wiki/New_York_Harbor"
+  },
+  {
+    "id": "lower-new-york-bay-1",
+    "category": "geography",
+    "fact": "Hoffman Island and Swinburne Island were used as a quarantine station in the early 20th century to house immigrants landed at Ellis Island who carried contagious diseases.",
+    "source_sentence": "In the early 20th century, both islands were used as a quarantine station, housing immigrants found to have been carrying contagious diseases when they landed at Ellis Island.",
+    "title": "Lower New York Bay",
+    "url": "https://en.wikipedia.org/wiki/Lower_New_York_Bay"
+  },
+  {
+    "id": "jamaica-bay-1",
+    "category": "geography",
+    "fact": "Jamaica Bay was known as Grassy Bay as late as the 1940s due to an abundance of eelgrass that was wiped out by a parasitic epidemic.",
+    "source_sentence": "It was known as Grassy Bay as late as the 1940s due to the abundance of eelgrass in the bay, that was wiped out by an epidemic of parasitic Labyrinthula zosterae that took out 90% of the eelgrass in the North Atlantic.",
+    "title": "Jamaica Bay",
+    "url": "https://en.wikipedia.org/wiki/Jamaica_Bay"
+  },
+  {
+    "id": "raritan-bay-1",
+    "category": "geography",
+    "fact": "Tottenville was once well known for its roads paved with oyster shells harvested from Raritan Bay.",
+    "source_sentence": "Large shell middens were found around Raritan Bay and on Staten Island, a testament of the utilization of the bay for food by Algonquin Indian tribes (Lenapes) who occupied the area when early Colonialists arrived. Early settlers used these shell piles for road construction and field fertilizer. Tottenville was once well known for its roads paved with oyster shells.",
+    "title": "Raritan Bay",
+    "url": "https://en.wikipedia.org/wiki/Raritan_Bay"
+  },
+  {
+    "id": "delaware-bay-1",
+    "category": "geography",
+    "fact": "Delaware Bay hosts the largest population of horseshoe crabs in the world, serving as a key stopover where over 30 species of migrating shorebirds fuel up on their eggs each May.",
+    "source_sentence": "Delaware Bay ecosystem is a key stopover site for over 30 species of migrating shorebirds that migrate north come May. Many birds like red knots use this Bay area to fuel up their energy reserves on horseshoe crab eggs after the long journey. Delaware Bay hosts the largest population of horseshoe crabs in the world.",
+    "title": "Delaware Bay",
+    "url": "https://en.wikipedia.org/wiki/Delaware_Bay"
+  },
+  {
+    "id": "chesapeake-bay-1",
+    "category": "geography",
+    "fact": "The Chesapeake Bay impact crater was created by a bolide impact event about 35.5 million years ago at the end of the Eocene.",
+    "source_sentence": "The bay's geology, its present form, and its very location were created by a bolide impact event at the end of the Eocene (about 35.5 million years ago), forming the Chesapeake Bay impact crater and much later the Susquehanna River valley.",
+    "title": "Chesapeake Bay",
+    "url": "https://en.wikipedia.org/wiki/Chesapeake_Bay"
+  },
+  {
+    "id": "chesapeake-bay-2",
+    "category": "geography",
+    "fact": "Scientists' Cliffs is a beach community along the Chesapeake Bay that was founded in 1935 to create a retreat for scientists.",
+    "source_sentence": "Scientists' Cliffs is a beach community in Calvert County named for the desire to create a retreat for scientists when the community was founded in 1935.",
+    "title": "Chesapeake Bay",
+    "url": "https://en.wikipedia.org/wiki/Chesapeake_Bay"
+  },
+  {
+    "id": "bay-of-all-saints-1",
+    "category": "geography",
+    "fact": "The Bay of All Saints covers 1,223 square kilometers, making it the largest bay in Brazil.",
+    "source_sentence": "It covers 1,223 square kilometers (472 mi2), making it the largest bay in Brazil.",
+    "title": "Bay of All Saints",
+    "url": "https://en.wikipedia.org/wiki/Bay_of_All_Saints"
+  },
+  {
+    "id": "bay-of-all-saints-2",
+    "category": "geography",
+    "fact": "Amerigo Vespucci named the Bay of All Saints after All Saints' Day and his home parish church of San Salvatore di Ognissanti in Florence.",
+    "source_sentence": "He entered the bay on All Saints' Day (November 1), 1501. He named the Bay of the Holy Savior of All the Saints after the date and his parish church in Florence, San Salvatore di Ognissanti. ... Initially, the bay, its principal settlement, and the captaincy around it all shared the same name, but they were eventually distinguished, the state becoming simply Bahia, the bay becoming the Bay of All Saints, and the city becoming first Bahia and now (usually) Salvador.",
+    "title": "Bay of All Saints",
+    "url": "https://en.wikipedia.org/wiki/Bay_of_All_Saints"
+  },
+  {
+    "id": "guanabara-bay-1",
+    "category": "geography",
+    "fact": "Guanabara Bay has a name that originates from the Tupi language phrase \"goanã-pará\", meaning \"similar to a sea\".",
+    "source_sentence": "The name Guanabara comes from the Tupi language, goanã-pará, from gwa \"bay\", plus nã \"similar to\" and ba'ra \"sea\".",
+    "title": "Guanabara Bay",
+    "url": "https://en.wikipedia.org/wiki/Guanabara_Bay"
+  },
+  {
+    "id": "guanabara-bay-2",
+    "category": "geography",
+    "fact": "Sixteen modern amphorae were deliberately sunk into Guanabara Bay around 1960 so they would acquire the appearance of ancient artifacts.",
+    "source_sentence": "Carl Feagans tells of 16 amphorae made for antiques-lover Americo Santarelli in 1960 or 1961, all 16 of which deliberately sunk in the bay for them to acquire the look of ancient artefacts covered in barnacles and corals; 4 of the 16 original amphorae were subsequently recovered, leaving 12 scattered about the bay, where two were found by lobster divers in 1974.",
+    "title": "Guanabara Bay",
+    "url": "https://en.wikipedia.org/wiki/Guanabara_Bay"
+  },
+  {
+    "id": "lagoa-dos-patos-1",
+    "category": "geography",
+    "fact": "Lagoa dos Patos is the largest choked coastal lagoon in the world and the largest lagoon in Brazil.",
+    "source_sentence": "It is the largest choked coastal lagoon in the world, the largest coastal lagoon in South America, and the largest lagoon in Brazil.",
+    "title": "Lagoa dos Patos",
+    "url": "https://en.wikipedia.org/wiki/Lagoa_dos_Patos"
+  },
+  {
+    "id": "samboromb-n-bay-1",
+    "category": "geography",
+    "fact": "Samborombón Bay is believed to have been named by members of Ferdinand Magellan's expedition, who thought its shape was caused by legendary Saint Brendan's Island detaching from mainland South America.",
+    "source_sentence": "The bay is thought to have been named in 1520 by members of Ferdinand Magellan's expedition, who attributed its nearly semicircular shape to the detachment of legendary Saint Brendan's Island from the South American mainland (\"Samborombón\" being a corruption of San Borondón).",
+    "title": "Samborombón Bay",
+    "url": "https://en.wikipedia.org/wiki/Samborombón_Bay"
+  },
+  {
+    "id": "golfo-nuevo-1",
+    "category": "geography",
+    "fact": "Golfo Nuevo was originally named Bahía Sin Fondo, meaning \"Bottomless Bay\", by Ferdinand Magellan during his visit in 1520.",
+    "source_sentence": "The bight was named Bahía Sin Fondo (\"Bottomless Bay\"; French: Baie Sans Fond or Sansfond) by Ferdinand Magellan when he visited it in 1520.",
+    "title": "Golfo Nuevo",
+    "url": "https://en.wikipedia.org/wiki/Golfo_Nuevo"
+  },
+  {
+    "id": "san-jorge-gulf-1",
+    "category": "geography",
+    "fact": "San Jorge Gulf has a seabed formed by the remains of bivalves and cirripedes.",
+    "source_sentence": "The seabed was formed by bivalves and cirripedial remains, and it consists of mud, sand, gravel, and sand with carbonate.",
+    "title": "San Jorge Gulf",
+    "url": "https://en.wikipedia.org/wiki/San_Jorge_Gulf"
+  },
+  {
+    "id": "sea-of-the-hebrides-1",
+    "category": "geography",
+    "fact": "The Sea of the Hebrides was designated a Marine Protected Area covering 10,039 square kilometres largely to safeguard minke whales and basking sharks.",
+    "source_sentence": "Ending on 30 August 2019, the Scottish Government consulted on a proposal to designate the Sea of the Hebrides a Marine Protected Area (MPA). The designation was confirmed in December 2020. The designated area of the MPA covers 10,039 square kilometres (3,876 mi2), mainly to protect the area's population of basking sharks and minke whales.",
+    "title": "Sea of the Hebrides",
+    "url": "https://en.wikipedia.org/wiki/Sea_of_the_Hebrides"
+  },
+  {
+    "id": "denmark-strait-1",
+    "category": "geography",
+    "fact": "The Denmark Strait contains the world's largest known underwater waterfall flowing down its western side.",
+    "source_sentence": "The world's largest known underwater waterfall, known as the Denmark Strait cataract, flows down the western side of the Denmark Strait.",
+    "title": "Denmark Strait",
+    "url": "https://en.wikipedia.org/wiki/Denmark_Strait"
+  },
+  {
+    "id": "gulf-of-martaban-1",
+    "category": "geography",
+    "fact": "The Gulf of Martaban has a turbid zone that covers more than 45,000 square kilometres during spring tides, making it one of the largest perennially turbid zones in the world's oceans.",
+    "source_sentence": "During spring tide, when the tidal range is around 6.6 m, the turbid zone covers an area of more than 45,000 km2 making it one of the largest perennially turbid zones of the world's oceans.",
+    "title": "Gulf of Martaban",
+    "url": "https://en.wikipedia.org/wiki/Gulf_of_Martaban"
+  },
+  {
+    "id": "antongil-bay-1",
+    "category": "geography",
+    "fact": "Antongil Bay is the largest bay in Madagascar and owes its name to the Portuguese navigator Antonio Gil.",
+    "source_sentence": "Helodranon Antongila (Bay of Antongila), more commonly called Antongil Bay in English, is the largest bay in Madagascar. ... The name of the bay does not originate from Malagasy; rather, it refers to Antonio Gil, the Portuguese navigator who is said to have discovered the bay for Portugal.",
+    "title": "Antongil Bay",
+    "url": "https://en.wikipedia.org/wiki/Antongil_Bay"
+  },
+  {
+    "id": "gulf-of-kutch-1",
+    "category": "geography",
+    "fact": "The Gulf of Kutch is called the Gulf of Baraca in the Periplus of the Erythraean Sea, an ancient travelogue composed around 50 CE.",
+    "source_sentence": "The Gulf of Kutch is referred to in the Periplus of the Erythraean Sea, a travelogue written in about 50 CE, as the Gulf of Baraca.",
+    "title": "Gulf of Kutch",
+    "url": "https://en.wikipedia.org/wiki/Gulf_of_Kutch"
+  },
+  {
+    "id": "sonmiani-bay-1",
+    "category": "geography",
+    "fact": "Sonmiani Bay hosts the primary launch site of SUPARCO, the national space agency of Pakistan, along its coast.",
+    "source_sentence": "Its coastal area hosts the Sonmiani Spaceport, the primary launch facility of Pakistan's national space agency SUPARCO, and the Pakistan Air Force uses the nearby range for live-fire demonstrations and training.",
+    "title": "Sonmiani Bay",
+    "url": "https://en.wikipedia.org/wiki/Sonmiani_Bay"
+  },
+  {
+    "id": "palk-bay-1",
+    "category": "geography",
+    "fact": "Palk Bay is featured in the ancient Sanskrit epic Ramayana, which recounts how Prince Rama crossed it to reach Lanka to rescue his wife Sita.",
+    "source_sentence": "Palk Bay is associated with an ancient Sanskrit epic Ramayana popular over the Indian Subcontinent, which follows Prince Rama's quest to rescue his beloved wife Sita from the clutches of Ravana with the help of an army of Vaanaras (monkeys). ... The epic describes how Prince Rama and his followers managed to cross the Palk Bay to reach Lanka (Sri Lanka) to save Sita.",
+    "title": "Palk Bay",
+    "url": "https://en.wikipedia.org/wiki/Palk_Bay"
+  },
+  {
+    "id": "palk-strait-1",
+    "category": "geography",
+    "fact": "The Palk Strait was completely exposed as dry land during the Last Glacial Period before rising seas submerged it about 7,000 years ago.",
+    "source_sentence": "Due to lowered sea levels during the Last Glacial Period (115,000-11,700 years Before Present) where sea levels reached a maximum of 120 m (390 ft) below present values, the entirety of the relatively shallow strait was exposed as dry land. Following the rise to present sea levels during the Holocene, by around 7,000 years ago, the strait became submerged.",
+    "title": "Palk Strait",
+    "url": "https://en.wikipedia.org/wiki/Palk_Strait"
+  },
+  {
+    "id": "gulf-of-mannar-1",
+    "category": "geography",
+    "fact": "The Gulf of Mannar has supported pearl banks for over 2,000 years, earning praise from the ancient writer Pliny the Elder as one of the world's most productive fisheries.",
+    "source_sentence": "The Gulf of Mannar is known for its pearl banks of Pinctada radiata and Pinctada fucata for at least 2,000 years. Pliny the Elder (23–79 CE) praised the pearl fishery of the gulf as one of the most productive in the world.",
+    "title": "Gulf of Mannar",
+    "url": "https://en.wikipedia.org/wiki/Gulf_of_Mannar"
+  },
+  {
+    "id": "pemba-channel-1",
+    "category": "geography",
+    "fact": "The Pemba Channel is home to one of Africa's oldest fishing clubs, where Ernest Hemingway once practiced high sea fishing.",
+    "source_sentence": "The Pemba Channel Fishing Club, located on the Kenyan coast at Shimoni, is one of the oldest and most famous African fishing clubs; Ernest Hemingway, among others, practiced high sea fishing there.",
+    "title": "Pemba Channel",
+    "url": "https://en.wikipedia.org/wiki/Pemba_Channel"
+  },
+  {
+    "id": "clarence-strait-iran-1",
+    "category": "geography",
+    "fact": "The Clarence Strait contains the most extensive mangrove forest in the Persian Gulf, locally called the Hara forests.",
+    "source_sentence": "The Clarence Strait is host to the most extensive mangrove forest in the Persian Gulf, known locally as the Hara forests.",
+    "title": "Clarence Strait (Iran)",
+    "url": "https://en.wikipedia.org/wiki/Clarence_Strait_(Iran)"
+  },
+  {
+    "id": "kuwait-bay-1",
+    "category": "geography",
+    "fact": "Kuwait Bay was home to the Dilmun civilization, which controlled trade routes running between Mesopotamia and the Indus Valley civilization around 2000 BC.",
+    "source_sentence": "In 4000 BC until 2000 BC, Kuwait Bay was home to the Dilmun civilization. ... At its peak in 2000 BC, the Dilmun empire controlled the trade routes from Mesopotamia to India and the Indus Valley civilization.",
+    "title": "Kuwait Bay",
+    "url": "https://en.wikipedia.org/wiki/Kuwait_Bay"
+  },
+  {
+    "id": "gulf-of-bahrain-1",
+    "category": "geography",
+    "fact": "The Gulf of Bahrain is traversed by the King Fahd Causeway, a link between Saudi Arabia and Bahrain that opened on November 26, 1986.",
+    "source_sentence": "The King Fahd Causeway crosses the western section of the Gulf of Bahrain, connecting Saudi Arabia to Bahrain. ... The King Fahd Causeway that connects Saudi Arabia to the island of Bahrain was inaugurated on 26 November 1986.",
+    "title": "Gulf of Bahrain",
+    "url": "https://en.wikipedia.org/wiki/Gulf_of_Bahrain"
+  },
+  {
+    "id": "gulf-of-salwah-1",
+    "category": "geography",
+    "fact": "The Gulf of Salwah has high salinity levels that prevent the growth of most corals, scallops, and gastropod molluscs.",
+    "source_sentence": "The high salinity level of the Gulf of Salwah prevents growth of most corals, perforate foraminifera, scallops and gastropod molluscs such as Strombus, Xenophora and Conus.",
+    "title": "Gulf of Salwah",
+    "url": "https://en.wikipedia.org/wiki/Gulf_of_Salwah"
+  },
+  {
+    "id": "strait-of-hormuz-1",
+    "category": "geography",
+    "fact": "The Strait of Hormuz provides the sole sea passage from the Persian Gulf to the open ocean.",
+    "source_sentence": "It provides the only sea passage from the Persian Gulf to the open ocean and is one of the world's most strategically important choke points.",
+    "title": "Strait of Hormuz",
+    "url": "https://en.wikipedia.org/wiki/Strait_of_Hormuz"
+  },
+  {
+    "id": "bab-al-mandab-strait-1",
+    "category": "geography",
+    "fact": "The Bab al-Mandab Strait gets its name from an Arabic phrase translating to \"Gate of Grief,\" which stems from dangerous navigation or a legend about people who drowned during an earthquake.",
+    "source_sentence": "In Arabic, the term bab means \"gate\" while mandab translates to \"grief\" in the English language. The strait derives its name from the dangers attending its navigation or, according to an Arab legend, from the numbers who were drowned by an earthquake that separated the Arabian Peninsula from the Horn of Africa.",
+    "title": "Bab al-Mandab Strait",
+    "url": "https://en.wikipedia.org/wiki/Bab_al-Mandab_Strait"
+  },
+  {
+    "id": "gulf-of-suez-1",
+    "category": "geography",
+    "fact": "The Gulf of Suez lies along a boundary line separating Africa from Asia.",
+    "source_sentence": "Along the mid-line of the gulf is the boundary between Africa and Asia.",
+    "title": "Gulf of Suez",
+    "url": "https://en.wikipedia.org/wiki/Gulf_of_Suez"
+  },
+  {
+    "id": "sea-of-zanj-1",
+    "category": "geography",
+    "fact": "The Sea of Zanj was considered a frightening area by medieval Arab mariners, who shared many legends of dangerous waters toward its southern edge.",
+    "source_sentence": "The Sea of Zanj was deemed a fearful zone by Arab mariners and legends regarding dangers in the waters abounded, especially near its far southern limits.",
+    "title": "Sea of Zanj",
+    "url": "https://en.wikipedia.org/wiki/Sea_of_Zanj"
+  },
+  {
+    "id": "zanzibar-channel-1",
+    "category": "geography",
+    "fact": "The Zanzibar Channel was about 120 meters shallower during the last ice age than it is today.",
+    "source_sentence": "In ancient times the overall depth of the channel has been considerably smaller (about 120 m less during the last ice age).",
+    "title": "Zanzibar Channel",
+    "url": "https://en.wikipedia.org/wiki/Zanzibar_Channel"
+  },
+  {
+    "id": "bristol-bay-1",
+    "category": "geography",
+    "fact": "Bristol Bay is home to some of the highest tides in the world, with tidal extremes exceeding 10 meters in places like Nushagak Bay.",
+    "source_sentence": "Upper reaches of Bristol Bay experience some of the highest tides in the world. One such reach, the Nushagak Bay near Dillingham and another near Naknek in Kvichak Bay have tidal extremes in excess of 10 m (30 ft), ranking them — and the area — as eighth highest in the world.",
+    "title": "Bristol Bay",
+    "url": "https://en.wikipedia.org/wiki/Bristol_Bay"
+  },
+  {
+    "id": "bristol-bay-2",
+    "category": "geography",
+    "fact": "Bristol Bay hosts the world's largest salmon run, where all five Eastern Pacific salmon species spawn in local freshwater tributaries.",
+    "source_sentence": "Bristol Bay is home to the world's largest salmon run. All five Eastern Pacific species spawn in the bay's freshwater tributaries.",
+    "title": "Bristol Bay",
+    "url": "https://en.wikipedia.org/wiki/Bristol_Bay"
+  },
+  {
+    "id": "norton-sound-1",
+    "category": "geography",
+    "fact": "Norton Sound serves as a cultural boundary between two Indigenous peoples, with the Inupiat living to the north and the Yup'ik to the south.",
+    "source_sentence": "The Norton Sound area has been home to Yup'ik and Iñupiat for many centuries. It is the boundary between the two peoples; the Inupiat live to the north and the Yup'ik to the south.",
+    "title": "Norton Sound",
+    "url": "https://en.wikipedia.org/wiki/Norton_Sound"
+  },
+  {
+    "id": "chilean-sea-1",
+    "category": "geography",
+    "fact": "The Chilean Sea holds large deposits of phosphorite and manganese-iron nodules that could be mined in the future.",
+    "source_sentence": "The Chilean Sea contains significant amounts of phosphorite and manganese-iron nodules, which may be potential targets for future seafloor mining.",
+    "title": "Chilean Sea",
+    "url": "https://en.wikipedia.org/wiki/Chilean_Sea"
+  },
+  {
+    "id": "gulf-of-corcovado-1",
+    "category": "geography",
+    "fact": "The Gulf of Corcovado was bypassed rather than crossed by early 17th-century Jesuits traveling south from Castro by dalcas.",
+    "source_sentence": "In the early 17th-century, Jesuits rounded the gulf instead of crossing it when traveling south by dalcas from their base in Castro.",
+    "title": "Gulf of Corcovado",
+    "url": "https://en.wikipedia.org/wiki/Gulf_of_Corcovado"
   }
 ]
