@@ -14,6 +14,7 @@ import requests
 
 import categories
 import generate_rewrites as gr
+import list_parse
 import list_sources
 
 ARTICLE = ("Benjamin Franklin was an American polymath. "
@@ -1843,10 +1844,10 @@ class FirstCellAndFileLinkTests(unittest.TestCase):
 
     def test_strip_file_links_removes_nested_caption_links(self):
         text = "x [[File:P.jpg|thumb|[[Nested Person]] did [[a thing]]]] y"
-        self.assertEqual(gr.strip_file_links(text).replace("  ", " "), "x y")
+        self.assertEqual(list_parse.strip_file_links(text).replace("  ", " "), "x y")
 
     def test_strip_file_links_leaves_ordinary_links(self):
-        self.assertEqual(gr.strip_file_links("see [[Walter Brennan]]"), "see [[Walter Brennan]]")
+        self.assertEqual(list_parse.strip_file_links("see [[Walter Brennan]]"), "see [[Walter Brennan]]")
 
     def test_unknown_strategy_still_rejected(self):
         with self.assertRaisesRegex(ValueError, "unknown list strategy"):

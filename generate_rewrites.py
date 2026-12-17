@@ -44,12 +44,19 @@ from pathlib import Path
 import requests
 
 from category_sources import CATEGORY_SOURCES
-from categories import ALLOWED_CATEGORIES
+from categories import ALLOWED_CATEGORIES, check_category
 from list_sources import (LIST_CELL, LIST_EXCLUDE_TITLES, LIST_MEMBER_OF, LIST_SOURCES,
                           LIST_STRATEGY)
-from generate_facts import (ARTICLE_URL, MEDIAWIKI_URL, WikiClient,
-                            fetch_category_titles, fetch_pageviews, notify,
-                            select_pageviews_titles)
+from notify import notify
+from list_parse import parse_list_wikitext
+from storage import known_titles, load_candidates, load_processed, write_json_atomic
+from review import run_approve, run_reject
+from verify import BANNED_PATTERNS, context_years_for, norm, verify_fact
+
+# Re-exported: tests reach context_years_for through this module (test_verify checks identity).
+RE_EXPORTS = (context_years_for,)
+from wiki_client import ARTICLE_URL, MEDIAWIKI_URL, WikiClient, fetch_pageviews
+from wiki_selection import select_pageviews_titles
 
 GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
 # Model name is a default, not a verified free-tier choice. Check Google's current
@@ -62,8 +69,6 @@ DEFAULT_BATCH_CHARS = 100_000  # article text per request; batches fill in order
 SIZE_BIN = 25_000  # bin width for batch-report
 EXTRACT_CHARS = 6000
 FACTS_PER_ARTICLE = 3
-MIN_FACT_CHARS = 30
-MAX_FACT_CHARS = 300
 EXTRACT_LIMIT = 20  # TextExtracts max titles per request
 # Skip reasons that will not change on a retry. Anything else (e.g. "no extract")
 # is left unprocessed so a later run can try it again.
@@ -72,22 +77,6 @@ PERMANENT_SKIPS = {"page missing", "disambiguation page"}
 # Every fact belongs to exactly one category. The category comes from the input
 # (titles file, --fact-category, or a list's entry in list_sources.py), never from
 # Gemini. ALLOWED_CATEGORIES is imported from categories.py.
-
-# Case-insensitive patterns checked against the fact text. Edit this list here only.
-# Open question for Matt: "\bkill" also rejects "killed in battle" (many war facts).
-BANNED_PATTERNS = [re.compile(p, re.I) for p in (
-    r"\bkill",
-    r"\bexecut(e|ed|es|ing|ion|ions)\b",   # "executive" is allowed
-    r"\bbeheaded\b",
-    r"\bmurder",
-    r"\bsex(ual|ually|ism)?\b",
-    r"\bdrugs?\b",
-)]
-
-PRONOUN_START = re.compile(r"^(He|She|It|They|This|These)\s")
-NUMBER = re.compile(r"\d[\d,.]*\d|\d")
-# The only number a reviewer may add to a fact: one "as of YEAR" qualifier, and only with --allow-year.
-AS_OF_YEAR = re.compile(r"\bas of (1[5-9]\d\d|20\d\d)\b", re.I)
 
 PROMPT_RULES = """You write short fun facts from Wikipedia article text.
 Return JSON only, with no preamble and no Markdown. Shape:
@@ -122,23 +111,12 @@ def load_api_key(key_file: Path = DEFAULT_KEY_FILE):
 
 # ---------- Helpers ----------
 
-def norm(s: str) -> str:
-    return re.sub(r"\s+", " ", s or "").strip()
-
-
 def slugify(title: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")
 
 
 def article_url(title: str) -> str:
     return ARTICLE_URL.format(title.replace(" ", "_"))
-
-
-def write_json_atomic(path: Path, data):
-    path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_suffix(path.suffix + ".tmp")
-    tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    tmp.replace(path)
 
 
 RUN_ID = "unset"  # set at the start of each `generate` run
@@ -151,24 +129,6 @@ def append_jsonl(path: Path, row: dict):
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("a", encoding="utf-8") as f:
         f.write(json.dumps(row, ensure_ascii=False) + "\n")
-
-
-def load_candidates(path: Path) -> list:
-    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else []
-
-
-def load_processed(path: Path) -> set:
-    return set(json.loads(path.read_text(encoding="utf-8"))) if path.exists() else set()
-
-
-def check_category(category):
-    """Raise ValueError unless category is one of ALLOWED_CATEGORIES."""
-    if not category:
-        raise ValueError("missing category")
-    if category not in ALLOWED_CATEGORIES:
-        raise ValueError(f"unknown category {category!r}; allowed: "
-                         + ", ".join(sorted(ALLOWED_CATEGORIES)))
-    return category
 
 
 def resolve_fact_category(category: str, override=None) -> str:
@@ -197,80 +157,6 @@ def resolve_fact_category(category: str, override=None) -> str:
 
 
 # ---------- Wikipedia list pages (--list) ----------
-
-# Sections whose links are not list entries.
-LIST_SKIP_SECTIONS = {"see also", "references", "external links", "further reading",
-                      "notes", "bibliography", "sources", "footnotes", "citations",
-                      "works cited", "notes and references", "gallery", "navigation"}
-LIST_HEADING = re.compile(r"^==+\s*(.*?)\s*==+\s*$", re.M)
-WIKILINK = re.compile(r"\[\[([^\[\]|#]+?)(?:#[^\[\]|]*)?(?:\|[^\[\]]*)?\]\]")
-REF_TAG = re.compile(r"<ref\b[^>]*/>|<ref\b[^>]*>.*?</ref>", re.S | re.I)
-HTML_COMMENT = re.compile(r"<!--.*?-->", re.S)
-# Outside tables, a line is an entry only when it starts with one of these.
-LIST_BULLETS = ("*", "#", ";")
-# Table lines that carry no entry links: table open/close, captions, row markers, headers.
-TABLE_STRUCTURE = ("{|", "|}", "|+", "|-", "!")
-# A table row whose first cell is a row header (scope="row") marks an entry row.
-ROW_HEADER = re.compile(r'^[!|].*scope="row"', re.I)
-# 'all': every data link in a table is an entry. 'row_subject': only the first article
-# link of each entry row is an entry (use for ranking tables, and tables where other
-# columns link to events, houses, or spouses). 'first_cell': the subject of each row is
-# read from its first data cell, as a link or a {{sortname|First|Last}} template (use
-# when the first column names each item, and the name is not always a link). 'cell': the
-# subject is the first article link in one fixed data cell of each row, counted from 1
-# (use for tables with a thumbnail and a rank column before the name, such as lake tables).
-LIST_STRATEGIES = ("all", "row_subject", "first_cell", "cell")
-NON_ARTICLE_LINK = ("file:", "image:", "category:", "wikipedia:", "wp:", "help:", "portal:",
-                    "template:", "special:", "draft:", "talk:", "user:", "module:", "media:")
-
-
-# {{sortname|First|Last}} gives the name shown as "First Last" (Wikipedia's sortname template).
-SORTNAME = re.compile(r"\{\{\s*sortname\s*\|\s*([^{}|]+?)\s*\|\s*([^{}|]+?)\s*(?:\||\}\})", re.I)
-FILE_LINK_START = re.compile(r"\[\[\s*(?:file|image)\s*:", re.I)
-
-
-def strip_file_links(text: str) -> str:
-    """Remove [[File:...]] and [[Image:...]] links, including the links nested in their
-    captions (a thumbnail caption can link to people or awards, which are not entries)."""
-    out, pos = [], 0
-    while True:
-        m = FILE_LINK_START.search(text, pos)
-        if not m:
-            out.append(text[pos:])
-            return "".join(out)
-        out.append(text[pos:m.start()])
-        depth, i = 0, m.start()
-        while i < len(text):
-            if text.startswith("[[", i):
-                depth, i = depth + 1, i + 2
-            elif text.startswith("]]", i):
-                depth, i = depth - 1, i + 2
-                if depth == 0:
-                    break
-            else:
-                i += 1
-        pos = i
-
-
-def first_cell_subject(row):
-    """The subject named in a table row's first data cell, or None. Accepts a wiki link or a
-    {{sortname|First|Last}} template. Cell attributes ('style="..." |') are ignored. Other
-    cells in the row are never read."""
-    line = next((l for l in row if _data_line(l)), None)
-    if line is None:
-        return None
-    cell = line.lstrip()[1:].split("||", 1)[0]
-    head, sep, rest = cell.partition("|")
-    if sep and "=" in head and "{{" not in head and "[[" not in head:
-        cell = rest  # attribute syntax: | style="..." | content
-    m = SORTNAME.search(cell)
-    if m:
-        return f"{m.group(1)} {m.group(2)}"
-    link = WIKILINK.search(cell)
-    if link and not norm(link.group(1)).lower().startswith(NON_ARTICLE_LINK):
-        return link.group(1)
-    return None
-
 
 def resolve_list_category(list_title: str, override=None) -> str:
     """Fact category for a list page: from LIST_SOURCES when the list is registered.
@@ -311,18 +197,6 @@ def list_member_of(list_title: str):
     return list(LIST_MEMBER_OF.get(norm(list_title.replace("_", " ")), []))
 
 
-def known_titles(raw_dir: Path, review: Path, facts: Path) -> set:
-    """Every title already handled: published in facts.json, a candidate in any status
-    (pending, approved, rejected), or processed by an earlier run, including titles
-    that produced no facts."""
-    known = load_processed(raw_dir / "processed.json")
-    known |= {c["title"] for c in load_candidates(review)}
-    if facts.exists():
-        known |= {f["title"] for f in json.loads(facts.read_text(encoding="utf-8"))
-                  if "title" in f}
-    return known
-
-
 def fetch_list_wikitext(client, title, raw_dir: Path, use_cache=True):
     """Wikitext of a list page via action=parse, cached in raw/lists/ under the title asked
     for. Returns (page title, revision id, wikitext). Raises ValueError if the page cannot
@@ -348,186 +222,6 @@ def fetch_list_wikitext(client, title, raw_dir: Path, use_cache=True):
     append_jsonl(raw_dir / API_LOG_NAME, {"event": "list_request", "title": title,
                                           "revid": parsed["revid"]})
     return saved["title"], saved["revid"], saved["wikitext"]
-
-
-def _table_blocks(lines):
-    """Split a section's lines into ('text', lines) and ('table', lines) blocks.
-
-    A table nested inside another table (for example a colour key) is dropped from the
-    outer table, along with its rows and cells. Its links are not list entries."""
-    blocks, current, depth = [], [], 0
-    for line in lines:
-        s = line.lstrip()
-        if depth == 0:
-            if s.startswith("{|"):
-                if current:
-                    blocks.append(("text", current))
-                current, depth = [line], 1
-            else:
-                current.append(line)
-            continue
-        if s.startswith("{|"):
-            depth += 1  # nested table opens: its lines are not kept
-            continue
-        if depth == 1:
-            current.append(line)
-        if s.startswith("|}"):
-            depth -= 1
-            if depth == 0:
-                blocks.append(("table", current))
-                current = []
-    if current:
-        blocks.append(("table" if depth else "text", current))
-    return blocks
-
-
-def _table_rows(table_lines):
-    """Rows of one table. Each '|-' line starts a new row."""
-    rows, current = [], []
-    for line in table_lines:
-        if line.lstrip().startswith("|-"):
-            rows.append(current)
-            current = []
-        else:
-            current.append(line)
-    rows.append(current)
-    return rows
-
-
-def _row_cells(row):
-    """The data cells of one table row, as their text after the leading '|'.
-    A line that does not start with '|' continues the cell above it."""
-    cells = []
-    for line in row:
-        if not _data_line(line):
-            continue
-        s = line.lstrip()
-        if s.startswith("|"):
-            cells.append(s[1:])
-        elif cells:
-            cells[-1] += "\n" + s
-    return cells
-
-
-def _cell_content(cell_text):
-    """Cell text without attribute syntax: ' align="left" |[[X]]' gives '[[X]]'."""
-    head, sep, rest = cell_text.partition("|")
-    if sep and "=" in head and "{{" not in head and "[[" not in head:
-        return rest
-    return cell_text
-
-
-def _data_line(line):
-    """True for table lines that can hold entry links (not structure or header cells)."""
-    return not line.lstrip().startswith(TABLE_STRUCTURE)
-
-
-def parse_list_wikitext(wikitext: str, strategy: str = "all", cell=None):
-    """Entries of a list page as (titles in order, skip counts).
-
-    Counted as entries:
-      * bullet, numbered and definition lines outside tables;
-      * in tables, the data links of each row (strategy 'all'), the first article link
-        of each row that has a row header (strategy 'row_subject'), or the subject of the
-        first cell of each row (strategy 'first_cell').
-    Links inside [[File:]] and [[Image:]] captions are never counted.
-    Never counted: prose, template parameter lines, table header cells, captions,
-    references, comments, and sections such as 'See also'. Links to other 'List of'
-    pages are not followed.
-    """
-    if strategy not in LIST_STRATEGIES:
-        raise ValueError(f"unknown list strategy {strategy!r}; use one of {', '.join(LIST_STRATEGIES)}")
-    if strategy == "cell" and (not isinstance(cell, int) or cell < 1):
-        raise ValueError("strategy 'cell' needs a cell number of 1 or more (counted from the first data cell)")
-    text = strip_file_links(HTML_COMMENT.sub("", REF_TAG.sub("", wikitext)))
-    sections, heading, last = [], "(lead)", 0
-    for m in LIST_HEADING.finditer(text):
-        sections.append((heading, text[last:m.start()]))
-        heading, last = m.group(1), m.end()
-    sections.append((heading, text[last:]))
-
-    titles, seen, skips = [], set(), Counter()
-
-    def consider(raw_target):
-        target = norm(raw_target).replace("_", " ").lstrip(":").strip()
-        if not target:
-            return
-        # MediaWiki capitalises the first letter of a link target, so [[bay]] and [[Bay]]
-        # are the same article. Do it here so title filters see the same text Wikipedia does.
-        target = target[:1].upper() + target[1:]
-        low = target.lower()
-        if low.startswith(NON_ARTICLE_LINK):
-            skips["file, category or other non-article link"] += 1
-        elif low.startswith("list of"):
-            skips["linked list (nested, not followed)"] += 1
-        elif target in seen:
-            skips["repeated link"] += 1
-        else:
-            seen.add(target)
-            titles.append(target)
-
-    for heading, body in sections:
-        if heading.strip().lower() in LIST_SKIP_SECTIONS:
-            skips["link in a skipped section"] += len(WIKILINK.findall(body))
-            continue
-        for kind, lines in _table_blocks(body.splitlines()):
-            if kind == "text":
-                for line in lines:
-                    found = [m.group(1) for m in WIKILINK.finditer(line)]
-                    if not found:
-                        continue
-                    if line.lstrip().startswith(LIST_BULLETS):
-                        for target in found:
-                            consider(target)
-                    else:
-                        skips["link in prose, not a list entry"] += len(found)
-            elif strategy == "all":
-                for row in _table_rows(lines):
-                    for line in row:
-                        if _data_line(line):
-                            for m in WIKILINK.finditer(line):
-                                consider(m.group(1))
-            elif strategy == "first_cell":
-                for row in _table_rows(lines):
-                    if not any(_data_line(line) for line in row):
-                        continue  # header or caption rows: nothing to read
-                    subject = first_cell_subject(row)
-                    if subject is None:
-                        skips["table row without a subject in its first cell"] += 1
-                        continue
-                    consider(subject)
-            elif strategy == "cell":
-                for row in _table_rows(lines):
-                    cells = _row_cells(row)
-                    if not cells:
-                        continue  # header or caption rows: nothing to read
-                    if len(cells) < cell:
-                        skips[f"table row with fewer than {cell} data cells"] += 1
-                        continue
-                    found = [m.group(1) for m in WIKILINK.finditer(_cell_content(cells[cell - 1]))]
-                    subject = next((t for t in found
-                                    if not norm(t).lower().startswith(NON_ARTICLE_LINK)), None)
-                    if subject is None:
-                        skips[f"table row without an article link in cell {cell}"] += 1
-                        continue
-                    consider(subject)
-            else:  # row_subject
-                for row in _table_rows(lines):
-                    data = [line for line in row if _data_line(line)]
-                    found = [m.group(1) for line in data for m in WIKILINK.finditer(line)]
-                    if not found:
-                        continue
-                    if not any(ROW_HEADER.match(line.lstrip()) for line in row):
-                        skips["table row without a row header"] += len(found)
-                        continue
-                    subject = next((t for t in found
-                                    if not norm(t).lower().startswith(NON_ARTICLE_LINK)), None)
-                    if subject is None:
-                        skips["table row without an article link"] += len(found)
-                        continue
-                    consider(subject)
-                    skips["other links in an entry row"] += len(found) - 1
-    return titles, skips
 
 
 def resolve_list_titles(client, titles, raw_dir: Path):
@@ -578,7 +272,7 @@ def plan_list(client, list_title, category, raw_dir: Path, exclude=frozenset(), 
     resolved, problems = resolve_list_titles(client, links, raw_dir)
     members = set()
     for cat in member_of:
-        members |= set(fetch_category_titles(client, cat, raw_dir))
+        members |= set(fetch_category_members(client, cat, raw_dir, use_cache)[0])
     pairs, known, seen, redirect_dups, outside = [], [], set(), 0, []
     for t in links:
         if t not in resolved:
@@ -664,57 +358,6 @@ def parse_titles_file(text: str, default_category=None):
             raise ValueError(f"line {lineno} ({title!r}): {exc}") from None
         pairs.append((title, cat))
     return pairs
-
-
-# ---------- Verification (never trust the model) ----------
-
-YEAR = re.compile(r"^(1[5-9]\d\d|20\d\d)$")
-
-
-def context_years_for(fact, source_sentence, article_text):
-    """Four-digit years in the fact that the source sentence lacks but the cached article
-    contains as a whole word. Sorted, without repeats. Only four-digit years qualify."""
-    src_numbers = set(NUMBER.findall(norm(source_sentence)))
-    article = norm(article_text)
-    found = []
-    for num in NUMBER.findall(norm(fact)):
-        if YEAR.match(num) and num not in src_numbers and num not in found:
-            if re.search(r"(?<![\d.,])" + num + r"(?![\d.,]*\d)", article):
-                found.append(num)
-    return sorted(found)
-
-
-def verify_fact(fact, source_sentence, article_text, allow_year=False, context_years=()):
-    """Return None if the fact passes, otherwise a short rejection reason.
-
-    allow_year: a reviewer-written fact may add one 'as of YEAR' qualifier that the
-    source sentence does not contain.
-    context_years: four-digit years the cached article supports (see context_years_for).
-    Those are the only exceptions to the number rule.
-    """
-    fact = norm(fact)
-    src = norm(source_sentence)
-    article = norm(article_text)
-    # Several non-adjacent sentences are joined with " ... "; each part must appear verbatim.
-    parts = [norm(part) for part in src.split(" ... ")] if src else []
-    if not parts or any(not part or part not in article for part in parts):
-        return "source_sentence not found verbatim in article"
-    if not (MIN_FACT_CHARS <= len(fact) <= MAX_FACT_CHARS):
-        return f"fact length {len(fact)} outside {MIN_FACT_CHARS}-{MAX_FACT_CHARS}"
-    if PRONOUN_START.match(fact):
-        return "unresolved pronoun at start"
-    for pat in BANNED_PATTERNS:
-        m = pat.search(fact)
-        if m:
-            return f"banned word: {m.group(0)}"
-    if len(fact) > 2 * len(src):
-        return "fact more than 2x source sentence length"
-    src_numbers = set(NUMBER.findall(src))
-    checked = AS_OF_YEAR.sub("", fact, count=1) if allow_year else fact
-    for num in NUMBER.findall(checked):
-        if num not in src_numbers and num not in context_years:
-            return f"number {num} not in source sentence"
-    return None
 
 
 def article_cache_path(raw_dir: Path, title: str) -> Path:
@@ -1290,7 +933,8 @@ def pick_titles(args, client, raw_dir: Path, exclude=frozenset()):
         if walks_subcategories(args):
             pairs = walk_pairs(client, [cat], raw_dir, args)
         else:
-            titles = fetch_category_titles(client, cat, raw_dir)
+            titles = fetch_category_members(client, cat, raw_dir,
+                                            use_cache=not getattr(args, "refetch", False))[0]
             pairs = [(t, args.fact_category) for t in titles]
     elif args.pageviews_month:
         year, month = map(int, args.pageviews_month.split("-"))
@@ -1584,96 +1228,8 @@ def cmd_list(args):
     print(f"Total facts with status '{args.status}': {count}")
 
 
-def _set_status_and_maybe_publish(args, approve: bool):
-    review = Path(args.review)
-    candidates = load_candidates(review)
-    by_id = {c["id"]: c for c in candidates}
-    use_all = getattr(args, "all", False)
-    ids = [c["id"] for c in candidates if c["status"] == "pending"] if use_all else args.ids
-    if not ids:
-        print("No candidate ids given (use ids, or --all for every pending candidate).")
-        return
-    new_fact = getattr(args, "fact", None)
-    if approve and new_fact is not None and len(ids) != 1:
-        print("--fact needs exactly one candidate id.", file=sys.stderr)
-        return
-    cap = getattr(args, "max_per_category", None)
-    facts_path = Path(args.facts)
-    facts = json.loads(facts_path.read_text(encoding="utf-8")) if facts_path.exists() else []
-    seen = {f["id"] for f in facts}
-    per_category = Counter(f.get("category") for f in facts)
-    added = 0
-    for cid in ids:
-        c = by_id.get(cid)
-        if c is None:
-            print(f"unknown id: {cid}", file=sys.stderr)
-            continue
-        if not approve:
-            c["status"] = "rejected"
-            continue
-        if c["status"] == "rejected":
-            print(f"{cid} was rejected; not approving", file=sys.stderr)
-            continue
-        if new_fact is not None:
-            if c["status"] == "approved":
-                print(f"{cid} is already approved; --fact cannot change it. Edit facts.json by hand.",
-                      file=sys.stderr)
-                continue
-            article = find_article_text(Path(getattr(args, "raw_dir", "raw")), c["title"])
-            if article is None:
-                print(f"{cid} not approved: no cached article text for {c['title']!r} under raw/articles; "
-                      "the new fact cannot be checked against it.", file=sys.stderr)
-                continue
-            ctx_years = context_years_for(new_fact, c["source_sentence"], article)
-            reason = verify_fact(new_fact, c["source_sentence"], article,
-                                 allow_year=getattr(args, "allow_year", False),
-                                 context_years=ctx_years)
-            if reason:
-                hint = (" (if this is an 'as of YEAR' qualifier, pass --allow-year)"
-                        if reason.startswith("number ") and not getattr(args, "allow_year", False) else "")
-                print(f"{cid} not approved: replacement fact fails checks: {reason}{hint}", file=sys.stderr)
-                continue
-            c.setdefault("original_fact", c["fact"])
-            c["fact"] = norm(new_fact)
-            c["reworded_at"] = dt.datetime.now(dt.timezone.utc).isoformat()
-            if ctx_years:
-                c["context_years"] = ctx_years
-            else:
-                c.pop("context_years", None)
-        if cid in seen:
-            print(f"{cid} already in {facts_path}; skipping duplicate")
-            c["status"] = "approved"
-            continue
-        cat = c.get("category")
-        try:
-            check_category(cat)
-        except ValueError as exc:
-            print(f"{cid} not approved: {exc} (regenerate it)", file=sys.stderr)
-            continue
-        if cap is not None and per_category[cat] >= cap:
-            print(f"{cid} not approved: {cat} already at --max-per-category {cap}",
-                  file=sys.stderr)
-            continue
-        entry = {"id": c["id"], "category": cat, "fact": c["fact"],
-                 "source_sentence": c["source_sentence"],
-                 "title": c["title"], "url": c["url"]}
-        if c.get("context_years"):
-            entry["context_years"] = c["context_years"]
-        facts.append(entry)
-        seen.add(cid)
-        per_category[cat] += 1
-        added += 1
-        c["status"] = "approved"
-    write_json_atomic(review, candidates)
-    if approve:
-        write_json_atomic(facts_path, facts)
-        print(f"Added {added} to {facts_path}")
-    else:
-        print(f"Rejected {len(ids)} candidate(s)")
-
-
 def cmd_approve(args):
-    _set_status_and_maybe_publish(args, approve=True)
+    return run_approve(args, find_article_text)
 
 
 def cmd_cache_status(args):
@@ -1804,7 +1360,7 @@ def cmd_batch_report(args):
 
 
 def cmd_reject(args):
-    _set_status_and_maybe_publish(args, approve=False)
+    return run_reject(args)
 
 
 def main():

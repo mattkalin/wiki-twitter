@@ -117,7 +117,7 @@ python3 generate_facts.py --contact $WIKI_CONTACT --source <preset> --replace
 **Reads and writes:**
 
 - Reads: the output file (unless `--replace`).
-- Writes: `facts.json` (atomically; appends, or replaces with `--replace`), plus `raw/pageviews-*.json`, `raw/category-*.json`, `raw/extracts-*.json`, and `raw/runs.jsonl`.
+- Writes: `facts.json` (atomically; appends, or replaces with `--replace`), plus `raw/pageviews-*.json`, `raw/categories/*.json` (one file per category, reused by later runs until `--refetch`), `raw/extracts-*.json`, and `raw/runs.jsonl`.
 
 **Network:** Wikipedia only. No Gemini.
 

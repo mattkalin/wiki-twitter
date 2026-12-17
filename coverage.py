@@ -19,7 +19,7 @@ from generate_rewrites import read_cache_entries
 
 
 def category_slug(name: str) -> str:
-    # Same slug as generate_facts.fetch_category_titles uses for its file name.
+    # Same slug as the old raw/category-<slug>.json name (read as a fallback for older runs).
     return name.split(":", 1)[-1].replace(" ", "_")
 
 
@@ -44,8 +44,8 @@ def main():
     names = {n for listed in CATEGORY_SOURCES.values() for n in listed}
 
     # Wikipedia category name -> direct page titles, from the two places membership is saved:
-    #   raw/categories/*.json   written by a walk (--subcategories / --depth / fact-category run)
-    #   raw/category-<slug>.json written by a single --category run (list of raw API responses)
+    #   raw/categories/*.json   written by every category fetch (walks, --category, list filters)
+    #   raw/category-<slug>.json older --category runs (list of raw API responses); read as a fallback
     members = {}
     for path in sorted((raw / "categories").glob("*.json")):
         data = json.loads(path.read_text(encoding="utf-8"))
