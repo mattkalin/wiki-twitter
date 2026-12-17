@@ -19,3 +19,13 @@ def check_sources_keys(sources, allowed=ALLOWED_CATEGORIES, label="source table"
     if unknown:
         raise ValueError(f"{label} uses categories that are not in categories.py: "
                          + ", ".join(unknown))
+
+
+def check_category(category):
+    """Raise ValueError unless category is one of ALLOWED_CATEGORIES."""
+    if not category:
+        raise ValueError("missing category")
+    if category not in ALLOWED_CATEGORIES:
+        raise ValueError(f"unknown category {category!r}; allowed: "
+                         + ", ".join(sorted(ALLOWED_CATEGORIES)))
+    return category
