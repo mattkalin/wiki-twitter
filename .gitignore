@@ -6,4 +6,4 @@ sample-*.txt
 __pycache__/
 review/
 backups/
-wiki-twitter-snapshot.zip
+*.zip
