@@ -3,7 +3,7 @@
 Build one zip snapshot of the wiki-twitter repo for uploading to a chat session.
 
 Packs: top-level *.py, *.md, requirements.txt, pyproject.toml, and everything under
-fixtures/ and tests/. Never packs data or secrets: raw/, review/, facts.json,
+fixtures/ and tests/ (the repo has no tests/ folder today; the tree is harmless if absent). Never packs data or secrets: raw/, review/, facts.json,
 candidates.json, .git/, __pycache__/, key files, or .env files.
 
 Before writing, it scans every packed file for Gemini-style API keys and key
@@ -33,9 +33,19 @@ EXCLUDE_DIRS = {"raw", "review", ".git", "__pycache__", ".venv", "venv", ".mypy_
 EXCLUDE_FILES = {"facts.json", "candidates.json"}
 EXCLUDE_PATTERNS = ["*.key", "*.pem", ".env", ".env.*", "*.tmp", "*.pyc", "*.log"]
 # Files the snapshot is expected to hold. A missing one is reported in the manifest.
-EXPECTED = ["generate_rewrites.py", "test_generate_rewrites.py", "categories.py",
-            "category_sources.py", "list_sources.py", "test_config.py",
-            "COMMANDS.md", "README.md", "LIST_PARSING.md", "fixtures/lists"]
+EXPECTED = [
+    # Entry points and pipeline
+    "generate_rewrites.py", "cli.py", "commands.py",
+    # Core modules
+    "gemini.py", "categories.py", "category_sources.py", "list_sources.py", "list_parse.py",
+    "storage.py", "review.py", "verify.py", "wiki_client.py", "wiki_selection.py", "notify.py",
+    # Tests
+    "test_generate_rewrites.py", "test_config.py", "test_characterization.py",
+    "test_category_cache.py", "test_verify.py", "test_list_parse.py", "test_storage.py",
+    "test_review.py", "test_gemini.py", "test_run_id.py",
+    # Docs and fixtures
+    "COMMANDS.md", "README.md", "LIST_PARSING.md", "fixtures/lists",
+]
 # Things that look like a secret. Each is (name, regex).
 SECRET_PATTERNS = [
     ("Gemini/Google API key", re.compile(r"AIza[0-9A-Za-z_\-]{35}")),
@@ -146,7 +156,7 @@ def main():
     commit = git_commit(repo)
     stamp = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
 
-    lines = [f"wiki-twitter snapshot", f"created: {stamp}", f"repo: {repo.name}",
+    lines = ["wiki-twitter snapshot", f"created: {stamp}", f"repo: {repo.name}",
              f"git: {commit}", "", f"files packed: {len(files)}", "",
              f"{'size':>9}  {'sha256 (first 12)':<17}  path"]
     for rel in files:
@@ -169,9 +179,13 @@ def main():
 
     print(f"Wrote {out} ({len(files)} files).")
     if missing:
-        print("Missing (see MANIFEST.txt inside the zip):")
+        print("WARNING: expected files missing from this snapshot (see MANIFEST.txt inside the zip):",
+              file=sys.stderr)
         for m in missing:
-            print(f"  {m}")
+            print(f"  {m}", file=sys.stderr)
+        print("If a file was renamed or removed on purpose, update EXPECTED in make_snapshot.py.",
+              file=sys.stderr)
+        return 2  # the zip is written, but a nonzero exit stops anyone treating it as complete
     return 0
 
 
