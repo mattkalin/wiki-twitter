@@ -17,6 +17,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
+import gemini
 import generate_rewrites as gr
 from test_generate_rewrites import ARTICLE, GOOD_FACT, GOOD_SRC, _ListWiki, PLAN_WIKITEXT, PLAN_PAGES, PLAN_REDIRECTS
 
@@ -202,7 +203,7 @@ class GenerateCharacterization(_Base):
 
     def test_gemini_giving_up_returns_2_and_marks_nothing(self):
         def give_up(*a, **k):
-            raise gr.GeminiGaveUp("gave up for test")
+            raise gemini.GeminiGaveUp("gave up for test")
         rc, _ = self._run(give_up)
         self.assertEqual(rc, 2)
         processed = self.tmp / "raw" / "processed.json"

@@ -50,20 +50,10 @@ from notify import notify
 from list_parse import parse_list_wikitext
 from storage import known_titles, load_candidates, load_processed, write_json_atomic
 from review import run_approve, run_reject
-from verify import BANNED_PATTERNS, context_years_for, norm, verify_fact
+from verify import BANNED_PATTERNS, norm, verify_fact
 import gemini
-from gemini import (DEFAULT_FALLBACK_MODEL, DEFAULT_MODEL, EXTRACT_CHARS, GEMINI_CAUSES,
-                    GEMINI_FALLBACK_ATTEMPTS, GEMINI_HEARTBEAT_S, GEMINI_MAX_ATTEMPTS,
-                    GEMINI_PRIMARY_ATTEMPTS, GEMINI_RETRY_BASE_S, GEMINI_TIMEOUT,
-                    GEMINI_URL, GeminiGaveUp, _retry_after_seconds, make_batches,
-                    parse_gemini_error)
+from gemini import (EXTRACT_CHARS, GEMINI_MAX_ATTEMPTS, GeminiGaveUp, make_batches)
 
-# Re-exported: tests reach context_years_for through this module (test_verify checks identity).
-RE_EXPORTS = (context_years_for, DEFAULT_MODEL, DEFAULT_FALLBACK_MODEL, EXTRACT_CHARS,
-              GEMINI_CAUSES, GEMINI_FALLBACK_ATTEMPTS, GEMINI_HEARTBEAT_S,
-              GEMINI_MAX_ATTEMPTS, GEMINI_PRIMARY_ATTEMPTS, GEMINI_RETRY_BASE_S,
-              GEMINI_TIMEOUT, GEMINI_URL, GeminiGaveUp, _retry_after_seconds,
-              make_batches, parse_gemini_error)
 from wiki_client import ARTICLE_URL, MEDIAWIKI_URL, WikiClient, fetch_pageviews
 from wiki_selection import select_pageviews_titles
 

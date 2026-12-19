@@ -8,12 +8,11 @@ import os
 import sys
 
 import generate_rewrites as gr
+from gemini import DEFAULT_FALLBACK_MODEL, DEFAULT_MODEL
 from generate_rewrites import (
     ALLOWED_CATEGORIES,
     DEFAULT_BATCH_CHARS,
     DEFAULT_BATCH_SIZE,
-    DEFAULT_FALLBACK_MODEL,
-    DEFAULT_MODEL,
     cmd_approve,
     cmd_assign_categories,
     cmd_batch_report,

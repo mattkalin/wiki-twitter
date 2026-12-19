@@ -14,6 +14,7 @@ import requests
 
 import categories
 import gemini
+import verify
 import generate_rewrites as gr
 import list_parse
 import list_sources
@@ -240,27 +241,27 @@ class FallbackTests(unittest.TestCase):
         self._fake(["ok"])
         text, model = gr.call_gemini_with_fallback(None, "A", "B", "k", "p", self.raw, 0)
         self.assertEqual((text, model), ("ok", "A"))
-        self.assertEqual(self.calls, [("A", gr.GEMINI_PRIMARY_ATTEMPTS)])
+        self.assertEqual(self.calls, [("A", gemini.GEMINI_PRIMARY_ATTEMPTS)])
 
     def test_quota_on_primary_falls_back(self):
-        self._fake([gr.GeminiGaveUp("quota"), "from-B"])
+        self._fake([gemini.GeminiGaveUp("quota"), "from-B"])
         text, model = gr.call_gemini_with_fallback(None, "A", "B", "k", "p", self.raw, 0)
         self.assertEqual((text, model), ("from-B", "B"))
-        self.assertEqual(self.calls[1], ("B", gr.GEMINI_FALLBACK_ATTEMPTS))
+        self.assertEqual(self.calls[1], ("B", gemini.GEMINI_FALLBACK_ATTEMPTS))
 
     def test_fallback_failure_stops_run(self):
-        self._fake([gr.GeminiGaveUp("a"), gr.GeminiGaveUp("b")])
-        with self.assertRaises(gr.GeminiGaveUp):
+        self._fake([gemini.GeminiGaveUp("a"), gemini.GeminiGaveUp("b")])
+        with self.assertRaises(gemini.GeminiGaveUp):
             gr.call_gemini_with_fallback(None, "A", "B", "k", "p", self.raw, 0)
 
     def test_no_fallback_configured_reraises(self):
-        self._fake([gr.GeminiGaveUp("a")])
-        with self.assertRaises(gr.GeminiGaveUp):
+        self._fake([gemini.GeminiGaveUp("a")])
+        with self.assertRaises(gemini.GeminiGaveUp):
             gr.call_gemini_with_fallback(None, "A", "", "k", "p", self.raw, 0)
         self.assertEqual(len(self.calls), 1)
 
     def test_at_most_three_requests_per_batch(self):
-        self.assertEqual(gr.GEMINI_PRIMARY_ATTEMPTS + gr.GEMINI_FALLBACK_ATTEMPTS, 3)
+        self.assertEqual(gemini.GEMINI_PRIMARY_ATTEMPTS + gemini.GEMINI_FALLBACK_ATTEMPTS, 3)
 
 
 class AssignCategoryTests(unittest.TestCase):
@@ -382,7 +383,7 @@ class CallGeminiLoggingTests(unittest.TestCase):
                 result = gr.call_gemini_with_fallback(session, primary, fallback, "SECRET-KEY",
                                                       prompt, self.raw, 0)
                 exc = None
-            except gr.GeminiGaveUp as e:
+            except gemini.GeminiGaveUp as e:
                 result, exc = None, e
         return result, exc, out.getvalue(), err.getvalue()
 
@@ -432,13 +433,13 @@ class CallGeminiLoggingTests(unittest.TestCase):
         sess = _ScriptedSession([_Resp(429, "quota PerDay"),
                                  _Resp(404, "model retired")])
         _, exc, _, _ = self._run(sess)
-        self.assertIsInstance(exc, gr.GeminiGaveUp)
+        self.assertIsInstance(exc, gemini.GeminiGaveUp)
         self.assertIn("fallback B failed: Gemini HTTP 404", str(exc))
         self.assertIn("primary A:", str(exc))
 
     def test_daily_quota_skips_retries(self):
         sess = _ScriptedSession([_Resp(429, "PerDayQuotaExceeded")])
-        with self.assertRaisesRegex(gr.GeminiGaveUp, "daily quota hit"):
+        with self.assertRaisesRegex(gemini.GeminiGaveUp, "daily quota hit"):
             gr.call_gemini(sess, "A", "k", "p", self.raw, 0, retries=2)
         self.assertEqual(sess.sent, 1)  # no retry, no wait on a per-day limit
 
@@ -453,9 +454,9 @@ class CallGeminiLoggingTests(unittest.TestCase):
             gr.call_gemini(sess, "A", "k", "p", self.raw, 0, retries=2)
 
     def test_retry_after_http_date_uses_default(self):
-        self.assertEqual(gr._retry_after_seconds(_Resp(503, headers={"Retry-After": "Wed, 21 Oct 2015 07:28:00 GMT"}), 60), 60)
-        self.assertEqual(gr._retry_after_seconds(_Resp(503, headers={"Retry-After": "7"}), 60), 7)
-        self.assertEqual(gr._retry_after_seconds(_Resp(503), 60), 60)
+        self.assertEqual(gemini._retry_after_seconds(_Resp(503, headers={"Retry-After": "Wed, 21 Oct 2015 07:28:00 GMT"}), 60), 60)
+        self.assertEqual(gemini._retry_after_seconds(_Resp(503, headers={"Retry-After": "7"}), 60), 7)
+        self.assertEqual(gemini._retry_after_seconds(_Resp(503), 60), 60)
 
 
 class _FakeWiki:
@@ -588,7 +589,7 @@ class GeminiErrorCauseTests(unittest.TestCase):
     def _gave_up_message(self, script, retries=2):
         sess = _ScriptedSession(script)
         with contextlib.redirect_stdout(io.StringIO()):
-            with self.assertRaises(gr.GeminiGaveUp) as cm:
+            with self.assertRaises(gemini.GeminiGaveUp) as cm:
                 gr.call_gemini(sess, "A", "k", "p" * 40, self.raw, 0, retries=retries)
         return str(cm.exception)
 
@@ -625,22 +626,22 @@ class ParseGeminiErrorTests(unittest.TestCase):
     def test_structured_body_parsed(self):
         body = json.dumps({"error": {"code": 503, "status": "UNAVAILABLE",
                                      "message": "This model is currently  experiencing\nhigh demand."}})
-        self.assertEqual(gr.parse_gemini_error(body),
+        self.assertEqual(gemini.parse_gemini_error(body),
                          {"code": 503, "status": "UNAVAILABLE",
                           "message": "This model is currently experiencing high demand."})
 
     def test_detail_reasons_kept(self):
         body = json.dumps({"error": {"code": 429, "status": "RESOURCE_EXHAUSTED", "message": "x",
                                      "details": [{"@type": "Quota", "reason": "PER_DAY"}]}})
-        self.assertEqual(gr.parse_gemini_error(body)["reasons"], ["PER_DAY"])
+        self.assertEqual(gemini.parse_gemini_error(body)["reasons"], ["PER_DAY"])
 
     def test_non_json_body_falls_back_to_raw_text(self):
-        self.assertEqual(gr.parse_gemini_error("<html>\nBad Gateway</html>"),
+        self.assertEqual(gemini.parse_gemini_error("<html>\nBad Gateway</html>"),
                          {"message": "<html> Bad Gateway</html>"})
 
     def test_json_without_error_object_falls_back(self):
-        self.assertEqual(gr.parse_gemini_error("[1, 2]"), {"message": "[1, 2]"})
-        self.assertEqual(gr.parse_gemini_error('{"error": "plain string"}'),
+        self.assertEqual(gemini.parse_gemini_error("[1, 2]"), {"message": "[1, 2]"})
+        self.assertEqual(gemini.parse_gemini_error('{"error": "plain string"}'),
                          {"message": '{"error": "plain string"}'})
 
 
@@ -661,7 +662,7 @@ class GeminiLogFormatTests(unittest.TestCase):
                                      "message": "High demand. Try again later."}})
         sess = _ScriptedSession([_Resp(503, body)])
         with contextlib.redirect_stdout(io.StringIO()):
-            with self.assertRaises(gr.GeminiGaveUp):
+            with self.assertRaises(gemini.GeminiGaveUp):
                 gr.call_gemini(sess, "A", "k", "p", self.raw, 0, retries=1)
         row = [r for r in self._api_rows() if r["event"] == "gemini_attempt"][0]
         self.assertEqual(row["gemini_status"], "UNAVAILABLE")
@@ -676,15 +677,15 @@ class GeminiLogFormatTests(unittest.TestCase):
                                      "details": [{"reason": "GenerateRequestsPerDayPerProject"}]}})
         sess = _ScriptedSession([_Resp(429, body)])
         with contextlib.redirect_stdout(io.StringIO()):
-            with self.assertRaisesRegex(gr.GeminiGaveUp, "daily quota hit"):
+            with self.assertRaisesRegex(gemini.GeminiGaveUp, "daily quota hit"):
                 gr.call_gemini(sess, "A", "k", "p", self.raw, 0, retries=3)
         self.assertEqual(sess.sent, 1)
 
 
 class DefaultModelTests(unittest.TestCase):
     def test_3_6_is_main_and_3_8_is_fallback(self):
-        self.assertEqual(gr.DEFAULT_MODEL, "gemini-3.6-flash")
-        self.assertEqual(gr.DEFAULT_FALLBACK_MODEL, "gemini-3.8-flash")
+        self.assertEqual(gemini.DEFAULT_MODEL, "gemini-3.6-flash")
+        self.assertEqual(gemini.DEFAULT_FALLBACK_MODEL, "gemini-3.8-flash")
 
 
 def _restore_history(value):
@@ -1145,41 +1146,41 @@ def _art(title, n):
 class MakeBatchesTests(unittest.TestCase):
     def test_fills_batches_in_order_up_to_char_limit(self):
         arts = [_art(t, 4000) for t in "abcd"]
-        batches = gr.make_batches(arts, max_articles=100, max_chars=10000)
+        batches = gemini.make_batches(arts, max_articles=100, max_chars=10000)
         self.assertEqual([[a["title"] for a in b] for b in batches], [["a", "b"], ["c", "d"]])
 
     def test_total_exactly_at_limit_stays_in_one_batch(self):
         arts = [_art("a", 5000), _art("b", 5000)]
-        self.assertEqual(len(gr.make_batches(arts, 100, 10000)), 1)
+        self.assertEqual(len(gemini.make_batches(arts, 100, 10000)), 1)
 
     def test_article_that_would_exceed_starts_next_batch(self):
         # 4000 + 4000 fits; adding 3000 would reach 11000, so "c" starts the next batch.
         arts = [_art("a", 4000), _art("b", 4000), _art("c", 3000)]
-        batches = gr.make_batches(arts, 100, 10000)
+        batches = gemini.make_batches(arts, 100, 10000)
         self.assertEqual([[a["title"] for a in b] for b in batches], [["a", "b"], ["c"]])
         # A small article after "c" still fits in c's batch (3000 + 1 is under the limit).
         arts = [_art("a", 4000), _art("b", 4000), _art("c", 3000), _art("d", 1)]
-        batches = gr.make_batches(arts, 100, 10000)
+        batches = gemini.make_batches(arts, 100, 10000)
         self.assertEqual([[a["title"] for a in b] for b in batches], [["a", "b"], ["c", "d"]])
 
     def test_max_articles_caps_a_batch(self):
         arts = [_art(t, 10) for t in "abc"]
-        batches = gr.make_batches(arts, max_articles=2, max_chars=100000)
+        batches = gemini.make_batches(arts, max_articles=2, max_chars=100000)
         self.assertEqual([[a["title"] for a in b] for b in batches], [["a", "b"], ["c"]])
 
     def test_oversize_article_gets_its_own_batch_and_nothing_is_dropped(self):
         arts = [_art("a", 6000), _art("b", 100)]
-        batches = gr.make_batches(arts, 100, 5000)
+        batches = gemini.make_batches(arts, 100, 5000)
         self.assertEqual([[a["title"] for a in b] for b in batches], [["a"], ["b"]])
 
     def test_size_counts_text_as_sent_to_prompt(self):
         # 6000-char text is cut to EXTRACT_CHARS before it goes into the prompt.
         arts = [_art("a", 50000), _art("b", 50000)]
-        self.assertEqual(len(gr.make_batches(arts, 100, 100000)), 1)
-        self.assertEqual(len(gr.make_batches(arts, 100, 11000)), 2)
+        self.assertEqual(len(gemini.make_batches(arts, 100, 100000)), 1)
+        self.assertEqual(len(gemini.make_batches(arts, 100, 11000)), 2)
 
     def test_empty_input(self):
-        self.assertEqual(gr.make_batches([], 100, 100000), [])
+        self.assertEqual(gemini.make_batches([], 100, 100000), [])
 
 
 class BatchReportTests(unittest.TestCase):
@@ -1891,7 +1892,7 @@ YEAR_IN_SRC_FACT = "Lorz ran a marathon in 1904 in St. Louis."
 
 class YearContextTests(unittest.TestCase):
     def run_case(self, fact, src, art, allow_year=False):
-        ctx = gr.context_years_for(fact, src, art)
+        ctx = verify.context_years_for(fact, src, art)
         return gr.verify_fact(fact, src, art, allow_year=allow_year, context_years=ctx), ctx
 
     def test_lorz_year_from_article_approved(self):
@@ -1926,7 +1927,7 @@ class YearContextTests(unittest.TestCase):
     def test_partial_digit_match_not_counted(self):
         # "19045" in the article must not count as support for "1904"
         art = "Catalogue number 19045 was issued."
-        self.assertEqual(gr.context_years_for("Issued in 1904 as catalogue 19045.", "Catalogue number 19045 was issued.", art), [])
+        self.assertEqual(verify.context_years_for("Issued in 1904 as catalogue 19045.", "Catalogue number 19045 was issued.", art), [])
 
 
 class CellStrategyTests(unittest.TestCase):
