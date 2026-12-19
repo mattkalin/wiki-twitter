@@ -15,7 +15,7 @@ import json
 from pathlib import Path
 
 from category_sources import CATEGORY_SOURCES
-from generate_rewrites import read_cache_entries
+from generate_rewrites import read_cache_entries, validate_config
 
 
 def category_slug(name: str) -> str:
@@ -28,6 +28,10 @@ def load_json(path: Path, default):
 
 
 def main():
+    try:
+        validate_config()
+    except ValueError as exc:
+        raise SystemExit(f"Config error: {exc}")
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--raw-dir", default="raw")
     p.add_argument("--review", default="review/candidates.json")

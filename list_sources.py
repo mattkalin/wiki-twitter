@@ -83,10 +83,10 @@ LISTS = {
     },
 }
 
-# --- Checks run at import (see check_lists). ---
+# --- Checks, called by validate_config() in generate_rewrites.py (see check_lists). ---
 def check_lists(lists):
-    """Raise ValueError on a bad entry. Runs at import, so a bad entry fails before any
-    Gemini call. Tests call it directly with a changed copy of LISTS."""
+    """Raise ValueError on a bad entry. The CLI calls it (via validate_config) before any
+    network or Gemini call. Tests call it directly with a changed copy of LISTS."""
 
     for _title, _settings in lists.items():
         _unknown = sorted(set(_settings) - set(SETTINGS))
@@ -126,8 +126,6 @@ def check_lists(lists):
     if _bad_patterns:
         raise ValueError("list_sources.py has invalid exclude_titles patterns: " + repr(_bad_patterns))
 
-
-check_lists(LISTS)
 
 # --- Derived tables read by generate_rewrites.py (names unchanged). ---
 

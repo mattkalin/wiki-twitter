@@ -10,7 +10,6 @@ assign-categories (no Gemini requests) and by `generate --fact-category` with no
 source flag. An empty list means the category can only come from a titles file.
 These names are starting points: check the dry-run output before using --write.
 """
-from categories import ALLOWED_CATEGORIES, check_sources_keys
 
 CATEGORY_SOURCES = {
     "animals": ["Category:Animals", "Category:Mammals", "Category:Birds", "Category:Fish",
@@ -44,5 +43,3 @@ CATEGORY_SOURCES = {
     "languages": ["Category:Lingua francas"],
     "actors": [],
 }
-
-check_sources_keys(CATEGORY_SOURCES, ALLOWED_CATEGORIES, "CATEGORY_SOURCES")

@@ -1,23 +1,22 @@
-"""Config checks for categories.py and list_sources.py. Run: python3 -m unittest -v test_config
+"""Config checks for categories.py, category_sources.py and list_sources.py.
 
-The validation in list_sources.py runs when the module is imported. The failure tests below load
-a copy of its source with one line changed, so each bad entry is checked without editing the file.
+Run: python3 -m unittest -v test_config
+
+Since step 8 the tables are not checked at import. generate_rewrites.validate_config() runs the
+checks, and the CLI calls it before any command. The validation tests call check_lists() and
+check_sources_keys() directly, on copies of the tables with one change each.
 """
+import ast
+import copy
+import contextlib
+import io
 import unittest
-from pathlib import Path
+from unittest import mock
 
 import categories
+import category_sources
+import generate_rewrites as gr
 import list_sources
-
-SOURCE = Path(list_sources.__file__).read_text(encoding="utf-8")
-
-
-def load_with(old, new):
-    """Run list_sources.py source with one substring replaced. Returns the namespace or raises."""
-    assert SOURCE.count(old) == 1, f"fixture text not unique in list_sources.py: {old!r}"
-    ns = {"__name__": "list_sources_variant"}
-    exec(compile(SOURCE.replace(old, new), "list_sources_variant.py", "exec"), ns)
-    return ns
 
 
 class CategoriesModuleTests(unittest.TestCase):
@@ -90,36 +89,94 @@ class ListSourcesRealConfigTests(unittest.TestCase):
 
 
 class ListSourcesValidationTests(unittest.TestCase):
-    """Each bad entry stops the module from loading, with a message naming the problem."""
+    """Each bad entry is rejected by check_lists(), with a message naming the problem."""
+
+    def _variant(self):
+        return copy.deepcopy(list_sources.LISTS)
 
     def test_unknown_category_in_list_sources_rejected(self):
+        lists = self._variant()
+        lists["List of Roman emperors"]["category"] = "emperors"
         with self.assertRaisesRegex(ValueError, "'emperors'"):
-            load_with('"category": "roman-emperors"', '"category": "emperors"')
+            list_sources.check_lists(lists)
 
     def test_entry_without_category_rejected(self):
-        # Replacing the category line leaves the entry with no 'category' setting.
+        lists = self._variant()
+        del lists["List of Roman emperors"]["category"]
         with self.assertRaisesRegex(ValueError, "has no 'category'"):
-            load_with('"category": "roman-emperors",  # not yet checked against a fixture',
-                      '"strategy": "all"')
+            list_sources.check_lists(lists)
 
     def test_misspelled_setting_name_rejected(self):
-        # A typo such as 'catgory' must fail at import, not be silently ignored.
+        # A typo such as 'catgory' must fail, not be silently ignored.
+        lists = self._variant()
+        entry = lists["List of British monarchs"]
+        entry["catgory"] = entry.pop("category")
         with self.assertRaisesRegex(ValueError, "unknown settings.*catgory"):
-            load_with('"category": "european-monarchs",',
-                      '"catgory": "european-monarchs",')
+            list_sources.check_lists(lists)
 
     def test_unknown_strategy_rejected(self):
+        lists = self._variant()
+        lists["List of British monarchs"]["strategy"] = "rows"
         with self.assertRaisesRegex(ValueError, "unknown strategies.*'rows'"):
-            load_with('"category": "european-monarchs",\n        "strategy": "row_subject",',
-                      '"category": "european-monarchs",\n        "strategy": "rows",')
+            list_sources.check_lists(lists)
 
     def test_invalid_exclude_pattern_rejected(self):
+        lists = self._variant()
+        lists["NFL Most Valuable Player Award"]["exclude_titles"] = "NFL season["
         with self.assertRaisesRegex(ValueError, "invalid exclude_titles"):
-            load_with('r" NFL season$"', 'r"NFL season[" ')
+            list_sources.check_lists(lists)
 
-    def test_valid_variant_loads(self):
-        ns = load_with('"category": "roman-emperors"', '"category": "popes"')
-        self.assertEqual(ns["LIST_SOURCES"]["List of Roman emperors"], "popes")
+    def test_valid_variant_passes(self):
+        lists = self._variant()
+        lists["List of Roman emperors"]["category"] = "popes"
+        list_sources.check_lists(lists)  # no exception
+        self.assertEqual(lists["List of Roman emperors"]["category"], "popes")
+
+
+class ValidateConfigTests(unittest.TestCase):
+    """validate_config() runs the checks, and the CLI runs it before any command."""
+
+    def test_shipped_config_passes(self):
+        gr.validate_config()  # no exception
+
+    def test_bad_category_source_key_is_named(self):
+        with mock.patch.dict(gr.CATEGORY_SOURCES, {"nope": []}, clear=False):
+            with self.assertRaisesRegex(ValueError, "CATEGORY_SOURCES uses categories.*nope"):
+                gr.validate_config()
+
+    def test_bad_list_entry_is_named(self):
+        bad = {"Bad List": {"category": "emperors"}}
+        with mock.patch.dict(list_sources.LISTS, bad):
+            with self.assertRaisesRegex(ValueError, "'Bad List' -> 'emperors'"):
+                gr.validate_config()
+
+    def test_importing_the_tables_runs_no_checks(self):
+        # Structural check: no module-level call to a check function in the two table modules.
+        for module in (list_sources, category_sources):
+            with open(module.__file__, encoding="utf-8") as f:
+                tree = ast.parse(f.read())
+            for node in tree.body:
+                if isinstance(node, ast.Expr) and isinstance(node.value, ast.Call):
+                    name = getattr(node.value.func, "id", "")
+                    self.assertNotIn(name, ("check_lists", "check_sources_keys"),
+                                     f"{module.__name__} runs {name}() at import")
+
+    def test_cli_refuses_bad_config_before_any_network_or_gemini_call(self):
+        bad = {"Bad List": {"category": "emperors"}}
+        err = io.StringIO()
+        with mock.patch.dict(list_sources.LISTS, bad), \
+             mock.patch.object(gr, "WikiClient") as wiki, \
+             mock.patch.object(gr, "call_gemini") as gemini_call, \
+             mock.patch("sys.argv", ["generate_rewrites.py", "list"]), \
+             contextlib.redirect_stderr(err):
+            with self.assertRaises(SystemExit) as ctx:
+                gr.main()
+        message = str(ctx.exception.code)  # sys.exit(message) carries the text as its code
+        self.assertTrue(message.startswith("Config error:"), message)
+        self.assertIn("'Bad List' -> 'emperors'", message)
+        wiki.assert_not_called()
+        gemini_call.assert_not_called()
+
 
 
 if __name__ == "__main__":

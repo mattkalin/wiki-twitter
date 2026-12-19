@@ -13,6 +13,7 @@ from unittest import mock
 import requests
 
 import categories
+import gemini
 import generate_rewrites as gr
 import list_parse
 import list_sources
@@ -220,20 +221,20 @@ class ApproveCategoryTests(unittest.TestCase):
 class FallbackTests(unittest.TestCase):
     def setUp(self):
         self.raw = Path(tempfile.mkdtemp())
-        self._orig = gr.call_gemini
+        self._orig = gemini.call_gemini
         self.calls = []
 
     def tearDown(self):
-        gr.call_gemini = self._orig
+        gemini.call_gemini = self._orig
 
     def _fake(self, outcomes):
-        def fake(session, model, key, prompt, raw_dir, batch_no, retries=None):
+        def fake(session, model, key, prompt, raw_dir, batch_no, retries=None, **kw):
             self.calls.append((model, retries))
             out = outcomes.pop(0)
             if isinstance(out, Exception):
                 raise out
             return out
-        gr.call_gemini = fake
+        gemini.call_gemini = fake
 
     def test_primary_success_no_fallback(self):
         self._fake(["ok"])
@@ -367,13 +368,12 @@ class CallGeminiLoggingTests(unittest.TestCase):
 
     def setUp(self):
         self.raw = Path(tempfile.mkdtemp())
-        self._saved = (gr.GEMINI_RETRY_BASE_S, gr.GEMINI_HEARTBEAT_S)
-        gr.GEMINI_RETRY_BASE_S = 0      # no real 60s waits in tests
-        gr.GEMINI_HEARTBEAT_S = 0.05
-        gr.RUN_ID = "test"
+        self._saved = (gemini.GEMINI_RETRY_BASE_S, gemini.GEMINI_HEARTBEAT_S)
+        gemini.GEMINI_RETRY_BASE_S = 0      # no real 60s waits in tests
+        gemini.GEMINI_HEARTBEAT_S = 0.05
 
     def tearDown(self):
-        gr.GEMINI_RETRY_BASE_S, gr.GEMINI_HEARTBEAT_S = self._saved
+        gemini.GEMINI_RETRY_BASE_S, gemini.GEMINI_HEARTBEAT_S = self._saved
 
     def _run(self, session, primary="A", fallback="B", prompt="p" * 40):
         out, err = io.StringIO(), io.StringIO()
@@ -579,11 +579,11 @@ class ArticleCacheTests(unittest.TestCase):
 class GeminiErrorCauseTests(unittest.TestCase):
     def setUp(self):
         self.raw = Path(tempfile.mkdtemp())
-        self._saved = (gr.GEMINI_RETRY_BASE_S, gr.GEMINI_HEARTBEAT_S)
-        gr.GEMINI_RETRY_BASE_S, gr.GEMINI_HEARTBEAT_S = 0, 0.05
+        self._saved = (gemini.GEMINI_RETRY_BASE_S, gemini.GEMINI_HEARTBEAT_S)
+        gemini.GEMINI_RETRY_BASE_S, gemini.GEMINI_HEARTBEAT_S = 0, 0.05
 
     def tearDown(self):
-        gr.GEMINI_RETRY_BASE_S, gr.GEMINI_HEARTBEAT_S = self._saved
+        gemini.GEMINI_RETRY_BASE_S, gemini.GEMINI_HEARTBEAT_S = self._saved
 
     def _gave_up_message(self, script, retries=2):
         sess = _ScriptedSession(script)
@@ -647,11 +647,11 @@ class ParseGeminiErrorTests(unittest.TestCase):
 class GeminiLogFormatTests(unittest.TestCase):
     def setUp(self):
         self.raw = Path(tempfile.mkdtemp())
-        self._saved = (gr.GEMINI_RETRY_BASE_S, gr.GEMINI_HEARTBEAT_S)
-        gr.GEMINI_RETRY_BASE_S, gr.GEMINI_HEARTBEAT_S = 0, 0.05
+        self._saved = (gemini.GEMINI_RETRY_BASE_S, gemini.GEMINI_HEARTBEAT_S)
+        gemini.GEMINI_RETRY_BASE_S, gemini.GEMINI_HEARTBEAT_S = 0, 0.05
 
     def tearDown(self):
-        gr.GEMINI_RETRY_BASE_S, gr.GEMINI_HEARTBEAT_S = self._saved
+        gemini.GEMINI_RETRY_BASE_S, gemini.GEMINI_HEARTBEAT_S = self._saved
 
     def _api_rows(self):
         return [json.loads(l) for l in (self.raw / "api-log.jsonl").read_text().splitlines()]
