@@ -15,6 +15,7 @@ from unittest import mock
 
 import categories
 import category_sources
+import cli
 import generate_rewrites as gr
 import list_sources
 
@@ -166,11 +167,12 @@ class ValidateConfigTests(unittest.TestCase):
         err = io.StringIO()
         with mock.patch.dict(list_sources.LISTS, bad), \
              mock.patch.object(gr, "WikiClient") as wiki, \
-             mock.patch.object(gr, "call_gemini") as gemini_call, \
+             mock.patch.object(gr, "call_gemini_with_fallback",
+                               side_effect=AssertionError("Gemini reached")) as gemini_call, \
              mock.patch("sys.argv", ["generate_rewrites.py", "list"]), \
              contextlib.redirect_stderr(err):
             with self.assertRaises(SystemExit) as ctx:
-                gr.main()
+                cli.main()
         message = str(ctx.exception.code)  # sys.exit(message) carries the text as its code
         self.assertTrue(message.startswith("Config error:"), message)
         self.assertIn("'Bad List' -> 'emperors'", message)
