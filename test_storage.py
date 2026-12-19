@@ -81,7 +81,6 @@ class ReExportTests(unittest.TestCase):
     def test_generate_rewrites_uses_the_same_functions(self):
         import generate_rewrites as gr
         self.assertIs(gr.write_json_atomic, storage.write_json_atomic)
-        self.assertIs(gr.known_titles, storage.known_titles)
 
 
 if __name__ == "__main__":

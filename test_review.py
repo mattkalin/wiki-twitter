@@ -18,6 +18,7 @@ from pathlib import Path
 from unittest import mock
 
 import categories
+import commands
 import generate_rewrites as gr
 import review
 from storage import load_candidates, write_json_atomic
@@ -205,7 +206,7 @@ class CategoryHelperTests(unittest.TestCase):
 class WrapperTests(unittest.TestCase):
     def test_generate_rewrites_wrappers_delegate_to_review(self):
         with mock.patch.object(review, "_set_status_and_maybe_publish") as s:
-            gr.cmd_reject(argparse.Namespace())
+            commands.cmd_reject(argparse.Namespace())
             s.assert_called_once()
             self.assertEqual(s.call_args.kwargs["approve"], False)
 

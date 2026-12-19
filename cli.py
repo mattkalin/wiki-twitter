@@ -1,7 +1,7 @@
 """Command-line entry point for generate_rewrites.py.
 
 Argument parsing and dispatch only. The cmd_* functions and validate_config live in
-generate_rewrites.py. Run the tool as `python3 generate_rewrites.py ...`, as before.
+commands.py. Run the tool as `python3 generate_rewrites.py ...`, as before.
 """
 import argparse
 import os
@@ -9,10 +9,7 @@ import sys
 
 import generate_rewrites as gr
 from gemini import DEFAULT_FALLBACK_MODEL, DEFAULT_MODEL
-from generate_rewrites import (
-    ALLOWED_CATEGORIES,
-    DEFAULT_BATCH_CHARS,
-    DEFAULT_BATCH_SIZE,
+from commands import (
     cmd_approve,
     cmd_assign_categories,
     cmd_batch_report,
@@ -22,6 +19,8 @@ from generate_rewrites import (
     cmd_reject,
     validate_config,
 )
+from categories import ALLOWED_CATEGORIES
+from generate_rewrites import DEFAULT_BATCH_CHARS, DEFAULT_BATCH_SIZE
 
 
 def main():

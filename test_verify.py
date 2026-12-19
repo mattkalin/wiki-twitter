@@ -59,7 +59,6 @@ class VerifyFactDirectTests(unittest.TestCase):
 class ReExportTests(unittest.TestCase):
     def test_generate_rewrites_uses_the_same_functions(self):
         import generate_rewrites as gr
-        self.assertIs(gr.verify_fact, verify.verify_fact)
         self.assertIs(gr.BANNED_PATTERNS, verify.BANNED_PATTERNS)
 
 

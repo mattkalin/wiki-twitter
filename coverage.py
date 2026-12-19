@@ -15,7 +15,8 @@ import json
 from pathlib import Path
 
 from category_sources import CATEGORY_SOURCES
-from generate_rewrites import read_cache_entries, validate_config
+from commands import validate_config
+from generate_rewrites import read_cache_entries
 
 
 def category_slug(name: str) -> str:

@@ -16,6 +16,7 @@ from unittest import mock
 import categories
 import category_sources
 import cli
+import commands
 import generate_rewrites as gr
 import list_sources
 
@@ -138,18 +139,18 @@ class ValidateConfigTests(unittest.TestCase):
     """validate_config() runs the checks, and the CLI runs it before any command."""
 
     def test_shipped_config_passes(self):
-        gr.validate_config()  # no exception
+        commands.validate_config()  # no exception
 
     def test_bad_category_source_key_is_named(self):
         with mock.patch.dict(gr.CATEGORY_SOURCES, {"nope": []}, clear=False):
             with self.assertRaisesRegex(ValueError, "CATEGORY_SOURCES uses categories.*nope"):
-                gr.validate_config()
+                commands.validate_config()
 
     def test_bad_list_entry_is_named(self):
         bad = {"Bad List": {"category": "emperors"}}
         with mock.patch.dict(list_sources.LISTS, bad):
             with self.assertRaisesRegex(ValueError, "'Bad List' -> 'emperors'"):
-                gr.validate_config()
+                commands.validate_config()
 
     def test_importing_the_tables_runs_no_checks(self):
         # Structural check: no module-level call to a check function in the two table modules.
@@ -166,7 +167,7 @@ class ValidateConfigTests(unittest.TestCase):
         bad = {"Bad List": {"category": "emperors"}}
         err = io.StringIO()
         with mock.patch.dict(list_sources.LISTS, bad), \
-             mock.patch.object(gr, "WikiClient") as wiki, \
+             mock.patch.object(commands, "WikiClient") as wiki, \
              mock.patch.object(gr, "call_gemini_with_fallback",
                                side_effect=AssertionError("Gemini reached")) as gemini_call, \
              mock.patch("sys.argv", ["generate_rewrites.py", "list"]), \

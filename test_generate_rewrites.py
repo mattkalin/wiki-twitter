@@ -15,6 +15,8 @@ import requests
 import categories
 import gemini
 import verify
+import commands
+import storage
 import generate_rewrites as gr
 import list_parse
 import list_sources
@@ -28,31 +30,31 @@ GOOD_FACT = "Benjamin Franklin calculated that America's population was doubling
 
 class VerifyFactTests(unittest.TestCase):
     def test_good_fact_passes(self):
-        self.assertIsNone(gr.verify_fact(GOOD_FACT, GOOD_SRC, ARTICLE))
+        self.assertIsNone(verify.verify_fact(GOOD_FACT, GOOD_SRC, ARTICLE))
 
     def test_fake_source_sentence_rejected(self):
-        reason = gr.verify_fact(GOOD_FACT, "Franklin invented the bicycle in 1801.", ARTICLE)
+        reason = verify.verify_fact(GOOD_FACT, "Franklin invented the bicycle in 1801.", ARTICLE)
         self.assertIn("verbatim", reason)
 
     def test_number_not_in_source_rejected(self):
         fact = "Benjamin Franklin calculated that America's population was doubling every 40 years."
-        self.assertIn("number 40", gr.verify_fact(fact, GOOD_SRC, ARTICLE))
+        self.assertIn("number 40", verify.verify_fact(fact, GOOD_SRC, ARTICLE))
 
     def test_leading_pronoun_rejected(self):
         fact = "He calculated that America's population was doubling every 20 years."
-        self.assertEqual(gr.verify_fact(fact, GOOD_SRC, ARTICLE), "unresolved pronoun at start")
+        self.assertEqual(verify.verify_fact(fact, GOOD_SRC, ARTICLE), "unresolved pronoun at start")
 
     def test_too_short_rejected(self):
-        self.assertIn("length", gr.verify_fact("Too short.", GOOD_SRC, ARTICLE))
+        self.assertIn("length", verify.verify_fact("Too short.", GOOD_SRC, ARTICLE))
 
     def test_too_long_rejected(self):
         fact = "Benjamin Franklin " + "very " * 60 + "calculated things."
-        self.assertIn("length", gr.verify_fact(fact, GOOD_SRC, ARTICLE))
+        self.assertIn("length", verify.verify_fact(fact, GOOD_SRC, ARTICLE))
 
     def test_whitespace_normalized_in_match(self):
         art = "Franklin flew\na kite in 1752 during a storm."
         src = "Franklin flew a kite in 1752 during a storm."
-        self.assertIsNone(gr.verify_fact("Franklin flew a kite in 1752 during a storm.", src, art))
+        self.assertIsNone(verify.verify_fact("Franklin flew a kite in 1752 during a storm.", src, art))
 
 
 class ApproveRejectTests(unittest.TestCase):
@@ -73,8 +75,8 @@ class ApproveRejectTests(unittest.TestCase):
         return a
 
     def test_approve_moves_to_facts_and_skips_duplicates(self):
-        gr.cmd_approve(self._args(["benjamin-franklin-1"]))
-        gr.cmd_approve(self._args(["benjamin-franklin-1"]))
+        commands.cmd_approve(self._args(["benjamin-franklin-1"]))
+        commands.cmd_approve(self._args(["benjamin-franklin-1"]))
         facts = json.loads(self.facts.read_text())
         self.assertEqual(len(facts), 1)
         self.assertEqual(facts[0]["id"], "benjamin-franklin-1")
@@ -83,7 +85,7 @@ class ApproveRejectTests(unittest.TestCase):
         self.assertEqual(facts[0]["category"], "animals")
 
     def test_reject_sets_status_and_writes_no_facts(self):
-        gr.cmd_reject(self._args(["benjamin-franklin-1"]))
+        commands.cmd_reject(self._args(["benjamin-franklin-1"]))
         self.assertEqual(json.loads(self.review.read_text())[0]["status"], "rejected")
         self.assertFalse(self.facts.exists())
 
@@ -126,7 +128,7 @@ class BannedWordTests(unittest.TestCase):
     ART = "Franklin was a printer. Shakespeare died on his birthday in 1616.\nThe executive board met."
 
     def _check(self, fact, src):
-        return gr.verify_fact(fact, src, self.ART)
+        return verify.verify_fact(fact, src, self.ART)
 
     def test_death_fact_allowed(self):
         src = "Shakespeare died on his birthday in 1616."
@@ -197,7 +199,7 @@ class ApproveCategoryTests(unittest.TestCase):
 
     def test_candidate_without_category_not_approved(self):
         gr.write_json_atomic(self.review, [self._cand("old-1", None)])
-        gr.cmd_approve(self._args(["old-1"]))
+        commands.cmd_approve(self._args(["old-1"]))
         self.assertEqual(json.loads(self.facts.read_text()), [])
         self.assertEqual(json.loads(self.review.read_text())[0]["status"], "pending")
 
@@ -205,8 +207,8 @@ class ApproveCategoryTests(unittest.TestCase):
         gr.write_json_atomic(self.review, [self._cand("a-1", "animals"),
                                            self._cand("a-2", "animals"),
                                            self._cand("c-1", "chemistry")])
-        gr.cmd_approve(self._args(["a-1", "a-2"], cap=1))
-        gr.cmd_approve(self._args(["c-1"], cap=1))
+        commands.cmd_approve(self._args(["a-1", "a-2"], cap=1))
+        commands.cmd_approve(self._args(["c-1"], cap=1))
         facts = json.loads(self.facts.read_text())
         self.assertEqual(sorted(f["id"] for f in facts), ["a-1", "c-1"])
         statuses = {c["id"]: c["status"] for c in json.loads(self.review.read_text())}
@@ -215,7 +217,7 @@ class ApproveCategoryTests(unittest.TestCase):
     def test_no_cap_by_default(self):
         gr.write_json_atomic(self.review, [self._cand("a-1", "animals"),
                                            self._cand("a-2", "animals")])
-        gr.cmd_approve(self._args(["a-1", "a-2"]))
+        commands.cmd_approve(self._args(["a-1", "a-2"]))
         self.assertEqual(len(json.loads(self.facts.read_text())), 2)
 
 
@@ -273,11 +275,10 @@ class AssignCategoryTests(unittest.TestCase):
         gr.fetch_direct_categories = self._orig
 
     def test_allowed_categories_come_from_categories_module(self):
-        self.assertEqual(gr.ALLOWED_CATEGORIES, categories.ALLOWED_CATEGORIES)
-        self.assertIn("us-states", gr.ALLOWED_CATEGORIES)
+        self.assertIn("us-states", categories.ALLOWED_CATEGORIES)
 
     def test_category_sources_only_use_allowed_categories(self):
-        self.assertTrue(set(gr.CATEGORY_SOURCES) <= gr.ALLOWED_CATEGORIES)
+        self.assertTrue(set(gr.CATEGORY_SOURCES) <= categories.ALLOWED_CATEGORIES)
 
     def test_match_single_multiple_none(self):
         self.assertEqual(gr.match_categories({"Category:States of the United States"}),
@@ -306,7 +307,7 @@ class AssignCategoryTests(unittest.TestCase):
         path = self.tmp / "candidates.json"
         gr.write_json_atomic(path, [self._cand("w-1", "Wisconsin", "Wisconsin has lakes.")])
         gr.fetch_direct_categories = lambda c, titles: {"Wisconsin": {"Category:States of the United States"}}
-        gr.cmd_assign_categories(self._args(path, write=False))
+        commands.cmd_assign_categories(self._args(path, write=False))
         self.assertNotIn("category", json.loads(path.read_text())[0])
 
     def test_write_assigns_only_unambiguous_matches(self):
@@ -320,7 +321,7 @@ class AssignCategoryTests(unittest.TestCase):
             "Wisconsin": {"Category:States of the United States"},
             "Qatar": {"Category:Countries in Asia"},
         }
-        gr.cmd_assign_categories(self._args(path, write=True))
+        commands.cmd_assign_categories(self._args(path, write=True))
         items = {c["id"]: c for c in json.loads(path.read_text())}
         self.assertEqual(items["w-1"]["category"], "us-states")
         self.assertNotIn("category", items["q-1"])
@@ -331,7 +332,7 @@ class AssignCategoryTests(unittest.TestCase):
         path = self.tmp / "candidates.json"
         gr.write_json_atomic(path, [self._cand("w-2", "Wisconsin", "Wisconsin had a drug trade.")])
         gr.fetch_direct_categories = lambda c, titles: {"Wisconsin": {"Category:States of the United States"}}
-        gr.cmd_assign_categories(self._args(path, write=True))
+        commands.cmd_assign_categories(self._args(path, write=True))
         self.assertNotIn("category", json.loads(path.read_text())[0])
 
 
@@ -915,7 +916,7 @@ class CacheStatusTests(unittest.TestCase):
         a.raw_dir = str(self.raw)
         out = io.StringIO()
         with contextlib.redirect_stdout(out):
-            gr.cmd_cache_status(a)
+            commands.cmd_cache_status(a)
         return out.getvalue()
 
     def _processed(self, titles):
@@ -990,7 +991,7 @@ class CategoryMergeTests(unittest.TestCase):
         a = A(); a.raw_dir = str(self.raw)
         out = io.StringIO()
         with contextlib.redirect_stdout(out):
-            gr.cmd_cache_status(a)
+            commands.cmd_cache_status(a)
         text = out.getvalue()
         self.assertIn("1 cached articles, 1 with no successful Gemini run.", text)
         self.assertRegex(text, r"european-history\s+1")
@@ -1005,7 +1006,7 @@ class CategoryMergeTests(unittest.TestCase):
         a = A(); a.raw_dir = str(self.raw)
         out = io.StringIO()
         with contextlib.redirect_stdout(out):
-            gr.cmd_cache_status(a)
+            commands.cmd_cache_status(a)
         self.assertIn("unknown", out.getvalue())
         self.assertIn("Rerun a fact-category generate", out.getvalue())
 
@@ -1110,11 +1111,11 @@ class ResolveFactCategoryTests(unittest.TestCase):
             raw_dir=tempfile.mkdtemp(), subcategories=False, depth=None,
             max_categories=100, refetch=False, review="review/candidates.json")
         with mock.patch.object(gr, "load_api_key", return_value="k"), \
-             mock.patch.object(gr, "WikiClient") as client, \
+             mock.patch.object(commands, "WikiClient") as client, \
              mock.patch.object(gr, "pick_titles") as pick, \
              contextlib.redirect_stderr(io.StringIO()):
             with self.assertRaises(SystemExit) as ctx:
-                gr.cmd_generate(args)
+                commands.cmd_generate(args)
         self.assertIn("not in any CATEGORY_SOURCES list", str(ctx.exception.code))
         client.assert_not_called()
         pick.assert_not_called()
@@ -1132,10 +1133,10 @@ class ResolveFactCategoryTests(unittest.TestCase):
             pass
 
         with mock.patch.object(gr, "load_api_key", return_value="k"), \
-             mock.patch.object(gr, "WikiClient"), \
+             mock.patch.object(commands, "WikiClient"), \
              mock.patch.object(gr, "pick_titles", side_effect=Stop) as pick:
             with self.assertRaises(Stop):
-                gr.cmd_generate(args)
+                commands.cmd_generate(args)
         self.assertEqual(args.fact_category, "popes")
         pick.assert_called_once()
 
@@ -1191,7 +1192,7 @@ class BatchReportTests(unittest.TestCase):
         import argparse
         out = io.StringIO()
         with contextlib.redirect_stdout(out):
-            gr.cmd_batch_report(argparse.Namespace(raw_dir=str(raw)))
+            commands.cmd_batch_report(argparse.Namespace(raw_dir=str(raw)))
         return out.getvalue()
 
     def test_buckets_outcomes_by_prompt_size(self):
@@ -1228,30 +1229,30 @@ class VerifyFactYearTests(unittest.TestCase):
 
     def test_year_qualifier_rejected_by_default(self):
         fact = "As of 2026, Benjamin Franklin calculated that America's population was doubling every 20 years."
-        self.assertIn("number 2026", gr.verify_fact(fact, GOOD_SRC, ARTICLE))
+        self.assertIn("number 2026", verify.verify_fact(fact, GOOD_SRC, ARTICLE))
 
     def test_year_qualifier_allowed_with_flag(self):
         fact = "As of 2026, Benjamin Franklin calculated that America's population was doubling every 20 years."
-        self.assertIsNone(gr.verify_fact(fact, GOOD_SRC, ARTICLE, allow_year=True))
+        self.assertIsNone(verify.verify_fact(fact, GOOD_SRC, ARTICLE, allow_year=True))
 
     def test_other_new_number_still_rejected_with_flag(self):
         fact = "As of 2026, Benjamin Franklin calculated that America's population was doubling every 40 years."
-        self.assertIn("number 40", gr.verify_fact(fact, GOOD_SRC, ARTICLE, allow_year=True))
+        self.assertIn("number 40", verify.verify_fact(fact, GOOD_SRC, ARTICLE, allow_year=True))
 
     def test_year_without_as_of_still_rejected_with_flag(self):
         fact = "In 2026, Benjamin Franklin calculated that America's population was doubling every 20 years."
-        self.assertIn("number 2026", gr.verify_fact(fact, GOOD_SRC, ARTICLE, allow_year=True))
+        self.assertIn("number 2026", verify.verify_fact(fact, GOOD_SRC, ARTICLE, allow_year=True))
 
     def test_only_one_qualifier_is_exempt(self):
         fact = ("As of 2026, Benjamin Franklin calculated that America's population was doubling "
                 "every 20 years, as of 2027.")
-        self.assertIn("number 2027", gr.verify_fact(fact, GOOD_SRC, ARTICLE, allow_year=True))
+        self.assertIn("number 2027", verify.verify_fact(fact, GOOD_SRC, ARTICLE, allow_year=True))
 
     def test_year_in_source_needs_no_flag(self):
         src = "Franklin's population estimate, as of 2013, was doubling every 20 years."
         art = "Benjamin Franklin was an American polymath. " + src
         fact = "As of 2013, Benjamin Franklin's population estimate was doubling every 20 years."
-        self.assertIsNone(gr.verify_fact(fact, src, art))
+        self.assertIsNone(verify.verify_fact(fact, src, art))
 
 
 class FindArticleTextTests(unittest.TestCase):
@@ -1300,7 +1301,7 @@ class ApproveWithFactTests(unittest.TestCase):
         return json.loads(self.facts.read_text()) if self.facts.exists() else []
 
     def test_replacement_fact_approved_and_original_kept(self):
-        gr.cmd_approve(self._args(["benjamin-franklin-1"], fact=self.NEW_FACT))
+        commands.cmd_approve(self._args(["benjamin-franklin-1"], fact=self.NEW_FACT))
         self.assertEqual(self._candidate()["status"], "approved")
         self.assertEqual(self._candidate()["original_fact"], GOOD_FACT)
         self.assertIn("reworded_at", self._candidate())
@@ -1311,40 +1312,40 @@ class ApproveWithFactTests(unittest.TestCase):
 
     def test_replacement_with_unsupported_number_not_approved(self):
         bad = "Benjamin Franklin calculated that America's population doubled every 40 years."
-        gr.cmd_approve(self._args(["benjamin-franklin-1"], fact=bad))
+        commands.cmd_approve(self._args(["benjamin-franklin-1"], fact=bad))
         self.assertEqual(self._candidate()["status"], "pending")
         self.assertNotIn("original_fact", self._candidate())
         self.assertEqual(self._facts(), [])
 
     def test_year_qualifier_needs_flag(self):
         fact = "As of 2026, " + self.NEW_FACT[0].lower() + self.NEW_FACT[1:]
-        gr.cmd_approve(self._args(["benjamin-franklin-1"], fact=fact))
+        commands.cmd_approve(self._args(["benjamin-franklin-1"], fact=fact))
         self.assertEqual(self._candidate()["status"], "pending")
-        gr.cmd_approve(self._args(["benjamin-franklin-1"], fact=fact, allow_year=True))
+        commands.cmd_approve(self._args(["benjamin-franklin-1"], fact=fact, allow_year=True))
         self.assertEqual(self._candidate()["status"], "approved")
         self.assertEqual(json.loads(self.facts.read_text())[0]["fact"], fact)
 
     def test_fact_needs_exactly_one_id(self):
-        gr.cmd_approve(self._args(["benjamin-franklin-1", "benjamin-franklin-1"], fact=self.NEW_FACT))
+        commands.cmd_approve(self._args(["benjamin-franklin-1", "benjamin-franklin-1"], fact=self.NEW_FACT))
         self.assertEqual(self._candidate()["status"], "pending")
         self.assertEqual(self._facts(), [])
 
     def test_fact_refused_on_already_approved_candidate(self):
-        gr.cmd_approve(self._args(["benjamin-franklin-1"]))
-        gr.cmd_approve(self._args(["benjamin-franklin-1"], fact=self.NEW_FACT))
+        commands.cmd_approve(self._args(["benjamin-franklin-1"]))
+        commands.cmd_approve(self._args(["benjamin-franklin-1"], fact=self.NEW_FACT))
         self.assertEqual(self._candidate()["fact"], GOOD_FACT)
         self.assertNotIn("original_fact", self._candidate())
 
     def test_fact_refused_without_cached_article(self):
         a = self._args(["benjamin-franklin-1"], fact=self.NEW_FACT)
         a.raw_dir = str(self.tmp / "no-such-raw")
-        gr.cmd_approve(a)
+        commands.cmd_approve(a)
         self.assertEqual(self._candidate()["status"], "pending")
         self.assertEqual(self._facts(), [])
 
     def test_reject_path_ignores_fact_argument(self):
         a = self._args(["benjamin-franklin-1"], fact=self.NEW_FACT)
-        gr.cmd_reject(a)
+        commands.cmd_reject(a)
         self.assertEqual(self._candidate()["status"], "rejected")
         self.assertNotIn("original_fact", self._candidate())
 
@@ -1556,12 +1557,12 @@ class KnownTitlesTests(unittest.TestCase):
             {"title": "Rejected One", "status": "rejected"},
             {"title": "Pending One", "status": "pending"}])
         gr.write_json_atomic(tmp / "facts.json", [{"id": "x", "title": "Published One"}])
-        self.assertEqual(gr.known_titles(raw, tmp / "candidates.json", tmp / "facts.json"),
+        self.assertEqual(storage.known_titles(raw, tmp / "candidates.json", tmp / "facts.json"),
                          {"Empty Article", "Rejected One", "Pending One", "Published One"})
 
     def test_missing_files_give_empty_set(self):
         tmp = Path(tempfile.mkdtemp())
-        self.assertEqual(gr.known_titles(tmp / "raw", tmp / "c.json", tmp / "f.json"), set())
+        self.assertEqual(storage.known_titles(tmp / "raw", tmp / "c.json", tmp / "f.json"), set())
 
 
 class ExcludeBeforeLimitTests(unittest.TestCase):
@@ -1603,13 +1604,13 @@ class ListDryRunTests(unittest.TestCase):
         wiki = _ListWiki(PLAN_WIKITEXT, PLAN_PAGES, PLAN_REDIRECTS)
         out = io.StringIO()
         with mock.patch.dict(gr.LIST_SOURCES, {"List of Fake": "european-monarchs"}), \
-             mock.patch.object(gr, "WikiClient", return_value=wiki), \
+             mock.patch.object(commands, "WikiClient", return_value=wiki), \
              mock.patch.object(gr, "load_api_key", return_value=None), \
              mock.patch.object(gr, "call_gemini_with_fallback",
                                side_effect=AssertionError("Gemini reached in dry run")) as gemini, \
              mock.patch.object(gr, "fetch_bodies") as bodies, \
              contextlib.redirect_stdout(out):
-            rc = gr.cmd_generate(self._args())
+            rc = commands.cmd_generate(self._args())
         self.assertEqual(rc, 0)
         gemini.assert_not_called()
         bodies.assert_not_called()
@@ -1619,14 +1620,14 @@ class ListDryRunTests(unittest.TestCase):
     def test_dry_run_is_refused_without_list(self):
         with self.assertRaises(SystemExit):
             with contextlib.redirect_stdout(io.StringIO()):
-                gr.cmd_generate(self._args(list=None, titles=str(self.tmp / "t.txt")))
+                commands.cmd_generate(self._args(list=None, titles=str(self.tmp / "t.txt")))
 
     def test_unregistered_list_stops_before_any_network_call(self):
         wiki = _ListWiki(PLAN_WIKITEXT, PLAN_PAGES, PLAN_REDIRECTS)
-        with mock.patch.object(gr, "WikiClient", return_value=wiki), \
+        with mock.patch.object(commands, "WikiClient", return_value=wiki), \
              contextlib.redirect_stderr(io.StringIO()):
             with self.assertRaises(SystemExit) as ctx:
-                gr.cmd_generate(self._args(list="List of Nothing"))
+                commands.cmd_generate(self._args(list="List of Nothing"))
         self.assertIn("not in LIST_SOURCES", str(ctx.exception.code))
         self.assertEqual(wiki.actions, [])
 
@@ -1730,26 +1731,26 @@ class MultiPartSourceTests(unittest.TestCase):
     FACT = "Benjamin Franklin, an American polymath, flew a kite during a thunderstorm in 1752."
 
     def test_joined_parts_that_are_each_verbatim_pass(self):
-        self.assertIsNone(gr.verify_fact(self.FACT, self.SRC, ARTICLE))
+        self.assertIsNone(verify.verify_fact(self.FACT, self.SRC, ARTICLE))
 
     def test_one_part_missing_from_article_rejected(self):
         src = "Benjamin Franklin was an American polymath. ... Franklin invented the bicycle."
-        self.assertIn("verbatim", gr.verify_fact(self.FACT, src, ARTICLE))
+        self.assertIn("verbatim", verify.verify_fact(self.FACT, src, ARTICLE))
 
     def test_whole_joined_string_is_not_required_to_be_contiguous(self):
         # Parts are in the article but not next to each other, so the joined string is not a substring.
         self.assertNotIn(self.SRC, ARTICLE)
-        self.assertIsNone(gr.verify_fact(self.FACT, self.SRC, ARTICLE))
+        self.assertIsNone(verify.verify_fact(self.FACT, self.SRC, ARTICLE))
 
     def test_number_from_later_part_is_allowed(self):
-        self.assertIsNone(gr.verify_fact(self.FACT, self.SRC, ARTICLE))
+        self.assertIsNone(verify.verify_fact(self.FACT, self.SRC, ARTICLE))
 
     def test_number_in_no_part_still_rejected(self):
         fact = "Benjamin Franklin, an American polymath, flew a kite during a thunderstorm in 1790."
-        self.assertIn("number 1790", gr.verify_fact(fact, self.SRC, ARTICLE))
+        self.assertIn("number 1790", verify.verify_fact(fact, self.SRC, ARTICLE))
 
     def test_empty_part_rejected(self):
-        self.assertIn("verbatim", gr.verify_fact(self.FACT, "Benjamin Franklin was an American polymath. ... ", ARTICLE))
+        self.assertIn("verbatim", verify.verify_fact(self.FACT, "Benjamin Franklin was an American polymath. ... ", ARTICLE))
 
 
 class MultiPartApproveTests(unittest.TestCase):
@@ -1777,7 +1778,7 @@ class MultiPartApproveTests(unittest.TestCase):
         return a
 
     def test_rewrite_checked_against_joined_source_is_approved(self):
-        gr.cmd_approve(self._args(self.FACT))
+        commands.cmd_approve(self._args(self.FACT))
         self.assertEqual(json.loads(self.review.read_text())[0]["status"], "approved")
         self.assertEqual(json.loads(self.facts.read_text())[0]["fact"], self.FACT)
 
@@ -1893,7 +1894,7 @@ YEAR_IN_SRC_FACT = "Lorz ran a marathon in 1904 in St. Louis."
 class YearContextTests(unittest.TestCase):
     def run_case(self, fact, src, art, allow_year=False):
         ctx = verify.context_years_for(fact, src, art)
-        return gr.verify_fact(fact, src, art, allow_year=allow_year, context_years=ctx), ctx
+        return verify.verify_fact(fact, src, art, allow_year=allow_year, context_years=ctx), ctx
 
     def test_lorz_year_from_article_approved(self):
         reason, ctx = self.run_case(LORZ_FACT, LORZ_SRC, LORZ_ART)
