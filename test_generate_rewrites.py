@@ -1604,7 +1604,8 @@ class ListDryRunTests(unittest.TestCase):
         with mock.patch.dict(gr.LIST_SOURCES, {"List of Fake": "european-monarchs"}), \
              mock.patch.object(gr, "WikiClient", return_value=wiki), \
              mock.patch.object(gr, "load_api_key", return_value=None), \
-             mock.patch.object(gr, "call_gemini") as gemini, \
+             mock.patch.object(gr, "call_gemini_with_fallback",
+                               side_effect=AssertionError("Gemini reached in dry run")) as gemini, \
              mock.patch.object(gr, "fetch_bodies") as bodies, \
              contextlib.redirect_stdout(out):
             rc = gr.cmd_generate(self._args())
