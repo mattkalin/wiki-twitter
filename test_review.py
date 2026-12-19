@@ -208,7 +208,7 @@ class WrapperTests(unittest.TestCase):
         with mock.patch.object(review, "_set_status_and_maybe_publish") as s:
             commands.cmd_reject(argparse.Namespace())
             s.assert_called_once()
-            self.assertEqual(s.call_args.kwargs["approve"], False)
+            self.assertEqual(s.call_args[1]["approve"], False)
 
 
 if __name__ == "__main__":
