@@ -16,6 +16,7 @@ import categories
 import gemini
 import verify
 import commands
+import notify as notify_module
 import storage
 import generate_rewrites as gr
 import list_parse
@@ -2065,6 +2066,47 @@ class SeasFilterTests(unittest.TestCase):
         self.assertFalse(self._excluded("Bay of Kotor"))
         self.assertFalse(self._excluded("Irish Sea"))
         self.assertFalse(self._excluded("Caspian Sea Basin"))
+
+
+class NotifyInjectionTests(unittest.TestCase):
+    def test_test_runs_do_not_use_the_real_sound(self):
+        # Guard: if the module silence in setUpModule is ever removed, this fails.
+        self.assertIsNot(commands.notify, notify_module.notify)
+
+    def test_injected_notifier_gets_the_nothing_new_message(self):
+        tmp = Path(tempfile.mkdtemp())
+        args = argparse.Namespace(
+            titles=None, category=None, pageviews_month=None, list="List of Fake",
+            fact_category=None, limit=None, contact="you@example.com", delay=0.0,
+            raw_dir=str(tmp / "raw"), review=str(tmp / "candidates.json"),
+            facts=str(tmp / "facts.json"), refetch=False, dry_run=False,
+            model="m", fallback_model=None, batch_size=10, batch_chars=1000,
+            llm_delay=0.0, subcategories=False, depth=None, max_categories=100,
+            status="pending")
+        wiki = _ListWiki(PLAN_WIKITEXT, PLAN_PAGES, PLAN_REDIRECTS)
+        fake = mock.Mock()
+        with mock.patch.dict(gr.LIST_SOURCES, {"List of Fake": "european-monarchs"}), \
+             mock.patch.object(commands, "WikiClient", return_value=wiki), \
+             mock.patch.object(gr, "load_api_key", return_value="KEY"), \
+             mock.patch.object(commands, "load_processed", return_value={"Alpha", "Target"}), \
+             contextlib.redirect_stdout(io.StringIO()):
+            rc = commands.cmd_generate(args, notifier=fake)
+        self.assertEqual(rc, 0)
+        fake.assert_called_once_with("Nothing new to generate")
+
+
+_notify_patch = None
+
+
+def setUpModule():
+    # Silence the real sound for every test in this module (see NotifyInjectionTests).
+    global _notify_patch
+    _notify_patch = mock.patch.object(commands, "notify")
+    _notify_patch.start()
+
+
+def tearDownModule():
+    _notify_patch.stop()
 
 
 if __name__ == "__main__":

@@ -218,5 +218,19 @@ class GenerateCharacterization(_Base):
         self.assertEqual(len(json.loads(self.review.read_text())), 1)
 
 
+_notify_patch = None
+
+
+def setUpModule():
+    # Silence the real sound for every test in this module (see NotifyInjectionTests).
+    global _notify_patch
+    _notify_patch = mock.patch.object(commands, "notify")
+    _notify_patch.start()
+
+
+def tearDownModule():
+    _notify_patch.stop()
+
+
 if __name__ == "__main__":
     unittest.main()

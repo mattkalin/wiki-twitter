@@ -25,7 +25,9 @@ from wiki_client import WikiClient
 
 import generate_rewrites as gr
 
-def cmd_generate(args):
+def cmd_generate(args, notifier=None):
+    if notifier is None:
+        notifier = notify  # real sound unless a caller (a test) passes its own
     run = gr.Run.new()
     list_title = getattr(args, "list", None)
     dry_run = getattr(args, "dry_run", False)
@@ -94,7 +96,7 @@ def cmd_generate(args):
     todo = [t for t in selected if t not in done]
     print(f"Selected {len(selected)} titles, {len(todo)} not yet processed.")
     if not todo:
-        notify("Nothing new to generate")
+        notifier("Nothing new to generate")
         return 0
 
     print(f"Fetching article text: {len(todo)} Wikipedia requests (one per title)...", flush=True)
@@ -196,13 +198,13 @@ def cmd_generate(args):
         gr.write_json_atomic(processed_path, sorted(processed))
         print(f"\nStopped: {exc}\nProgress saved. Rerun later to resume.", file=sys.stderr)
         _print_stats(stats, time.perf_counter() - run_t0)
-        notify(f"Generate stopped: {stats.get('facts_accepted', 0)} facts so far. Rerun to resume")
+        notifier(f"Generate stopped: {stats.get('facts_accepted', 0)} facts so far. Rerun to resume")
         return 2
 
     _print_stats(stats, time.perf_counter() - run_t0)
     pending = sum(c['status'] == 'pending' for c in candidates)
     print(f"Review file: {review} ({pending} pending)")
-    notify(f"Generate finished: {stats.get('facts_accepted', 0)} facts, {pending} pending review")
+    notifier(f"Generate finished: {stats.get('facts_accepted', 0)} facts, {pending} pending review")
     return 0
 
 
