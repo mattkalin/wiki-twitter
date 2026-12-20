@@ -1241,7 +1241,7 @@ class BatchReportTests(unittest.TestCase):
     def test_thirty_points_prints_r_without_statistics_correlation(self):
         # Regression: statistics.correlation is missing on Python 3.7, so the report must not
         # depend on it. Making it raise AttributeError copies that condition on any version.
-        with mock.patch("statistics.correlation", side_effect=AttributeError("no correlation")):
+        with mock.patch("statistics.correlation", side_effect=AttributeError("no correlation"), create=True):
             out = self._run_report(self._thirty_point_events())
         self.assertRegex(out, r"prompt size vs failed attempt .*: r = [+-]\d\.\d\d \(n=30\)")
         self.assertRegex(out, r"prompt size vs batch with no usable result: r = [+-]\d\.\d\d \(n=30\)")
