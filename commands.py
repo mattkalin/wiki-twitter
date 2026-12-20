@@ -6,6 +6,7 @@ time, so tests that patch gr.<name> still intercept those calls.
 """
 import datetime as dt
 import json
+import math
 import statistics
 import sys
 import time
@@ -321,6 +322,22 @@ def cmd_cache_status(args):
               "generate that includes these pages to label them.")
 
 
+def _pearson(xs, ys):
+    """Pearson r for two equal-length series, or None when either has no variation.
+
+    Written by hand so it runs on Python 3.7+ (the stdlib correlation function needs 3.10).
+    """
+    if len(set(xs)) < 2 or len(set(ys)) < 2:
+        return None
+    n = len(xs)
+    mx = sum(xs) / n
+    my = sum(ys) / n
+    sxy = sum((x - mx) * (y - my) for x, y in zip(xs, ys))
+    sxx = sum((x - mx) ** 2 for x in xs)
+    syy = sum((y - my) ** 2 for y in ys)
+    return sxy / math.sqrt(sxx * syy)
+
+
 def cmd_batch_report(args):
     """Gemini batch outcomes by prompt size, from raw/api-log.jsonl. Reads the log only."""
     log_path = Path(args.raw_dir) / gr.API_LOG_NAME
@@ -399,9 +416,8 @@ def cmd_batch_report(args):
         if len(xs) < 30:
             print(f"{label}: n={len(xs)}, too few for a useful estimate (aim for 30+)")
             return
-        try:
-            r = statistics.correlation(xs, ys)
-        except statistics.StatisticsError:
+        r = _pearson(xs, ys)
+        if r is None:
             print(f"{label}: no variation to correlate")
             return
         print(f"{label}: r = {r:+.2f} (n={len(xs)})")

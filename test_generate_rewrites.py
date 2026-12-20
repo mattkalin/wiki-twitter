@@ -1225,6 +1225,45 @@ class BatchReportTests(unittest.TestCase):
     def test_empty_log_reports_no_batches(self):
         self.assertIn("No Gemini batches", self._run_report([{"event": "run_start"}]))
 
+    def _thirty_point_events(self, same_prompt_size=False):
+        events = [{"event": "run_start"}]
+        for i in range(30):
+            chars = 20000 if same_prompt_size else 10000 + 2500 * i
+            if i % 3 == 0:
+                events.append({"event": "gemini_attempt", "batch": i, "prompt_chars": chars,
+                               "http_status": 503})
+            else:
+                events.append({"event": "gemini_ok", "batch": i, "prompt_chars": chars})
+                events.append({"event": "batch_done", "batch": i, "titles": ["a", "b"],
+                               "titles_with_response": ["a"] if i % 2 else ["a", "b"]})
+        return events
+
+    def test_thirty_points_prints_r_without_statistics_correlation(self):
+        # Regression: statistics.correlation is missing on Python 3.7, so the report must not
+        # depend on it. Making it raise AttributeError copies that condition on any version.
+        with mock.patch("statistics.correlation", side_effect=AttributeError("no correlation")):
+            out = self._run_report(self._thirty_point_events())
+        self.assertRegex(out, r"prompt size vs failed attempt .*: r = [+-]\d\.\d\d \(n=30\)")
+        self.assertRegex(out, r"prompt size vs batch with no usable result: r = [+-]\d\.\d\d \(n=30\)")
+
+    def test_zero_variance_prints_no_variation_and_does_not_crash(self):
+        out = self._run_report(self._thirty_point_events(same_prompt_size=True))
+        self.assertIn("prompt size vs failed attempt", out)
+        self.assertIn("no variation to correlate", out)
+
+    def test_pearson_matches_reference_values(self):
+        # Reference values were computed with statistics.correlation on Python 3.12.
+        self.assertAlmostEqual(commands._pearson([1, 2, 3, 4, 5, 6, 7, 8],
+                                                 [2, 1, 4, 3, 7, 5, 9, 8]),
+                               0.8948905164866965, delta=1e-9)
+        xs = [10000 + 2500 * i for i in range(30)]
+        ys = [0 if i % 3 == 0 else 1 for i in range(30)]
+        self.assertAlmostEqual(commands._pearson(xs, ys), 0.08169505684973766, delta=1e-9)
+
+    def test_pearson_returns_none_without_variation(self):
+        self.assertIsNone(commands._pearson([5, 5, 5], [1, 2, 3]))
+        self.assertIsNone(commands._pearson([1, 2, 3], [4, 4, 4]))
+
 class VerifyFactYearTests(unittest.TestCase):
     """Only one 'as of YEAR' qualifier may be added, and only with allow_year=True."""
 
