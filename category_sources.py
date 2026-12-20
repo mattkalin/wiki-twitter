@@ -24,9 +24,13 @@ CATEGORY_SOURCES = {
     "european-history": ["Category:Early modern history of France", "Category:Modern history of France",
                          "Category:United Kingdom in World War I", "Category:United Kingdom in World War II",
                          "Category:Roman Empire", "Category:British Empire", "Category:Russian Empire",
-                         "Category:Austria-Hungary", "Category:German Empire"],
+                         "Category:Austria-Hungary", "Category:German Empire", 
+                         "Category:Former monarchies of Europe",
+                         "Category:Wars involving the Habsburg monarchy",
+                         "Category:Wars involving the Holy Roman Empire"],
     "american-history": ["Category:United States in World War I", "Category:United States in World War II",
-                         "Category:Aftermath of World War II in the United States"],
+                         "Category:Aftermath of World War II in the United States", 
+                         "Category:Founding Fathers of the United States"],
     "popes": ["Category:Popes"],
     "roman-emperors": ["Category:Roman emperors"],
     "fruits": ["Category:Fruit", "Category:Edible fruits"],
@@ -42,4 +46,16 @@ CATEGORY_SOURCES = {
     # Category:College Football Hall of Fame inductees has 1193 articles; this is too many
     "languages": ["Category:Lingua francas"],
     "actors": [],
+    # Tier 1 (agreed Dec 20): Egypt uses direct subcategories only; add --subcategories for depth.
+    "ancient-egypt": ["Category:Old Kingdom of Egypt", "Category:Middle Kingdom of Egypt",
+                      "Category:New Kingdom of Egypt"],
+    "cold-war": ["Category:Cold War"],
+    "urban-forests": ["Category:Urban forests in the United States"],
+    "world-history": ["Category:Former transcontinental empires"],
 }
+
+# maybe 
+# https://en.wikipedia.org/wiki/Category:Former_monarchies_of_North_America
+# https://en.wikipedia.org/wiki/Category:Medieval_history_of_Italy
+# https://en.wikipedia.org/wiki/Category:Modern_history_of_Italy
+# https://en.wikipedia.org/wiki/Category:Autocracy
