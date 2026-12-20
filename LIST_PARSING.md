@@ -1,6 +1,6 @@
 # Parsing Wikipedia list pages for `--list`
 
-Version: describes `generate_rewrites.py` with table strategies `all`, `row_subject`, `first_cell`
+Version: describes `list_parse.py` (the parser) and `generate_rewrites.py` (planning and the dry run), with table strategies `all`, `row_subject`, `first_cell`
 and `cell`, and `list_sources.py` with the `LISTS` table (settings `category`, `strategy`, `cell`,
 `member_of`, `exclude_titles`), which derives `LIST_SOURCES`, `LIST_MEMBER_OF`, `LIST_STRATEGY`,
 `LIST_CELL`, and `LIST_EXCLUDE_TITLES` for the pipeline.
@@ -11,13 +11,18 @@ Purpose: turn a Wikipedia list article into the titles to generate facts from, s
 
 ## Files
 
-- `generate_rewrites.py`: `parse_list_wikitext` (reads the wikitext), `resolve_list_titles`
-  (checks each link: redirects, red links, disambiguation pages), `plan_list` (combines
-  them and applies the filters), `print_list_report` (the dry run output).
+- `list_parse.py`: `parse_list_wikitext` (reads the wikitext into titles). Pure: no network
+  and no files.
+- `generate_rewrites.py`: `resolve_list_titles` (checks each link: redirects, red links,
+  disambiguation pages), `plan_list` (combines them and applies the filters),
+  `print_list_report` (the dry run output).
 - `list_sources.py`: per-list configuration, keyed by the exact list title.
 - `fixtures/lists/*.wikitext`: trimmed copies of real list pages used by the tests.
   Add one per new list so the parser is checked against that page's structure.
-- `test_generate_rewrites.py`: `ListFixtureTests` and `ListParseTests`.
+- `test_list_parse.py`: parser tests (`BulletAndTextTests`, `TableTests`, `ArgumentTests`,
+  and `KnownBugPinnedTests`, which pins the `!` header bug in section 7).
+- `test_generate_rewrites.py`: planning and pipeline tests, including `ListParseTests`,
+  `PlanListTests`, `ListDryRunTests`, and `ListFixtureTests`.
 
 ## 1. What the parser counts
 
@@ -79,7 +84,8 @@ than the setting are counted under "table row with fewer than N data cells"; hea
 not counted.
 
 **`row_subject`**. Only the first article link in each row counts, and only for rows
-whose first cell is a row header (`scope="row"`, on a `!` or `|` line). Use it for:
+whose first cell is a row header (`scope="row"`, on a `|` line; a `!` header is not used,
+see section 7). Use it for:
 - tables where each row is one item and its name is the first link (monarchs, rankings);
 - ranking tables where the main item is first and the rest of the row is detail
   (tributaries, seas, countries).
@@ -210,6 +216,11 @@ as a guess until a dry run has been reviewed.
 
 - Only the first link of a row is used under `row_subject`. A row whose name is not
   the first link will be wrong, and the dry run will show it.
+- **Known bug, not fixed:** under `row_subject`, a row header written as a `!` line
+  (`! scope="row" | [[Name]]`) loses its link. The parser drops `!` lines before it reads
+  links, so the entry becomes the first link in the data cells instead. A `|`-style row
+  header works. `KnownBugPinnedTests` in `test_list_parse.py` pins the current output. Fixing
+  it changes those expected values and needs Matt's approval.
 - `LIST_MEMBER_OF` uses direct category membership. Entries that sit only in a
   subcategory are removed. This is why the NFL winners category was too narrow.
 - Redirects: the parser follows the redirect and reports the target title. The

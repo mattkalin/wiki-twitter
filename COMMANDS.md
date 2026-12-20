@@ -1,11 +1,12 @@
 # wiki-twitter command reference
 
-This covers the two scripts in the repo:
+This covers the command-line tool `generate_rewrites.py`, its read-only reports, and the legacy script `generate_facts.py`:
 
 - `generate_rewrites.py`: Wikipedia text to Gemini to pending candidates, then review (`approve` / `reject`).
-- `generate_facts.py`: Wikipedia first sentences straight into `facts.json`. No Gemini, no review step.
+- `generate_facts.py`: Wikipedia first sentences straight into `facts.json`. No Gemini, no review step. Legacy; do not use it for new content.
+- Read-only reports: `cache-status`, `coverage.py`, and `batch-report`.
 
-Entries were written from the code (argparse definitions and the functions they call). Commands that call Wikipedia or Gemini were not run to produce example output. See **Discrepancies** at the end for places where the code and the notes or help text disagree.
+Entries were written from the code (argparse definitions and the functions they call). Commands that call Wikipedia or Gemini were not run to produce example output. See **Known gaps** at the end for behaviour the code does not enforce.
 
 Paths such as `review/`, `raw/`, and `facts.json` are relative to the directory you run the command from. Run commands from the repo root.
 
@@ -14,13 +15,95 @@ Paths such as `review/`, `raw/`, and `facts.json` are relative to the directory 
 - Gemini key: set `GEMINI_API_KEY`, or put the key in `~/.config/wiki-twitter/gemini-api-key.txt`. The env var wins if both exist.
 - Wikipedia contact: pass `--contact`, or set `WIKI_CONTACT`. Set it once in your shell, for example `export WIKI_CONTACT=<your-email>`, and the examples below use `$WIKI_CONTACT`.
 
-## Start here
+## Most-used commands
 
-The three commands used most often:
+Status: draft for Matt to confirm. Frequency is inferred from the sessions' handoffs, closes, and command history, not from a usage log. Only non-default arguments are shown. Run `python3 generate_rewrites.py <command> --help` for the full set.
 
-1. `python3 generate_rewrites.py generate --fact-category <fact-category> --limit <N>`: fetch articles and create pending candidates. Spends Gemini quota.
-2. `python3 generate_rewrites.py list`: show pending candidates to review.
-3. `python3 generate_rewrites.py approve <candidate-id> [<candidate-id> ...]`: move chosen candidates into `facts.json`.
+### Generating candidates
+
+**`generate --list "<title>"`**: generates pending candidates from a Wikipedia list page. Run a dry run first. The dry run is recommended, not enforced: without `--dry-run`, the command goes on to Gemini.
+
+```
+python3 generate_rewrites.py generate --list "List of lakes by area" --dry-run
+python3 generate_rewrites.py generate --list "List of lakes by area"
+```
+
+* `--dry-run`: reads the list and checks its links, then prints the plan. No Gemini calls, and `facts.json` and the candidates file are not touched.
+* `--fact-category`: optional for a registered list, where the category comes from `LIST_SOURCES` in `list_sources.py`. If you pass it, it must match that entry, or the command refuses. An unregistered list needs it.
+
+**`generate --fact-category <name> --limit <n>`**: generates from the Wikipedia categories configured for that fact category in `category_sources.py`.
+
+```
+python3 generate_rewrites.py generate --fact-category popes --limit 10
+```
+
+* `--limit`: caps how many articles one run processes.
+
+**`generate --category "<Category:Name>" --fact-category <name>`**: generates from one Wikipedia category named directly.
+
+```
+python3 generate_rewrites.py generate --category "Category:Popes" --fact-category popes --limit 10
+```
+
+**`generate --titles <file>`**: generates from a titles file with one `Title<TAB>category` per line.
+
+```
+python3 generate_rewrites.py generate --titles your-titles.txt
+```
+
+### Reviewing candidates
+
+**`list`**: shows pending candidates.
+
+```
+python3 generate_rewrites.py list
+python3 generate_rewrites.py list --status approved --count
+```
+
+* `--status approved`: shows approved candidates instead of pending ones. Also accepts `rejected`.
+* `--count`: prints the number only.
+
+### Approving and rejecting
+
+**`approve <ids>`**: approves candidates by ID. Pass the IDs on the command line. For a batch, the QA guide gives the IDs as one line that is pasted into the command, or saved to a file and read with `$(cat ...)`.
+
+```
+python3 generate_rewrites.py approve $(cat qa-approve-YYYY-MM-DD.txt)
+```
+
+Do not add `--max-per-category` to a bulk approval. The QA guide (section 5) says not to: the cap counts facts already in `facts.json` and can silently skip candidates. The flag is still available when you want a hard cap on one category.
+
+**`approve <id> --fact "<text>"`**: approves one candidate with reworded text. The new text is checked against the candidate's source sentence and the cached article. The original text is kept as `original_fact`.
+
+```
+python3 generate_rewrites.py approve lake-michigan-huron-1 --fact "Replacement text that matches the source."
+```
+
+**`approve <id> --fact "<text>" --allow-year`**: use this when the new text carries an `as of YEAR` qualifier that the source sentence does not contain. `--allow-year` only has an effect together with `--fact`. The year in the qualifier is not checked against the article.
+
+```
+python3 generate_rewrites.py approve olympic-order-1 --fact "As of 2026, ..." --allow-year
+```
+
+**`reject <ids>`**: rejects candidates by ID. Rejecting does not touch `facts.json`. Rejecting an already approved candidate changes its status, but the fact stays in `facts.json`.
+
+```
+python3 generate_rewrites.py reject <id> [<id> ...]
+```
+
+### Reports
+
+**`batch-report`**: reads `raw/api-log.jsonl` and reports Gemini success rates by batch prompt size. Read-only, with no network. It no longer depends on Python 3.10 for its correlation figures. It runs on Python 3.7.3 (see Checking coverage).
+
+```
+python3 generate_rewrites.py batch-report
+```
+
+### Avoid in routine use
+
+* **`approve --all`**: approves every pending candidate, flagged or not. Use only when no flagged candidate is still pending. QA sessions use the ID list instead.
+* **`reject --all`**: rejects every pending candidate, with no undo. Use only with a clear reason.
+* **`generate_facts.py --replace`**: overwrites `facts.json` and deletes approved facts. Legacy script; not used. See the `generate_facts.py` section below.
 
 ---
 
@@ -48,14 +131,18 @@ The three source flags (`--titles`, `--category`, `--pageviews-month`) are mutua
 | `--titles FILE` | none | Lines of `Title<TAB>category`. A line with no tab uses `--fact-category`. |
 | `--category NAME` | none | One Wikipedia category. `--subcategories` or `--depth` walk below it. |
 | `--pageviews-month YYYY-MM` | none | Top-viewed articles for a completed month. Needs `--fact-category`. |
-| `--fact-category KEY` | none | Fact category for every page in the run. Must be a key in `CATEGORY_SOURCES`. With `--category`, it only confirms the category that is looked up. |
+| `--fact-category KEY` | none | Fact category for every page in the run. Must be one of `ALLOWED_CATEGORIES` in `categories.py`. Required unless a source supplies categories (see Known gaps). |
+| `--list TITLE` | none | A Wikipedia list page. Its fact category comes from `LIST_SOURCES` in `list_sources.py`. `--fact-category` is needed only for an unregistered list, and must match a registered one. |
+| `--dry-run` | off | With `--list`: read the list and check its links, then print the plan. No Gemini calls, and no writes to `facts.json` or the candidates file. |
+| `--facts PATH` | `facts.json` | Facts file read to skip titles that are already there. |
 | `--subcategories` | off | Also read subcategories. Unlimited depth unless `--depth` is given. |
 | `--depth N` | 0, or all levels with `--subcategories` | Subcategory levels to walk. Giving it turns the walk on. |
 | `--max-categories N` | 100 | Cap on categories walked in a fact-category run. `0` means no cap. The walk is breadth-first. |
 | `--limit N` | 100 for `--titles`, `--category`, `--pageviews-month`; no limit for a fact-category run | Maximum number of articles to process. |
 | `--model NAME` | `DEFAULT_MODEL` in code | Primary Gemini model. |
 | `--fallback-model NAME` | `DEFAULT_FALLBACK_MODEL` in code | Tried once per batch if the primary fails (quota or 503). Pass `''` to turn it off. |
-| `--batch-size N` | 100 (`DEFAULT_BATCH_SIZE`) | Articles per Gemini request. |
+| `--batch-size N` | 100 (`DEFAULT_BATCH_SIZE`) | Maximum articles per Gemini request. |
+| `--batch-chars N` | none | Maximum characters of article text in one Gemini batch. Used with `batch-report` to compare prompt sizes. |
 | `--delay S` | 1.0 | Seconds between Wikipedia requests. |
 | `--llm-delay S` | 13.0 | Seconds between Gemini requests. The default keeps under the free tier's per-minute limit. |
 | `--contact EMAIL` | `WIKI_CONTACT` | Contact for the Wikipedia User-Agent. Required. |
@@ -74,7 +161,7 @@ The three source flags (`--titles`, `--category`, `--pageviews-month`) are mutua
 **Safety:**
 
 - Spends Gemini quota. Each batch is one request, and a batch can take up to 3 attempts plus one fallback attempt. The code notes that each attempt can count against the daily quota.
-- If the daily quota runs out, the run stops, saves progress, and exits with code 2. Rerun later to resume.
+- If Gemini gives up on a batch (for example, the daily quota runs out, or the primary and fallback models both fail three times), the run stops, saves progress, and exits with code 2. Rerun later to resume.
 - Re-running is safe. Titles already processed, or already in candidates, are skipped.
 - `--limit 5` still makes at least one Gemini request.
 - Do not commit `review/candidates.json` or `raw/`.
@@ -124,7 +211,7 @@ python3 generate_facts.py --contact $WIKI_CONTACT --source <preset> --replace
 **Safety:**
 
 - `--replace` overwrites `facts.json`. Any facts approved through `generate_rewrites.py approve` are deleted. Do not use it on a file that holds reviewed facts.
-- Entries this script writes have no `category` field. See Discrepancies.
+- Entries this script writes have no `category` field. See Known gaps.
 - Ids are skipped if they already exist, so a plain run only appends new entries.
 
 **Example:**
@@ -229,7 +316,7 @@ python3 generate_rewrites.py approve <candidate-id> --fact "<replacement text>" 
 **Example:**
 
 ```
-python3 generate_rewrites.py approve <candidate-id-1> <candidate-id-2> --max-per-category 30
+python3 generate_rewrites.py approve <candidate-id-1> <candidate-id-2>
 ```
 
 **Bulk example (only when no flagged candidate is still pending):**
@@ -343,7 +430,7 @@ python3 generate_rewrites.py assign-categories --file review/candidates.json --f
 |---|---|---|
 | `--file PATH` | none, required | File to update. Repeat for more than one. |
 | `--write` | off (dry run) | Save the changes. Without it, the command only prints what it would do. |
-| `--contact EMAIL` | `WIKI_CONTACT` | Contact for the User-Agent. See Discrepancies. |
+| `--contact EMAIL` | `WIKI_CONTACT` | Contact for the User-Agent. Not checked by this command; see Known gaps. |
 | `--delay S` | 1.0 | Seconds between Wikipedia requests. |
 
 **Behavior:** Only items with no category are considered. A title that matches exactly one allowed category gets it. A title that matches none or several is left alone. An item whose fact text matches a banned pattern is not assigned.
@@ -362,65 +449,86 @@ python3 generate_rewrites.py assign-categories --file review/candidates.json
 
 ---
 
-## Tests
+### coverage.py
 
-**Purpose:** Run the unit tests for `generate_rewrites.py`.
+**Purpose:** One row per Wikipedia category listed in `CATEGORY_SOURCES`: how many cached articles belong to it, how many of those have facts (a candidate or an entry in `facts.json`), and how many do not. Subcategories not listed there are left out.
 
 **Syntax:**
 
 ```
-python3 -m unittest test_generate_rewrites
+python3 coverage.py [--raw-dir raw] [--review review/candidates.json] [--facts facts.json]
 ```
 
-**Requirements:** `requests` installed, and `category_sources.py` in the repo (`generate_rewrites.py` imports it).
+**Flags:**
 
-**Reads and writes:** Reads the test file and the module under test. The tests use temporary directories.
+| Flag | Default | What it does |
+|---|---|---|
+| `--raw-dir DIR` | `raw` | Cache directory to read (`raw/categories/`). |
+| `--review PATH` | `review/candidates.json` | Candidates file. |
+| `--facts PATH` | `facts.json` | Facts file. |
 
-**Network:** Not confirmed. The test file imports `requests` and mentions the Gemini call functions. I did not check whether every test mocks the network.
+**Behaviour:** Each article counts toward every listed category it belongs to, so the rows overlap. A listed category that was never read shows `-`. Membership comes from `raw/categories/`, so a category must have been read by a run before it shows counts.
+
+**Reads and writes:** Reads `raw/`, `review/candidates.json`, and `facts.json`. Writes nothing.
+
+**Network:** None.
+
+**Safety:** Read-only.
+
+### batch-report
+
+**Purpose:** Gemini success rates by batch prompt size, from `raw/api-log.jsonl`. Reports, for each size band, the number of batches, how many finished, how many returned bad JSON or no result, the number of attempts and failures, and the share of each batch's articles that got an entry back.
+
+**Syntax:**
+
+```
+python3 generate_rewrites.py batch-report [--raw-dir raw]
+```
+
+**Output:** A table by prompt size, then correlations between prompt size and failure or response rate. A correlation needs 30 or more points; below that the command says there are too few. Read the correlations with care: a fixed `--batch-chars` makes nearly every batch the same size. Vary `--batch-chars` across runs (for example 25k, 50k, 100k) to get a real range.
+
+**Fixed issue:** An earlier version called `statistics.correlation`, which exists only on Python 3.10 and later. Once the log had 30 or more attempts, the command failed on Python 3.7 with an `AttributeError`. The code now computes Pearson r directly. Confirmed on Python 3.7.3 with a real log.
+
+**Reads and writes:** Reads `raw/api-log.jsonl`. Writes nothing.
+
+**Network:** None.
+
+**Safety:** Read-only. If the log is missing, the command stops with a message.
+
+---
+
+## Tests
+
+**Purpose:** Run the unit tests.
+
+**Syntax:**
+
+```
+python3 -m unittest -v
+```
+
+This runs every `test_*.py` module. To run one module, name it: `python3 -m unittest -v test_generate_rewrites`. To run one class: `python3 -m unittest -v test_generate_rewrites.BatchReportTests`.
+
+**Requirements:** `requests` installed, and `category_sources.py` and `categories.py` in the repo.
+
+**Reads and writes:** Reads the test files and the modules under test. The tests use temporary directories.
+
+**Network:** Many tests replace the Wikipedia and Gemini clients with mocks. That has not been checked test by test, so do not assume the suite is offline.
 
 **Safety:** The tests do not approve, reject, or edit `facts.json`.
 
 ---
 
-## Discrepancies
+## Known gaps
 
-Places where the code and the handoff, notes, docstrings, or help text disagree, or where behavior is unclear from the code.
+Behaviour the code does not enforce, or that a user could reasonably assume it does.
 
-1. **`category_sources.py` is missing from the upload.** `generate_rewrites.py` imports `CATEGORY_SOURCES` from it, so `generate_rewrites.py --help` fails with `ModuleNotFoundError`, and so does the test file. The valid `--fact-category` keys are not listed here. Add `category_sources.py` to the upload to finish this section.
-
-2. **Gemini key location.** The module docstring says to `export GEMINI_API_KEY`. The code also reads `~/.config/wiki-twitter/gemini-api-key.txt`. The error message points to "see README", but the uploaded `README.md` has no setup section.
-
-3. **The checker for "categories walked but never sent to Gemini" does not exist in the uploaded code.** No command in `generate_rewrites.py` reports that. `cache-status` is the nearest match, but it counts cached articles, not categories walked.
-
-4. **"Run" definition.** The handoff defines a run as a batch that received a response. The code marks every title in a batch as processed once the batch JSON parses, including titles the model did not return (logged as "no entry in model response"). Batches with bad JSON are not marked.
-
-5. **Counting.** The handoff said no status-count command exists. `list --count --status <status>` does exist, but it covers only candidates. Nothing counts `facts.json`.
-
-6. **`reject` does not remove approved facts.** Rejecting an approved candidate changes its status, but the fact stays in `facts.json`.
-
-7. **`reject --all` exists.** The handoff only ruled out `approve --all`. `reject --all` is also a bulk change with no undo. I suggest treating it the same way until you decide otherwise.
-
-8. **`--fact-category` is not enforced for `--pageviews-month` or for `--titles` lines without a tab.** The help text says these need `--fact-category`, but the code does not check. The run goes ahead with no category, and the candidates fail at `approve` with "missing category".
-
-9. **Two schemas share `facts.json`.** `generate_facts.py` writes entries with no `category` field. `approve` writes a category. `--max-per-category` counts uncategorized entries under "None", so they never block a category. `generate_facts.py --replace` deletes approved facts, as noted above.
-
-10. **`assign-categories` does not check `--contact`.** `generate` and `generate_facts.py` exit with a message if no contact is set. `assign-categories` does not, so the User-Agent would contain "None".
-
-11. **Model names and quota.** The code sets `DEFAULT_MODEL` to `gemini-3.6-flash` and `DEFAULT_FALLBACK_MODEL` to `gemini-3.8-flash`, and a comment says to check the current names and limits before a real run. The "about 20 requests per day" figure in the handoff is not in the code. The code points to ai.dev/usage. This document does not state a quota number.
-
-12. **Open question in the code.** The banned pattern `\bkill` also rejects phrases like "killed in battle". The code comment flags this as open for Matt. Facts about wars may be rejected by it.
-
-13. **Lookup change.** The handoff expected a change letting `--category` take a Wikipedia name. The uploaded code appears to have it: `--category` resolves the fact category from `CATEGORY_SOURCES`, and `--fact-category` only confirms. I documented it that way from the argparse help and the docstring of `resolve_fact_category`. I did not read the body of that function.
-
-14. **`--fact` number check covers digits only.** The number rule finds digits, so number words such as "four" or "three" are not checked against `source_sentence`. A fact can say "four gold medals" when the source says "three". Extending the check to number words would change existing behaviour and needs Matt's decision.
-
-15. **`--allow-year` qualifier is not checked against the article.** The `as of YEAR` qualifier is removed before the number check, and its year is not looked up in the cached article. Only the article-year rule (above) checks years against the article.
-
----
-
-## Not documented, and why
-
-- `generate_rewrites.py --help` output: not captured, because the script will not import without `category_sources.py`. Entries were written from the argparse source.
-- Valid `--fact-category` keys: they come from `CATEGORY_SOURCES`, which is not in the upload.
-- The "categories walked but never sent to Gemini" checker: no such command in the uploaded code.
-- Test results: the tests were not run.
+1. **`--fact-category` is not required for every source.** `generate` requires it only when no source is given. With `--pageviews-month`, or with a `--titles` line that has no tab, the run goes ahead with no category, and the candidates fail at `approve` with "missing category".
+2. **Two schemas share `facts.json`.** `generate_facts.py` writes entries with no `category` field. `approve` writes a category. `--max-per-category` counts uncategorized entries under "None", so they never block a category. `generate_facts.py --replace` deletes approved facts.
+3. **`assign-categories` does not check `--contact`.** `generate` and `generate_facts.py` exit with a message if no contact is set. `assign-categories` does not, so the User-Agent can contain "None".
+4. **Nothing counts `facts.json`.** `list --count` covers only candidates. Count the entries in `facts.json` by hand.
+5. **"Run" means something specific.** A title counts as processed once its batch's JSON parses, even if the model returned no entry for it (logged as "no entry in model response"). A batch with bad JSON is not marked. See `cache-status`.
+6. **Model names and quota change.** `DEFAULT_MODEL` and `DEFAULT_FALLBACK_MODEL` in `gemini.py` are set in code. Check the current names and free-tier limits before a real run, at ai.dev/usage. This document gives no quota figure.
+7. **The `kill` banned word is broad.** The banned-word pattern for `kill` also rejects phrases such as "killed in battle", which removes many war facts. The code comment marks this as an open question for Matt.
+8. **Number words are not checked.** The `--fact` number rule checks digits only, so "four" or "three" are not compared with the source sentence. A fact can say "four gold medals" when the source says "three". Changing this would change existing behaviour and needs Matt's decision.
+9. **`--allow-year` is not checked against the article.** The `as of YEAR` qualifier is removed before the number check, and its year is not looked up in the cached article. Only the article-year rule checks years against the article.

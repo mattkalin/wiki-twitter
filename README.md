@@ -25,22 +25,48 @@ Wikipedia is full of surprising details, but most articles are too long or too d
 
 ## Project structure
 
+Data files:
+
 - `facts.json`: the approved facts. This is the only data file the site reads.
 - `index.html`: the site. It reads `facts.json` and shows the facts as cards.
-- `generate_rewrites.py`: the command-line tool that fetches articles, asks Gemini for candidates, and manages review and approval.
-- `categories.py`: the list of fact categories the tool accepts.
+
+Command-line tool (`generate_rewrites.py` and its modules):
+
+- `generate_rewrites.py`: the entry point. It holds the pipeline loop and shared helpers, such as `plan_list`, `walk_pairs`, and the run log.
+- `cli.py`: argument parsing and dispatch only.
+- `commands.py`: the command functions (`cmd_generate`, `cmd_approve`, and the others) and `validate_config()`.
+- `gemini.py`: Gemini calls, with retries, backoff, model fallback, and batching.
+- `storage.py`: reads and writes `candidates.json`, `facts.json`, and `processed.json`. Writes use a temp file and a rename, so an interrupted write leaves the old file intact.
+- `review.py`: approve and reject logic.
+- `verify.py`: fact checks against the source sentence. No network and no files.
+- `list_parse.py`: turns list-page wikitext into titles. No network and no files. See `LIST_PARSING.md`.
+- `wiki_client.py`: Wikimedia URLs, the rate-limited client, and pageview fetching.
+- `wiki_selection.py`: title exclusions and title selection from pageviews.
+- `notify.py`: a desktop notification when a run ends (macOS only).
+- `coverage.py`: a read-only report of cached articles by category.
+
+Configuration:
+
+- `categories.py`: the fact categories the tool accepts.
 - `category_sources.py`: which Wikipedia categories feed each fact category.
 - `list_sources.py`: which Wikipedia list pages feed each fact category, with optional settings for each list.
-- `generate_facts.py`: an older generator that writes straight to `facts.json` without review. It is still imported by `generate_rewrites.py`. Do not use it for new content.
+
+Documentation and tests:
+
 - `COMMANDS.md`: the full command reference.
-- `test_generate_rewrites.py`: unit tests.
 - `LIST_PARSING.md`: notes on how list pages are read.
+- `test_*.py`: unit tests.
+
+Older scripts, not part of the pipeline:
+
+- `generate_facts.py`: an older generator that appends straight to `facts.json` without review. Do not use it for new content. `build_us_cities.py` still imports it.
+- `build_us_cities.py`: builds the titles file of US cities from MediaWiki. It makes no Gemini requests.
 
 ## Running it locally
 
 ### Requirements
 
-- Python 3.8 or newer.
+- Python 3.7.3. The project is designed for Python 3.7.3. Other versions are not tested.
 - The `requests` package. Install it with:
 
   ```
@@ -102,13 +128,13 @@ Re-running `generate` is safe. Articles that were already processed are skipped.
 
 ```
 python3 generate_rewrites.py list                  # show pending candidates
-python3 generate_rewrites.py approve ID1 ID2 --max-per-category 30   # publish specific candidates
+python3 generate_rewrites.py approve ID1 ID2                       # publish specific candidates
 python3 generate_rewrites.py reject ID3            # discard a candidate
 ```
 
 Approve candidates by ID. Check the list first. Approved candidates are added to `facts.json`.
 
-To approve a candidate with reworded text, pass the new text with `--fact`. The new text is checked against the Wikipedia sentence the candidate came from and against the cached article. A four-digit year that appears in the article but not in that sentence is allowed, and is saved as `context_years` on the entry. Use one candidate per command:
+To approve a candidate with reworded text, pass the new text with `--fact`. The new text is checked against the Wikipedia sentence the candidate came from and against the cached article. A four-digit year from 1500 to 2099 that appears as a whole word in the cached article, but not in that sentence, is allowed. It is saved as `context_years` on the entry. Use one candidate per command:
 
 ```
 python3 generate_rewrites.py approve ID1 --fact "Replacement text that matches the article."
@@ -125,8 +151,10 @@ For the full list of options, see [COMMANDS.md](COMMANDS.md).
 ## Running the tests
 
 ```
-python3 -m unittest -v test_generate_rewrites
+python3 -m unittest -v
 ```
+
+This runs every `test_*.py` module.
 
 ## Contributing and feedback
 
