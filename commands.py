@@ -32,8 +32,10 @@ def cmd_generate(args, notifier=None):
     run = gr.Run.new()
     list_title = getattr(args, "list", None)
     dry_run = getattr(args, "dry_run", False)
-    if dry_run and not list_title:
-        sys.exit("--dry-run applies to --list runs only.")
+    # --dry-run works for --list runs and category runs (it prints the sample). Not for --titles
+    # or --pageviews-month.
+    if dry_run and not (list_title or args.category or not (args.titles or args.pageviews_month)):
+        sys.exit("--dry-run applies to --list and --category runs only.")
     # Resolve the category before the Gemini key check, so a bad --category fails fast.
     if args.category and not args.titles:
         try:
@@ -85,6 +87,12 @@ def cmd_generate(args, notifier=None):
             print("Dry run: no article text fetched, no Gemini calls, "
                   "facts.json and candidates untouched.")
             return 0
+    if dry_run:
+        for title, cat in selected.items():
+            print(f"  {title}  [{cat}]")
+        print(f"Dry run: {len(selected)} articles would be processed. No article text fetched, "
+              "no Gemini calls, facts.json and candidates untouched.")
+        return 0
     gr.append_jsonl(raw_dir / gr.API_LOG_NAME, {
         "event": "run_start", "argv": sys.argv[1:], "selected": len(selected),
         "model": args.model, "fallback_model": args.fallback_model or None,

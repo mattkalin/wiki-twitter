@@ -133,12 +133,13 @@ The three source flags (`--titles`, `--category`, `--pageviews-month`) are mutua
 | `--pageviews-month YYYY-MM` | none | Top-viewed articles for a completed month. Needs `--fact-category`. |
 | `--fact-category KEY` | none | Fact category for every page in the run. Must be one of `ALLOWED_CATEGORIES` in `categories.py`. Required unless a source supplies categories (see Known gaps). |
 | `--list TITLE` | none | A Wikipedia list page. Its fact category comes from `LIST_SOURCES` in `list_sources.py`. `--fact-category` is needed only for an unregistered list, and must match a registered one. |
-| `--dry-run` | off | With `--list`: read the list and check its links, then print the plan. No Gemini calls, and no writes to `facts.json` or the candidates file. |
+| `--dry-run` | off | With `--list`: read the list and check its links, then print the plan. With `--category` or a fact-category run: print the articles that would be processed, including the sample. No Gemini calls, and no writes to `facts.json` or the candidates file. |
 | `--facts PATH` | `facts.json` | Facts file read to skip titles that are already there. |
 | `--subcategories` | off | Also read subcategories. Unlimited depth unless `--depth` is given. |
 | `--depth N` | 0, or all levels with `--subcategories` | Subcategory levels to walk. Giving it turns the walk on. |
 | `--max-categories N` | 100 | Cap on categories walked in a fact-category run. `0` means no cap. The walk is breadth-first. |
-| `--limit N` | 100 for `--titles`, `--category`, `--pageviews-month`; no limit for a fact-category run | Maximum number of articles to process. |
+| `--limit N` | 100 for `--titles`, `--category`, `--pageviews-month`; no limit for a fact-category run | Maximum number of articles to process. For `--category` and fact-category runs, when more unprocessed articles exist than this, a random sample of this size is taken. |
+| `--seed N` | off (a fresh seed each run) | Seed for the random sample of a `--category` or fact-category run. The seed used is printed and logged in `raw/api-log.jsonl`, so a run can be repeated. |
 | `--model NAME` | `DEFAULT_MODEL` in code | Primary Gemini model. |
 | `--fallback-model NAME` | `DEFAULT_FALLBACK_MODEL` in code | Tried once per batch if the primary fails (quota or 503). Pass `''` to turn it off. |
 | `--batch-size N` | 100 (`DEFAULT_BATCH_SIZE`) | Maximum articles per Gemini request. |

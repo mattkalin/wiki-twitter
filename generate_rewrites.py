@@ -32,6 +32,7 @@ import datetime as dt
 import hashlib
 import json
 import os
+import random
 import re
 import time
 from collections import deque
@@ -53,7 +54,7 @@ from wiki_selection import select_pageviews_titles
 
 
 DEFAULT_BATCH_SIZE = 100  # most articles per Gemini request
-DEFAULT_BATCH_CHARS = 100_000  # article text per request; batches fill in order up to this
+DEFAULT_BATCH_CHARS = 150_000  # article text per request; batches fill in order up to this
 SIZE_BIN = 25_000  # bin width for batch-report
 FACTS_PER_ARTICLE = 3
 EXTRACT_LIMIT = 20  # TextExtracts max titles per request
@@ -722,10 +723,25 @@ def walk_pairs(client, roots, raw_dir: Path, args, run: Run = NO_RUN):
     return [(t, args.fact_category) for t in found]
 
 
+def sample_pool(pool, limit, seed=None):
+    """Draw `limit` (title, category) pairs at random without repeats. The pool is sorted
+    by title first, so the same seed always gives the same sample. seed=None picks a fresh
+    seed; the caller prints and logs it so the run can be repeated."""
+    if seed is None:
+        seed = random.SystemRandom().randrange(2 ** 32)
+    chosen = sorted(random.Random(seed).sample(sorted(pool), limit))
+    return seed, chosen
+
+
 def pick_titles(args, client, raw_dir: Path, exclude=frozenset(), run: Run = NO_RUN):
-    """Return {title: category} in order, de-duplicated, at most args.limit items.
+    """Return {title: category} in title order, de-duplicated, at most args.limit items.
     Titles in `exclude` (already in the database) are dropped before the limit is applied,
-    so they do not use up the --limit slots."""
+    so they do not use up the --limit slots.
+    Category runs (--category, and a fact-category run using CATEGORY_SOURCES) draw a random
+    sample of args.limit from the unprocessed pool when the pool is bigger than the limit.
+    args.seed fixes the sample; with no seed, a fresh one is chosen and logged.
+    Other sources keep the old order: the first args.limit titles."""
+    sampled_source = False
     if args.titles:
         pairs = parse_titles_file(Path(args.titles).read_text(encoding="utf-8"),
                                   args.fact_category)
@@ -737,6 +753,7 @@ def pick_titles(args, client, raw_dir: Path, exclude=frozenset(), run: Run = NO_
             titles = fetch_category_members(client, cat, raw_dir,
                                             use_cache=not getattr(args, "refetch", False), run=run)[0]
             pairs = [(t, args.fact_category) for t in titles]
+        sampled_source = True
     elif args.pageviews_month:
         year, month = map(int, args.pageviews_month.split("-"))
         articles = fetch_pageviews(client, year, month, raw_dir)
@@ -752,15 +769,29 @@ def pick_titles(args, client, raw_dir: Path, exclude=frozenset(), run: Run = NO_
     else:
         # No source flag: the fact category's Wikipedia categories from CATEGORY_SOURCES.
         pairs = walk_pairs(client, CATEGORY_SOURCES[args.fact_category], raw_dir, args, run=run)
+        sampled_source = True
 
-    selected = {}
+    pool, seen = [], set()
     for title, cat in pairs:
-        if title in selected or title in exclude:
+        if title in seen or title in exclude:
             continue
-        selected[title] = cat
-        if len(selected) == args.limit:
-            break
-    return selected
+        seen.add(title)
+        pool.append((title, cat))
+
+    if sampled_source and args.limit and len(pool) > args.limit:
+        seed = getattr(args, "seed", None)
+        seed, chosen = sample_pool(pool, args.limit, seed)
+        label = args.category or args.fact_category
+        print(f"Random sample: {len(chosen)} of {len(pool)} unprocessed articles in {label} "
+              f"(seed {seed}{'' if getattr(args, 'seed', None) is not None else ', chosen at random'})",
+              flush=True)
+        append_jsonl(raw_dir / API_LOG_NAME, {
+            "event": "category_sample", "category": label, "pool": len(pool),
+            "limit": args.limit, "seed": seed, "seed_given": getattr(args, "seed", None) is not None,
+            "drawn": len(chosen)}, run)
+    else:
+        chosen = pool[:args.limit] if args.limit else pool
+    return dict(chosen)
 
 
 if __name__ == "__main__":

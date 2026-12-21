@@ -1616,14 +1616,18 @@ class ExcludeBeforeLimitTests(unittest.TestCase):
         _restore_history(self._saved)
 
     def test_excluded_titles_do_not_count_toward_limit(self):
+        # Sampling draws from the unprocessed pool (P2, P3, P4), so P1 never appears and
+        # the full limit is still filled.
         class A: pass
         a = A()
         a.titles = a.category = a.pageviews_month = None
         a.fact_category, a.depth, a.limit = "history", None, 2
         a.max_categories, a.subcategories, a.raw_dir = 100, True, str(self.raw)
+        a.seed = 1
         with contextlib.redirect_stdout(io.StringIO()):
             selected = gr.pick_titles(a, _CategoryWiki(TREE), self.raw, exclude={"P1"})
-        self.assertEqual(sorted(selected), ["P2", "P3"])
+        self.assertEqual(len(selected), 2)
+        self.assertTrue(set(selected) <= {"P2", "P3", "P4"})
 
 
 class ListDryRunTests(unittest.TestCase):

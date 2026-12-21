@@ -59,10 +59,18 @@ def main():
                         "the top levels first.")
     g.add_argument("--limit", type=int, default=None,
                    help="max articles to process (default: 100 for --titles, --category, "
-                        "--pageviews-month; no limit for a fact-category run)")
+                        "--pageviews-month; no limit for a fact-category run). For --category and "
+                        "fact-category runs, a random sample of this many unprocessed articles "
+                        "is taken when the category is bigger")
+    g.add_argument("--seed", type=int, default=None,
+                   help="seed for the random sample of a --category or fact-category run, so a "
+                        "run can be repeated. Omit it for a fresh sample; the seed used is printed "
+                        "and logged either way")
     g.add_argument("--dry-run", action="store_true",
-                   help="--list only: read the list and check its links, then print the plan. "
-                        "No article text, no Gemini calls, facts.json and candidates untouched")
+                   help="--list: read the list and check its links, then print the plan. "
+                        "--category and fact-category runs: print the articles (and the sample) "
+                        "that would be processed. No article text, no Gemini calls, facts.json "
+                        "and candidates untouched")
     g.add_argument("--model", default=DEFAULT_MODEL)
     g.add_argument("--fallback-model", default=DEFAULT_FALLBACK_MODEL,
                    help="tried once per batch if --model fails (quota or 503). "
