@@ -6,4 +6,5 @@ sample-*.txt
 __pycache__/
 review/
 backups/
+reports/
 *.zip
