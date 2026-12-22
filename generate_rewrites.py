@@ -55,7 +55,7 @@ from wiki_selection import select_pageviews_titles
 
 
 DEFAULT_BATCH_SIZE = 100  # most articles per Gemini request
-DEFAULT_BATCH_CHARS = 150_000  # article text per request; batches fill in order up to this
+DEFAULT_BATCH_CHARS = 100_000  # article text per request; batches fill in order up to this
 SIZE_BIN = 25_000  # bin width for batch-report
 FACTS_PER_ARTICLE = 3
 EXTRACT_LIMIT = 20  # TextExtracts max titles per request
