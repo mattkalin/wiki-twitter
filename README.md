@@ -144,8 +144,12 @@ For the full list of options, see [COMMANDS.md](COMMANDS.md).
 
 ### Adding a category
 
-1. Add the category name to `ALLOWED_CATEGORIES` in `categories.py`.
-2. Add its Wikipedia category sources to `CATEGORY_SOURCES` in `category_sources.py`, or its list pages to `LIST_SOURCES` in `list_sources.py`.
+A new fact category needs no registration to run. Pass `--new-category` with its name the first time (for example `--fact-category monarchs-of-mars --new-category`). The run prints a `NEW category` line, and the name is carried on the candidates and facts. Nothing is written to `categories.py`.
+
+- Names must be lowercase letters, digits and hyphens. A name close to an existing one (such as `popess` for `popes`) is refused, unless `NEAR_MATCH_POLICY` in `categories.py` is set to `warn`.
+- To make a name known, so later runs don't need the flag, add it to `ALLOWED_CATEGORIES` in `categories.py` by hand.
+- For a fact-category-only run, add its Wikipedia sources to `CATEGORY_SOURCES` in `category_sources.py`, or its list pages to `LIST_SOURCES` in `list_sources.py`.
+- `--category` also accepts an English Wikipedia category URL.
 3. Run `--dry-run` and check the results before generating.
 
 ## Running the tests

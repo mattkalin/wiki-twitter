@@ -198,8 +198,10 @@ class CategoryHelperTests(unittest.TestCase):
     def test_check_category_rejects_missing_and_unknown(self):
         with self.assertRaisesRegex(ValueError, "missing category"):
             categories.check_category(None)
-        with self.assertRaisesRegex(ValueError, "unknown category"):
-            categories.check_category("not-a-category")
+        with self.assertRaisesRegex(ValueError, "bad category"):
+            categories.check_category("Not A Slug")
+        # A well-formed new name passes approval; the new-category gate ran at generate time.
+        self.assertEqual(categories.check_category("not-a-category"), "not-a-category")
         self.assertEqual(categories.check_category("animals"), "animals")
 
 

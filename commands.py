@@ -15,7 +15,7 @@ from pathlib import Path
 
 import requests
 
-from categories import ALLOWED_CATEGORIES, check_sources_keys
+from categories import check_run_category, check_slug_keys
 from gemini import GeminiGaveUp, make_batches
 from list_sources import LISTS, check_lists
 from notify import notify
@@ -39,6 +39,7 @@ def cmd_generate(args, notifier=None):
     # Resolve the category before the Gemini key check, so a bad --category fails fast.
     if args.category and not args.titles:
         try:
+            args.category = gr.normalize_category_input(args.category)
             args.fact_category = gr.resolve_fact_category(args.category, args.fact_category)
         except ValueError as exc:
             sys.exit(f"--category: {exc}")
@@ -74,6 +75,26 @@ def cmd_generate(args, notifier=None):
             gr.check_category(args.fact_category)
         except ValueError as exc:
             sys.exit(f"--fact-category: {exc}")
+    # New-category gate: every fact category this run will use must be known or confirmed.
+    run_cats = set()
+    if args.fact_category:
+        run_cats.add(args.fact_category)
+    if args.titles:
+        try:
+            run_cats |= {c for _t, c in gr.parse_titles_file(
+                Path(args.titles).read_text(encoding="utf-8"), args.fact_category)}
+        except (ValueError, OSError) as exc:
+            sys.exit(f"--titles: {exc}")
+    new_cats = []
+    for cat in sorted(run_cats):
+        try:
+            if check_run_category(cat, confirmed=getattr(args, "new_category", False)):
+                new_cats.append(cat)
+        except ValueError as exc:
+            sys.exit(f"fact category: {exc}")
+    for cat in new_cats:
+        print(f"NEW category {cat!r}: not in categories.py. Candidates and facts will carry it; "
+              "categories.py is not changed.")
 
     client = WikiClient(args.contact, args.delay)
     known = known_titles(raw_dir, review, facts_path)
@@ -458,4 +479,4 @@ def validate_config():
     main() calls this before any command runs, so a bad table still fails before any
     network or Gemini call."""
     check_lists(LISTS)
-    check_sources_keys(gr.CATEGORY_SOURCES, ALLOWED_CATEGORIES, "CATEGORY_SOURCES")
+    check_slug_keys(gr.CATEGORY_SOURCES, "CATEGORY_SOURCES")

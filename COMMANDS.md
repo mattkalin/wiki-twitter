@@ -129,9 +129,10 @@ The three source flags (`--titles`, `--category`, `--pageviews-month`) are mutua
 | Flag | Default | What it does |
 |---|---|---|
 | `--titles FILE` | none | Lines of `Title<TAB>category`. A line with no tab uses `--fact-category`. |
-| `--category NAME` | none | One Wikipedia category. `--subcategories` or `--depth` walk below it. |
+| `--category NAME` | none | One Wikipedia category: a name, `Category:Name`, or an English Wikipedia category URL. `--subcategories` or `--depth` walk below it. |
 | `--pageviews-month YYYY-MM` | none | Top-viewed articles for a completed month. Needs `--fact-category`. |
-| `--fact-category KEY` | none | Fact category for every page in the run. Must be one of `ALLOWED_CATEGORIES` in `categories.py`. Required unless a source supplies categories (see Known gaps). |
+| `--fact-category KEY` | none | Fact category for every page in the run. A lowercase slug (letters, digits, hyphens). A name not in `ALLOWED_CATEGORIES` needs `--new-category`. Required unless a source supplies categories (see Known gaps). |
+| `--new-category` | off | Allow a fact category that is not in `ALLOWED_CATEGORIES`. Nothing is added to `categories.py`. A new name close to a known one is refused unless `NEAR_MATCH_POLICY` is `warn`. |
 | `--list TITLE` | none | A Wikipedia list page. Its fact category comes from `LIST_SOURCES` in `list_sources.py`. `--fact-category` is needed only for an unregistered list, and must match a registered one. |
 | `--dry-run` | off | With `--list`: read the list and check its links, then print the plan. With `--category` or a fact-category run: print the articles that would be processed, including the sample. No Gemini calls, and no writes to `facts.json` or the candidates file. |
 | `--facts PATH` | `facts.json` | Facts file read to skip titles that are already there. |

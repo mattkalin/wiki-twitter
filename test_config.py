@@ -96,10 +96,10 @@ class ListSourcesValidationTests(unittest.TestCase):
     def _variant(self):
         return copy.deepcopy(list_sources.LISTS)
 
-    def test_unknown_category_in_list_sources_rejected(self):
+    def test_malformed_category_in_list_sources_rejected(self):
         lists = self._variant()
-        lists["List of Roman emperors"]["category"] = "emperors"
-        with self.assertRaisesRegex(ValueError, "'emperors'"):
+        lists["List of Roman emperors"]["category"] = "Roman Emperors"
+        with self.assertRaisesRegex(ValueError, "'Roman Emperors'"):
             list_sources.check_lists(lists)
 
     def test_entry_without_category_rejected(self):
@@ -142,14 +142,14 @@ class ValidateConfigTests(unittest.TestCase):
         commands.validate_config()  # no exception
 
     def test_bad_category_source_key_is_named(self):
-        with mock.patch.dict(gr.CATEGORY_SOURCES, {"nope": []}, clear=False):
-            with self.assertRaisesRegex(ValueError, "CATEGORY_SOURCES uses categories.*nope"):
+        with mock.patch.dict(gr.CATEGORY_SOURCES, {"Nope Key": []}, clear=False):
+            with self.assertRaisesRegex(ValueError, "CATEGORY_SOURCES uses category names.*Nope Key"):
                 commands.validate_config()
 
     def test_bad_list_entry_is_named(self):
-        bad = {"Bad List": {"category": "emperors"}}
+        bad = {"Bad List": {"category": "Roman Emperors"}}
         with mock.patch.dict(list_sources.LISTS, bad):
-            with self.assertRaisesRegex(ValueError, "'Bad List' -> 'emperors'"):
+            with self.assertRaisesRegex(ValueError, "'Bad List' -> 'Roman Emperors'"):
                 commands.validate_config()
 
     def test_importing_the_tables_runs_no_checks(self):
@@ -164,7 +164,7 @@ class ValidateConfigTests(unittest.TestCase):
                                      f"{module.__name__} runs {name}() at import")
 
     def test_cli_refuses_bad_config_before_any_network_or_gemini_call(self):
-        bad = {"Bad List": {"category": "emperors"}}
+        bad = {"Bad List": {"category": "Roman Emperors"}}
         err = io.StringIO()
         with mock.patch.dict(list_sources.LISTS, bad), \
              mock.patch.object(commands, "WikiClient") as wiki, \
@@ -176,7 +176,7 @@ class ValidateConfigTests(unittest.TestCase):
                 cli.main()
         message = str(ctx.exception.code)  # sys.exit(message) carries the text as its code
         self.assertTrue(message.startswith("Config error:"), message)
-        self.assertIn("'Bad List' -> 'emperors'", message)
+        self.assertIn("'Bad List' -> 'Roman Emperors'", message)
         wiki.assert_not_called()
         gemini_call.assert_not_called()
 

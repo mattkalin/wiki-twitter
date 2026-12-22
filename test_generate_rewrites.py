@@ -169,9 +169,13 @@ class TitlesFileTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "line 2.*missing category"):
             gr.parse_titles_file("Lion\tanimals\nApple\n")
 
-    def test_unknown_category_rejected(self):
-        with self.assertRaisesRegex(ValueError, "unknown category 'monarchs'"):
-            gr.parse_titles_file("Henry VIII\tmonarchs\n")
+    def test_malformed_category_rejected(self):
+        with self.assertRaisesRegex(ValueError, "bad category 'Bad Name'"):
+            gr.parse_titles_file("Henry VIII\tBad Name\n")
+
+    def test_well_formed_new_category_accepted(self):
+        self.assertEqual(gr.parse_titles_file("Henry VIII\tmonarchs\n"),
+                         [("Henry VIII", "monarchs")])
 
     def test_monarch_categories_allowed(self):
         text = "Pope Leo I\tpopes\nAugustus\troman-emperors\nHenry VIII\teuropean-monarchs\n"
@@ -1099,9 +1103,17 @@ class ResolveFactCategoryTests(unittest.TestCase):
         self.assertIn("does not match", str(ctx.exception))
         self.assertIn("'popes'", str(ctx.exception))
 
-    def test_override_for_unlisted_category_raises(self):
-        with self.assertRaises(ValueError):
-            gr.resolve_fact_category("Category:Lakes of Canada", "geography")
+    def test_override_for_unlisted_category_is_accepted(self):
+        # An unlisted Wikipedia category runs when the fact category is named.
+        self.assertEqual(gr.resolve_fact_category("Category:Lakes of Canada", "geography"), "geography")
+
+    def test_unlisted_category_without_override_raises(self):
+        with self.assertRaisesRegex(ValueError, "pass --fact-category"):
+            gr.resolve_fact_category("Category:Lakes of Canada")
+
+    def test_malformed_override_for_unlisted_category_raises(self):
+        with self.assertRaisesRegex(ValueError, "bad category"):
+            gr.resolve_fact_category("Category:Lakes of Canada", "Lakes Of Canada")
 
     def test_cmd_generate_stops_before_any_network_request(self):
         import argparse
@@ -1576,8 +1588,8 @@ class ResolveListCategoryTests(unittest.TestCase):
         self.assertEqual(gr.resolve_list_category("List of Nothing", "animals"), "animals")
 
     def test_unregistered_override_must_be_allowed(self):
-        with self.assertRaisesRegex(ValueError, "unknown category"):
-            gr.resolve_list_category("List of Nothing", "monarchs")
+        with self.assertRaisesRegex(ValueError, "bad category"):
+            gr.resolve_list_category("List of Nothing", "Not A Slug")
 
     def test_registered_override_must_match(self):
         with self.assertRaisesRegex(ValueError, "does not match"):

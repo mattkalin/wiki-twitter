@@ -19,7 +19,7 @@ notes are in LIST_PARSING.md. Always check the --dry-run output before generatin
 """
 import re
 
-from categories import ALLOWED_CATEGORIES
+from categories import is_well_formed
 
 STRATEGIES = ("all", "row_subject", "first_cell", "cell")
 SETTINGS = ("category", "strategy", "cell", "member_of", "exclude_titles")
@@ -96,9 +96,9 @@ def check_lists(lists):
         if "category" not in _settings:
             raise ValueError(f"list_sources.py entry {_title!r} has no 'category'")
 
-    _bad_cats = {t: s["category"] for t, s in lists.items() if s["category"] not in ALLOWED_CATEGORIES}
+    _bad_cats = {t: s["category"] for t, s in lists.items() if not is_well_formed(s["category"])}
     if _bad_cats:
-        raise ValueError("list_sources.py uses categories that are not in categories.py: "
+        raise ValueError("list_sources.py uses category names that are not valid: "
                          + ", ".join(f"{t!r} -> {c!r}" for t, c in _bad_cats.items()))
 
     _bad_strategy = {t: s["strategy"] for t, s in lists.items()

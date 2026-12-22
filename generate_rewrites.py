@@ -10,7 +10,7 @@ Setup:
   export GEMINI_API_KEY=...            # never commit this
   export WIKI_CONTACT=you@example.com  # or pass --contact
 
-Every fact gets a category from ALLOWED_CATEGORIES. Titles files are one
+Every fact gets a category (a well-formed name; see categories.py). Titles files are one
 'Title<TAB>category' per line; other sources take --fact-category.
 
 Usage:
@@ -41,6 +41,7 @@ from pathlib import Path
 
 from category_sources import CATEGORY_SOURCES
 from categories import check_category
+from urllib.parse import unquote, urlsplit
 from list_sources import (LIST_CELL, LIST_EXCLUDE_TITLES, LIST_MEMBER_OF, LIST_SOURCES,
                           LIST_STRATEGY)
 from list_parse import parse_list_wikitext
@@ -64,7 +65,7 @@ PERMANENT_SKIPS = {"page missing", "disambiguation page"}
 
 # Every fact belongs to exactly one category. The category comes from the input
 # (titles file, --fact-category, or a list's entry in list_sources.py), never from
-# Gemini. ALLOWED_CATEGORIES is imported from categories.py.
+# Gemini. Category names are validated by categories.py.
 
 PROMPT_RULES = """You write short fun facts from Wikipedia article text.
 Return JSON only, with no preamble and no Markdown. Shape:
@@ -141,8 +142,12 @@ def resolve_fact_category(category: str, override=None) -> str:
     name = category if category.startswith("Category:") else "Category:" + category
     matches = sorted(slug for slug, names in CATEGORY_SOURCES.items() if name in names)
     if not matches:
-        raise ValueError(f"{name!r} is not in any CATEGORY_SOURCES list in category_sources.py. "
-                         "Add it there before running it.")
+        if override is None:
+            raise ValueError(f"{name!r} is not in any CATEGORY_SOURCES list in category_sources.py. "
+                             "Add it there, or pass --fact-category to name its fact category.")
+        # An unlisted Wikipedia category is fine when the run names its fact category.
+        check_category(override)
+        return override
     if len(matches) > 1:
         raise ValueError(f"{name!r} is listed under several fact categories "
                          f"({', '.join(matches)}); fix category_sources.py.")
@@ -151,6 +156,26 @@ def resolve_fact_category(category: str, override=None) -> str:
         raise ValueError(f"--fact-category {override!r} does not match {name!r}, "
                          f"which category_sources.py lists under {found!r}.")
     return found
+
+
+WIKI_HOSTS = {"en.wikipedia.org", "en.m.wikipedia.org"}
+
+
+def normalize_category_input(value: str) -> str:
+    """Return 'Category:Name' for a category name, a 'Category:' name, or an English
+    Wikipedia category URL (desktop or mobile; encoded text, fragments and query strings
+    are fine). Raises ValueError for any other URL, including an article or list page."""
+    text = value.strip()
+    if text.lower().startswith(("http://", "https://")):
+        parts = urlsplit(text)
+        if parts.netloc.lower() not in WIKI_HOSTS or not parts.path.startswith("/wiki/"):
+            raise ValueError(f"{value!r} is not an English Wikipedia page URL")
+        title = unquote(parts.path[len("/wiki/"):]).replace("_", " ").strip()
+        if not title.startswith("Category:"):
+            raise ValueError(f"{value!r} is a page, not a category. Use --titles or --list "
+                             "for an article or list page")
+        return title
+    return text if text.startswith("Category:") else "Category:" + text
 
 
 # ---------- Wikipedia list pages (--list) ----------

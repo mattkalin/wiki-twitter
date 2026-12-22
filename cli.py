@@ -19,7 +19,7 @@ from commands import (
     cmd_reject,
     validate_config,
 )
-from categories import ALLOWED_CATEGORIES
+from categories import slug_arg
 from generate_rewrites import DEFAULT_BATCH_CHARS, DEFAULT_BATCH_SIZE
 
 
@@ -42,10 +42,13 @@ def main():
     src.add_argument("--list", help="Wikipedia list page title, e.g. 'List of British monarchs'. "
                                     "The category comes from LIST_SOURCES; --fact-category is "
                                     "needed for a list that is not registered there")
-    g.add_argument("--fact-category", choices=sorted(ALLOWED_CATEGORIES),
+    g.add_argument("--fact-category", type=slug_arg,
                    help="category for every title from --category, --pageviews-month, "
                         "or a --titles line with no tab. On its own (no source flag) it selects "
                         "every page in that fact category's CATEGORY_SOURCES (add --subcategories for subcategories too)")
+    g.add_argument("--new-category", action="store_true",
+                   help="allow a fact category that is not in categories.py. Nothing is added to "
+                        "categories.py; the name is carried on the candidates and facts")
     g.add_argument("--subcategories", action="store_true",
                    help="fact-category runs and --category: also read subcategories, "
                         "down to --depth if given (default: off, read only the listed categories)")
