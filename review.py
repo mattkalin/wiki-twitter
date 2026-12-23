@@ -18,6 +18,32 @@ from storage import load_candidates, write_json_atomic
 from verify import context_years_for, norm, verify_fact
 
 
+STATUS_LOG_NAME = "status-log.jsonl"
+
+
+def _log_changes(review: Path, candidates, before, appended, command: str):
+    """Append one JSON line per status change and per fact added to facts.json.
+
+    Written after candidates.json (and facts.json) are saved, so the log only
+    records changes that reached disk. Lives next to candidates.json.
+    """
+    now = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
+    rows = []
+    for c, old in zip(candidates, before):   # index-based, so duplicate ids are still logged
+        if c.get("status") != old:
+            rows.append({"at": now, "command": command, "id": c["id"],
+                         "from": old, "to": c.get("status")})
+    for cid in appended:
+        rows.append({"at": now, "command": command, "id": cid, "event": "added_to_facts"})
+    if not rows:
+        return
+    path = review.parent / STATUS_LOG_NAME
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("a", encoding="utf-8") as fh:
+        for row in rows:
+            fh.write(json.dumps(row, ensure_ascii=False) + "\n")
+
+
 def _set_status_and_maybe_publish(args, approve: bool, find_article):
     review = Path(args.review)
     candidates = load_candidates(review)
@@ -37,6 +63,8 @@ def _set_status_and_maybe_publish(args, approve: bool, find_article):
     seen = {f["id"] for f in facts}
     per_category = Counter(f.get("category") for f in facts)
     added = 0
+    before = [c.get("status") for c in candidates]
+    appended = []
     for cid in ids:
         c = by_id.get(cid)
         if c is None:
@@ -94,6 +122,7 @@ def _set_status_and_maybe_publish(args, approve: bool, find_article):
         if c.get("context_years"):
             entry["context_years"] = c["context_years"]
         facts.append(entry)
+        appended.append(cid)
         seen.add(cid)
         per_category[cat] += 1
         added += 1
@@ -104,6 +133,8 @@ def _set_status_and_maybe_publish(args, approve: bool, find_article):
         print(f"Added {added} to {facts_path}")
     else:
         print(f"Rejected {len(ids)} candidate(s)")
+    _log_changes(review, candidates, before, appended,
+                 "approve" if approve else "reject")
 
 
 def run_approve(args, find_article):
