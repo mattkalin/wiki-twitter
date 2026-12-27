@@ -19,7 +19,8 @@ from categories import check_run_category, check_slug_keys
 from gemini import GeminiGaveUp, make_batches
 from list_sources import LISTS, check_lists
 from notify import notify
-from parse_response import parse_articles_response
+from parse_response import (TruncatedResponseError, batch_marking,
+                            parse_articles_response)
 from review import run_approve, run_reject
 from storage import known_titles, load_candidates, load_processed
 from verify import verify_fact
@@ -148,12 +149,21 @@ def cmd_generate(args, notifier=None):
     batches = make_batches(articles, args.batch_size, args.batch_chars)
     n_batches = len(batches)
     try:
-        for batch_no, batch in enumerate(batches):
+        # Queue of (articles, origin). origin is None for a planned batch, or the planned
+        # batch number when the item is a retry of unfinished articles from a cut-off reply.
+        queue = [(b, None) for b in batches]
+        idx = 0
+        while idx < len(queue):
+            batch, origin = queue[idx]
+            batch_no = idx
+            idx += 1
             prompt = gr.build_prompt(batch)
             if batch_no:
                 print(f"  pausing {args.llm_delay:g}s to stay under the Gemini rate limit", flush=True)
                 time.sleep(args.llm_delay)  # stay under free-tier RPM
-            print(f"Gemini batch {batch_no + 1}/{n_batches}: {len(batch)} articles "
+            label = (f"Gemini retry of batch {origin + 1} (unfinished articles)" if origin is not None
+                     else f"Gemini batch {batch_no + 1}/{n_batches}")
+            print(f"{label}: {len(batch)} articles "
                   f"({len(prompt):,} prompt chars)", flush=True)
             t0 = time.perf_counter()
             text, model_used = gr.call_gemini_with_fallback(
@@ -163,8 +173,19 @@ def cmd_generate(args, notifier=None):
                 print(f"  (batch {batch_no + 1} used fallback model {model_used})", flush=True)
             elapsed = time.perf_counter() - t0
             print(f"  batch {batch_no + 1} took {elapsed:.1f}s", flush=True)
+            truncated = False
             try:
                 results, shape_note = parse_articles_response(text)
+            except TruncatedResponseError as exc:
+                truncated = True
+                results, shape_note = exc.articles, ""
+                print(f"  reply cut off: {len(results)} of {len(batch)} articles recovered", flush=True)
+                gr.append_jsonl(raw_dir / gr.API_LOG_NAME, {
+                    "event": "batch_truncated", "batch": batch_no,
+                    "batch_articles": len(batch), "recovered": len(results),
+                    "titles": [a["title"] for a in batch], "error": str(exc),
+                    "output_chars": len(text)}, run)
+                stats["batches_truncated"] += 1
             except ValueError as exc:
                 print(f"  bad JSON from model ({exc}); batch skipped, not marked processed",
                       file=sys.stderr)
@@ -220,13 +241,38 @@ def cmd_generate(args, notifier=None):
                 "titles_with_response": sorted(responded),
                 "facts_accepted_so_far": stats["facts_accepted"],
                 "facts_rejected_so_far": stats["facts_rejected"]}, run)
+            mark, unfinished = batch_marking([a["title"] for a in batch], responded, truncated)
+            marked = set(mark)
+            unfinished_set = set(unfinished)
             for art in batch:
+                if art["title"] not in marked:
+                    continue  # unfinished: left unprocessed on purpose
                 if art["title"] not in responded:
                     gr.append_jsonl(skips_path, {"title": art["title"],
                                               "reason": "no entry in model response"}, run)
                 processed.add(art["title"])
                 processed.update(art.get("requested", []))
-            stats["articles_processed"] += len(batch)
+            stats["articles_processed"] += len(mark)
+            if unfinished_set:
+                left = [a for a in batch if a["title"] in unfinished_set]
+                if origin is None:
+                    # First cut-off for a planned batch: try the unfinished articles once more,
+                    # as one retry batch at the end of this run.
+                    queue.append((left, batch_no))
+                    stats["articles_requeued"] += len(left)
+                    gr.append_jsonl(raw_dir / gr.API_LOG_NAME, {
+                        "event": "batch_requeued", "batch": batch_no,
+                        "titles": [a["title"] for a in left]}, run)
+                    print(f"  {len(left)} unfinished article(s) queued for one retry at the end of this run",
+                          flush=True)
+                else:
+                    # Cut off again on the retry: no further retries. Leave for a later run.
+                    stats["articles_left_unprocessed"] += len(left)
+                    gr.append_jsonl(raw_dir / gr.API_LOG_NAME, {
+                        "event": "batch_unfinished", "batch": batch_no, "origin": origin,
+                        "titles": [a["title"] for a in left]}, run)
+                    print(f"  {len(left)} article(s) still unfinished after retry; left unprocessed",
+                          flush=True)
             gr.write_json_atomic(review, candidates)
             gr.write_json_atomic(processed_path, sorted(processed))
     except GeminiGaveUp as exc:
@@ -251,7 +297,8 @@ def _print_stats(stats, run_seconds=None):
     if run_seconds is not None:
         print(f"  total_gemini_and_processing_seconds: {run_seconds:.1f}")
     for k in ("articles_processed", "articles_no_facts", "facts_accepted",
-              "facts_rejected", "batches_failed"):
+              "facts_rejected", "batches_failed", "batches_truncated",
+              "articles_requeued", "articles_left_unprocessed"):
         print(f"  {k}: {stats.get(k, 0)}")
 
 
