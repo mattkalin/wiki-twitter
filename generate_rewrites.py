@@ -609,14 +609,16 @@ def call_gemini(session, model, api_key, prompt, raw_dir: Path, batch_no,
                 retries=GEMINI_MAX_ATTEMPTS, run: Run = NO_RUN):
     """Old signature, kept for callers and tests. Logs to raw_dir."""
     return gemini.call_gemini(session, model, api_key, prompt, raw_dir, batch_no,
-                              retries=retries, log=make_api_logger(raw_dir, run))
+                              retries=retries, log=make_api_logger(raw_dir, run),
+                              run_id=run.run_id)
 
 
 def call_gemini_with_fallback(session, primary, fallback, api_key, prompt, raw_dir: Path,
                               batch_no, run: Run = NO_RUN):
     """Old signature, kept for cmd_generate. Logs to raw_dir."""
     return gemini.call_gemini_with_fallback(session, primary, fallback, api_key, prompt,
-                                            raw_dir, batch_no, log=make_api_logger(raw_dir, run))
+                                            raw_dir, batch_no, log=make_api_logger(raw_dir, run),
+                                            run_id=run.run_id)
 
 
 def build_prompt(batch):

@@ -37,12 +37,12 @@ EXPECTED = [
     # Entry points and pipeline
     "generate_rewrites.py", "cli.py", "commands.py",
     # Core modules
-    "gemini.py", "categories.py", "category_sources.py", "list_sources.py", "list_parse.py",
+    "gemini.py", "parse_response.py", "categories.py", "category_sources.py", "list_sources.py", "list_parse.py",
     "storage.py", "review.py", "verify.py", "wiki_client.py", "wiki_selection.py", "notify.py",
     # Tests
     "test_generate_rewrites.py", "test_config.py", "test_characterization.py",
     "test_category_cache.py", "test_verify.py", "test_list_parse.py", "test_storage.py",
-    "test_review.py", "test_gemini.py", "test_run_id.py",
+    "test_review.py", "test_gemini.py", "test_raw_response_names.py", "test_run_id.py",
     # Docs and fixtures
     "COMMANDS.md", "README.md", "LIST_PARSING.md", "fixtures/lists",
 ]

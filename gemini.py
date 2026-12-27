@@ -148,8 +148,32 @@ def parse_gemini_error(text: str) -> dict:
     return out
 
 
+def raw_response_path(raw_dir: Path, model: str, batch_no: int, run_id=None) -> Path:
+    """Name for a saved model response. The run ID is part of the name, because batch
+    numbers start again at 0 in every run and a name without it collides across runs."""
+    stem = f"gemini-{run_id}-{model}" if run_id else f"gemini-{model}"
+    return raw_dir / f"{stem}-batch{batch_no:04d}.txt"
+
+
+def write_raw_response(raw_dir: Path, model: str, batch_no: int, text: str, run_id=None) -> Path:
+    """Save a model response under a new name. An existing file is never replaced: if the
+    name is taken, -2, -3, ... is added before .txt. Returns the path written."""
+    base = raw_response_path(raw_dir, model, batch_no, run_id)
+    raw_dir.mkdir(parents=True, exist_ok=True)
+    path, n = base, 1
+    while True:
+        try:
+            with path.open("x", encoding="utf-8") as f:
+                f.write(text)
+            return path
+        except FileExistsError:
+            n += 1
+            path = base.with_name(f"{base.stem}-{n}{base.suffix}")
+
+
 def call_gemini(session, model, api_key, prompt, raw_dir: Path, batch_no,
-                retries=GEMINI_MAX_ATTEMPTS, *, log=None, sleep=time.sleep, clock=time):
+                retries=GEMINI_MAX_ATTEMPTS, *, log=None, sleep=time.sleep, clock=time,
+                run_id=None):
     body = {
         "contents": [{"role": "user", "parts": [{"text": prompt}]}],
         "generationConfig": {"responseMimeType": "application/json"},  # no temperature: deprecated on Gemini 3.5+
@@ -189,7 +213,7 @@ def call_gemini(session, model, api_key, prompt, raw_dir: Path, batch_no,
             data = r.json()
             cand = data["candidates"][0]
             text = cand["content"]["parts"][0]["text"]
-            (raw_dir / f"gemini-{model}-batch{batch_no:04d}.txt").write_text(text, encoding="utf-8")
+            write_raw_response(raw_dir, model, batch_no, text, run_id)
             _emit(log, {"event": "gemini_ok", "batch": batch_no,
                                    "attempt": n, "model": model,
                                    "http_status": 200, "elapsed_s": round(elapsed, 2),
@@ -231,14 +255,14 @@ def call_gemini(session, model, api_key, prompt, raw_dir: Path, batch_no,
 
 
 def call_gemini_with_fallback(session, primary, fallback, api_key, prompt, raw_dir: Path,
-                              batch_no, *, log=None, sleep=time.sleep, clock=time):
+                              batch_no, *, log=None, sleep=time.sleep, clock=time, run_id=None):
     """Returns (text, model_used). Tries the primary model, then the fallback once.
     Quota is per model, so a quota error on the primary can be bypassed. An overloaded
     (503) primary falls through the same way. Other errors still stop the run."""
     try:
         return (call_gemini(session, primary, api_key, prompt, raw_dir, batch_no,
                             retries=GEMINI_PRIMARY_ATTEMPTS,
-                            log=log, sleep=sleep, clock=clock), primary)
+                            log=log, sleep=sleep, clock=clock, run_id=run_id), primary)
     except GeminiGaveUp as exc:
         if not fallback or fallback == primary:
             raise
@@ -248,7 +272,7 @@ def call_gemini_with_fallback(session, primary, fallback, api_key, prompt, raw_d
     try:
         text = call_gemini(session, fallback, api_key, prompt, raw_dir, batch_no,
                            retries=GEMINI_FALLBACK_ATTEMPTS,
-                           log=log, sleep=sleep, clock=clock)
+                           log=log, sleep=sleep, clock=clock, run_id=run_id)
     except RuntimeError as exc:  # e.g. HTTP 404: model retired or not available to this key
         raise GeminiGaveUp(f"fallback {fallback} failed: {exc}; "
                              f"primary {primary}: {primary_err}") from None

@@ -138,7 +138,7 @@ class FallbackInjectionTests(unittest.TestCase):
         finally:
             gemini.call_gemini = saved
         self.assertEqual((text, used), ("from-B", "B"))
-        injected = ["clock", "log", "sleep"]
+        injected = ["clock", "log", "run_id", "sleep"]
         self.assertEqual(seen, [("A", injected), ("B", injected)])
 
 
