@@ -19,6 +19,7 @@ from categories import check_run_category, check_slug_keys
 from gemini import GeminiGaveUp, make_batches
 from list_sources import LISTS, check_lists
 from notify import notify
+from parse_response import parse_articles_response
 from review import run_approve, run_reject
 from storage import known_titles, load_candidates, load_processed
 from verify import verify_fact
@@ -163,8 +164,8 @@ def cmd_generate(args, notifier=None):
             elapsed = time.perf_counter() - t0
             print(f"  batch {batch_no + 1} took {elapsed:.1f}s", flush=True)
             try:
-                results = json.loads(text).get("articles", [])
-            except (json.JSONDecodeError, AttributeError) as exc:
+                results, shape_note = parse_articles_response(text)
+            except ValueError as exc:
                 print(f"  bad JSON from model ({exc}); batch skipped, not marked processed",
                       file=sys.stderr)
                 gr.append_jsonl(rejects_path, {"batch": batch_no, "reason": f"bad JSON: {exc}"}, run)
@@ -174,6 +175,11 @@ def cmd_generate(args, notifier=None):
                     "output_head": text[:300]}, run)
                 stats["batches_failed"] += 1
                 continue
+
+            if shape_note:
+                print(f"  note: model response {shape_note}; parsed anyway", flush=True)
+                gr.append_jsonl(raw_dir / gr.API_LOG_NAME, {"event": "batch_shape_note",
+                    "batch": batch_no, "note": shape_note}, run)
 
             by_id = {gr.slugify(a["title"]): a for a in batch}
             for item in results:
