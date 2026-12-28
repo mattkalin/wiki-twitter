@@ -148,5 +148,19 @@ class TruncatedBatchLoop(_LoopBase):
         self.assertEqual(self._processed(), set())
 
 
+_notify_patch = None
+
+
+def setUpModule():
+    # Silence the real sound for every test in this module (see test_generate_rewrites.py).
+    global _notify_patch
+    _notify_patch = mock.patch.object(commands, "notify")
+    _notify_patch.start()
+
+
+def tearDownModule():
+    _notify_patch.stop()
+
+
 if __name__ == "__main__":
     unittest.main()
