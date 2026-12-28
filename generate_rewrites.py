@@ -143,8 +143,10 @@ def resolve_fact_category(category: str, override=None) -> str:
     matches = sorted(slug for slug, names in CATEGORY_SOURCES.items() if name in names)
     if not matches:
         if override is None:
-            raise ValueError(f"{name!r} is not in any CATEGORY_SOURCES list in category_sources.py. "
-                             "Add it there, or pass --fact-category to name its fact category.")
+            raise ValueError(f"{name!r} is not registered in category_sources.py. "
+                             "Add it there, or pass --fact-category <name> to name its fact category. "
+                             "If <name> is not in ALLOWED_CATEGORIES in categories.py, "
+                             "also pass --new-category.")
         # An unlisted Wikipedia category is fine when the run names its fact category.
         check_category(override)
         return override

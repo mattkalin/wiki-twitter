@@ -39,11 +39,21 @@ python3 generate_rewrites.py generate --fact-category popes --limit 10
 
 * `--limit`: caps how many articles one run processes.
 
-**`generate --category "<Category:Name>" --fact-category <name>`**: generates from one Wikipedia category named directly.
+**`generate --category "<Category:Name>"`**: generates from one Wikipedia category named directly.
+
+The fact category comes from `CATEGORY_SOURCES` in `category_sources.py`, when the Wikipedia category is listed there. `--fact-category` is then optional, and if you pass it, it must match the listed fact category.
 
 ```
-python3 generate_rewrites.py generate --category "Category:Popes" --fact-category popes --limit 10
+python3 generate_rewrites.py generate --category "Category:Popes" --limit 10
 ```
+
+For a Wikipedia category that is **not** listed in `CATEGORY_SOURCES`, pass `--fact-category <name>` to say which fact category its facts belong to. Without it, the command stops with "is not in any CATEGORY_SOURCES list".
+
+```
+python3 generate_rewrites.py generate --category "Category:Scotland" --subcategories --depth 1 --fact-category european-history --dry-run
+```
+
+`--new-category` is a separate requirement, and it applies only to the fact category's name, not to the Wikipedia category. Pass it only when the fact-category name is not in `ALLOWED_CATEGORIES` in `categories.py`. The example above does not need it, because `european-history` is already listed there. Nothing is added to `categories.py`, so each run with a new name needs the flag again. To make a name known, add it to `ALLOWED_CATEGORIES` by hand.
 
 **`generate --titles <file>`**: generates from a titles file with one `Title<TAB>category` per line.
 
@@ -124,6 +134,11 @@ python3 generate_rewrites.py generate --pageviews-month YYYY-MM --fact-category 
 
 The three source flags (`--titles`, `--category`, `--pageviews-month`) are mutually exclusive. With no source flag, `--fact-category` alone reads every Wikipedia category listed for that fact category in `CATEGORY_SOURCES`.
 
+**Fact category names.** A fact category is a lowercase slug: letters, digits, and single hyphens, such as `european-history` or `sports`. The names already known to the pipeline are in `ALLOWED_CATEGORIES` in `categories.py`. At the time of writing, they are: `actors`, `american-history`, `ancient-egypt`, `animals`, `astronomy`, `chemistry`, `cold-war`, `european-capitals`, `european-history`, `european-monarchs`, `fruits`, `geography`, `history`, `languages`, `popes`, `roman-emperors`, `sports`, `us-cities`, `us-states`, `urban-forests`, `vegetables`, `world-history`. Check the file for the current list. Two different things can be missing, and each has its own flag:
+
+* **Wikipedia category not listed in `CATEGORY_SOURCES`:** needs `--fact-category`.
+* **Fact-category name not in `ALLOWED_CATEGORIES`:** needs `--new-category`, as well as `--fact-category`.
+
 **Flags:**
 
 | Flag | Default | What it does |
@@ -131,8 +146,8 @@ The three source flags (`--titles`, `--category`, `--pageviews-month`) are mutua
 | `--titles FILE` | none | Lines of `Title<TAB>category`. A line with no tab uses `--fact-category`. |
 | `--category NAME` | none | One Wikipedia category: a name, `Category:Name`, or an English Wikipedia category URL. `--subcategories` or `--depth` walk below it. |
 | `--pageviews-month YYYY-MM` | none | Top-viewed articles for a completed month. Needs `--fact-category`. |
-| `--fact-category KEY` | none | Fact category for every page in the run. A lowercase slug (letters, digits, hyphens). A name not in `ALLOWED_CATEGORIES` needs `--new-category`. Required unless a source supplies categories (see Known gaps). |
-| `--new-category` | off | Allow a fact category that is not in `ALLOWED_CATEGORIES`. Nothing is added to `categories.py`. A new name close to a known one is refused unless `NEAR_MATCH_POLICY` is `warn`. |
+| `--fact-category KEY` | none | Fact category for every page in the run. A lowercase slug (letters, digits, hyphens), such as `european-history`. Needed for a `--category` that is not listed in `CATEGORY_SOURCES`. Required unless a source supplies categories (see Known gaps). Names are listed under Fact category names above. |
+| `--new-category` | off | Allow a `--fact-category` name that is not in `ALLOWED_CATEGORIES` (in `categories.py`). Not needed for a Wikipedia category that is listed in `CATEGORY_SOURCES`, or for a known fact-category name. Nothing is added to `categories.py`, so each run with a new name needs the flag again. A new name close to a known one is refused even with the flag, unless `NEAR_MATCH_POLICY` is `warn`. |
 | `--list TITLE` | none | A Wikipedia list page. Its fact category comes from `LIST_SOURCES` in `list_sources.py`. `--fact-category` is needed only for an unregistered list, and must match a registered one. |
 | `--dry-run` | off | With `--list`: read the list and check its links, then print the plan. With `--category` or a fact-category run: print the articles that would be processed, including the sample. No Gemini calls, and no writes to `facts.json` or the candidates file. |
 | `--facts PATH` | `facts.json` | Facts file read to skip titles that are already there. |
@@ -534,3 +549,5 @@ Behaviour the code does not enforce, or that a user could reasonably assume it d
 7. **The `kill` banned word is broad.** The banned-word pattern for `kill` also rejects phrases such as "killed in battle", which removes many war facts. The code comment marks this as an open question for Matt.
 8. **Number words are not checked.** The `--fact` number rule checks digits only, so "four" or "three" are not compared with the source sentence. A fact can say "four gold medals" when the source says "three". Changing this would change existing behaviour and needs Matt's decision.
 9. **`--allow-year` is not checked against the article.** The `as of YEAR` qualifier is removed before the number check, and its year is not looked up in the cached article. Only the article-year rule checks years against the article.
+10. **`--new-category` on a known name does nothing, and says nothing.** If the fact-category name is already in `ALLOWED_CATEGORIES`, the flag is ignored and the run prints no "NEW category" line. The run is correct, but the flag was not needed.
+11. **The "not in any CATEGORY_SOURCES list" message does not mention `--new-category`.** It says to pass `--fact-category`. A run that then fails on a new name will tell you to add `--new-category`, so pass both when the name is new. See the Fact category names section.

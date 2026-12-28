@@ -1082,7 +1082,7 @@ class ResolveFactCategoryTests(unittest.TestCase):
     def test_unlisted_name_raises(self):
         with self.assertRaises(ValueError) as ctx:
             gr.resolve_fact_category("Category:Lakes of Canada")
-        self.assertIn("not in any CATEGORY_SOURCES list", str(ctx.exception))
+        self.assertIn("not registered in category_sources.py", str(ctx.exception))
 
     def test_name_listed_under_two_categories_raises(self):
         from unittest import mock
@@ -1111,6 +1111,15 @@ class ResolveFactCategoryTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "pass --fact-category"):
             gr.resolve_fact_category("Category:Lakes of Canada")
 
+    def test_unlisted_category_message_names_both_flags(self):
+        with self.assertRaises(ValueError) as ctx:
+            gr.resolve_fact_category("Category:Scotland")
+        self.assertEqual(str(ctx.exception),
+            "'Category:Scotland' is not registered in category_sources.py. "
+            "Add it there, or pass --fact-category <name> to name its fact category. "
+            "If <name> is not in ALLOWED_CATEGORIES in categories.py, "
+            "also pass --new-category.")
+
     def test_malformed_override_for_unlisted_category_raises(self):
         with self.assertRaisesRegex(ValueError, "bad category"):
             gr.resolve_fact_category("Category:Lakes of Canada", "Lakes Of Canada")
@@ -1129,7 +1138,7 @@ class ResolveFactCategoryTests(unittest.TestCase):
              contextlib.redirect_stderr(io.StringIO()):
             with self.assertRaises(SystemExit) as ctx:
                 commands.cmd_generate(args)
-        self.assertIn("not in any CATEGORY_SOURCES list", str(ctx.exception.code))
+        self.assertIn("not registered in category_sources.py", str(ctx.exception.code))
         client.assert_not_called()
         pick.assert_not_called()
 
