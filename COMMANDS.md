@@ -4,7 +4,7 @@ This covers the command-line tool `generate_rewrites.py`, its read-only reports,
 
 - `generate_rewrites.py`: Wikipedia text to Gemini to pending candidates, then review (`approve` / `reject`).
 - `generate_facts.py`: Wikipedia first sentences straight into `facts.json`. No Gemini, no review step. Legacy; do not use it for new content.
-- Read-only reports: `cache-status`, `coverage.py`, and `batch-report`.
+- Read-only reports: `cache-status`, `coverage.py`, `category_article_status.py`, and `batch-report`.
 
 Entries were written from the code (argparse definitions and the functions they call). Commands that call Wikipedia or Gemini were not run to produce example output. See **Known gaps** at the end for behaviour the code does not enforce.
 
@@ -30,6 +30,8 @@ python3 generate_rewrites.py generate --list "List of lakes by area"
 
 * `--dry-run`: reads the list, checks its links, then selects the entries a live run would use and downloads and caches their Wikipedia text (up to `--limit`). No Gemini calls. `processed.json`, `candidates.json`, `facts.json` and `review/` are not touched. A later live run with the same `--seed` and `--limit` reads those articles from the cache.
 * `--fact-category`: optional for a registered list, where the category comes from `LIST_SOURCES` in `list_sources.py`. If you pass it, it must match that entry, or the command refuses. An unregistered list needs it.
+
+A dry run records its root category in `raw/api-log.jsonl` (a `cache_dry_run` event with `roots`, `subcategories`, `depth`, and `fact_category`). `category_article_status.py` uses this to report the dry-run articles under that category.
 
 **`generate --fact-category <name> --limit <n>`**: generates from the Wikipedia categories configured for that fact category in `category_sources.py`.
 
@@ -149,7 +151,7 @@ The three source flags (`--titles`, `--category`, `--pageviews-month`) are mutua
 | `--fact-category KEY` | none | Fact category for every page in the run. A lowercase slug (letters, digits, hyphens), such as `european-history`. Needed for a `--category` that is not listed in `CATEGORY_SOURCES`. Required unless a source supplies categories (see Known gaps). Names are listed under Fact category names above. |
 | `--new-category` | off | Allow a `--fact-category` name that is not in `ALLOWED_CATEGORIES` (in `categories.py`). Not needed for a Wikipedia category that is listed in `CATEGORY_SOURCES`, or for a known fact-category name. Nothing is added to `categories.py`, so each run with a new name needs the flag again. A new name close to a known one is refused even with the flag, unless `NEAR_MATCH_POLICY` is `warn`. |
 | `--list TITLE` | none | A Wikipedia list page. Its fact category comes from `LIST_SOURCES` in `list_sources.py`. `--fact-category` is needed only for an unregistered list, and must match a registered one. |
-| `--dry-run` | off | `--list` and `--category` (and fact-category) runs: select the articles as a live run would, then download and cache their Wikipedia text up to `--limit`. No Gemini calls. `processed.json`, `candidates.json`, `facts.json` and `review/` are not touched. |
+| `--dry-run` | off | `--list` and `--category` (and fact-category) runs: select the articles as a live run would, then download and cache their Wikipedia text up to `--limit`. No Gemini calls. `processed.json`, `candidates.json`, `facts.json` and `review/` are not touched. The `cache_dry_run` log event records the root category, so the status report can attribute the cached articles. |
 | `--facts PATH` | `facts.json` | Facts file read to skip titles that are already there. |
 | `--subcategories` | off | Also read subcategories. Unlimited depth unless `--depth` is given. |
 | `--depth N` | 0, or all levels with `--subcategories` | Subcategory levels to walk. Giving it turns the walk on. |
@@ -170,7 +172,7 @@ The three source flags (`--titles`, `--category`, `--pageviews-month`) are mutua
 **Reads and writes:**
 
 - Reads: `raw/articles/` and `raw/categories/` (the cache, unless `--refetch`), `raw/processed.json` (titles already done), and `review/candidates.json`.
-- Writes: `review/candidates.json` (after each batch), `raw/processed.json`, `raw/skips.jsonl`, `raw/rejections.jsonl`, `raw/api-log.jsonl`, and the cache files under `raw/`.
+- Writes: `review/candidates.json` (after each batch), `raw/processed.json`, `raw/skips.jsonl`, `raw/rejections.jsonl`, `raw/api-log.jsonl`, and the cache files under `raw/`. A dry run writes only the cache files under `raw/` and `raw/api-log.jsonl`.
 - Does not write `facts.json`.
 
 **Network:** Wikipedia (MediaWiki API, and wikimedia.org for pageviews) and Gemini.
@@ -492,6 +494,46 @@ python3 coverage.py [--raw-dir raw] [--review review/candidates.json] [--facts f
 
 **Safety:** Read-only.
 
+### category_article_status.py
+
+**Purpose:** Per Wikipedia category, how many member articles have not been run through Gemini yet, and how many of those are already cached. Writes a full Markdown report and prints highlights. Covers the listed categories in `CATEGORY_SOURCES` by default. Also reports each dry-run root category (see Dry runs below).
+
+**Syntax:**
+
+```
+python3 category_article_status.py [--raw-dir raw] [--review review/candidates.json] [--facts facts.json] [--out reports/category_article_status.md]
+```
+
+**Flags:**
+
+| Flag | Default | What it does |
+|---|---|---|
+| `--raw-dir DIR` | `raw` | Directory with `categories/`, `articles/`, `processed.json`, and `api-log.jsonl`. |
+| `--review PATH` | `review/candidates.json` | Candidates file. Its titles count as "with facts". |
+| `--facts PATH` | `facts.json` | Facts file. Its titles count as "with facts". |
+| `--out PATH` | `reports/category_article_status.md` | Where the full Markdown report is written. |
+| `--top N` | `5` | Highlights: top N by not-yet-run count, top N by percentage, and top N by cached-not-run. |
+| `--category TEXT` | none | Only categories whose name contains this text (case-insensitive). |
+| `--all` | off | Include every fetched category, not only the listed ones. |
+| `--json` | off | Print the full data as JSON to stdout instead of the highlights. |
+
+**Buckets:** Each category's members fall into three disjoint buckets that sum to the member total: **with facts** (a candidate in any status, or an entry in `facts.json`), **processed** (in `processed.json`, no facts), and **not yet run** (neither). Not-yet-run includes articles from failed Gemini batches, which the log cannot identify.
+
+**Of which cached:** a subcount of not yet run. It counts members that have a usable article file in `raw/articles/` (the same test the dry run uses). It is never an extra bucket, and a processed article is never counted here.
+
+**Dry runs by root category:** each `cache_dry_run` event in `raw/api-log.jsonl` that has a root is reported under that root, with two rows:
+
+* **dry run (provenance):** the titles that the dry runs for that root selected, and how many of them are cached and not yet run.
+* **subtree (membership):** every member of the root's walked subcategory tree, and how many of them are cached and not yet run. Only levels the category walk actually read are included, and the report shows walked versus total categories.
+
+Dry runs made before the root was recorded get their root inferred from the other events with the same `run_id`: the `category_sample` event, or else the single depth-0 `category_walk`. Those rows are labelled "inferred". Dry runs with no usable root, or with more than one candidate, are counted as unattributed.
+
+**Reads and writes:** Reads `raw/categories/`, `raw/articles/`, `raw/processed.json`, `raw/api-log.jsonl`, `review/candidates.json`, and `facts.json`. Writes only the `--out` report.
+
+**Network:** None.
+
+**Safety:** Read-only apart from `--out`. Titles are not printed.
+
 ### batch-report
 
 **Purpose:** Gemini success rates by batch prompt size, from `raw/api-log.jsonl`. Reports, for each size band, the number of batches, how many finished, how many returned bad JSON or no result, the number of attempts and failures, and the share of each batch's articles that got an entry back.
@@ -551,3 +593,5 @@ Behaviour the code does not enforce, or that a user could reasonably assume it d
 9. **`--allow-year` is not checked against the article.** The `as of YEAR` qualifier is removed before the number check, and its year is not looked up in the cached article. Only the article-year rule checks years against the article.
 10. **`--new-category` on a known name does nothing, and says nothing.** If the fact-category name is already in `ALLOWED_CATEGORIES`, the flag is ignored and the run prints no "NEW category" line. The run is correct, but the flag was not needed.
 11. **The "not in any CATEGORY_SOURCES list" message does not mention `--new-category`.** It says to pass `--fact-category`. A run that then fails on a new name will tell you to add `--new-category`, so pass both when the name is new. See the Fact category names section.
+12. **Dry runs before the root was recorded are inferred, not recorded.** `category_article_status.py` takes their root from the other events with the same `run_id`. A `--list` dry run has no sampled category, so it is not attributed. A run with more than one candidate root is left unattributed.
+13. **The membership row covers only the walked categories.** The subtree is built from the subcategory links that the category walk saved. Levels the walk did not reach are not counted, so a membership figure is a lower bound for a large tree.

@@ -153,6 +153,16 @@ class DryRunCacheTests(_SamplingBase):
         self.assertEqual(len(dry[0]["titles"]), 75)
         self.assertTrue(any(r["event"] == "category_sample" and r["seed"] == 5 for r in rows))
 
+    def test_dry_run_log_names_its_root_category(self):
+        wiki = ArticleWiki(self.cat, _members(20))
+        self._run(wiki, limit=20, seed=1, subcategories=True, depth=1)
+        rows = [json.loads(l) for l in (self.raw / "api-log.jsonl").read_text().splitlines()]
+        dry = [r for r in rows if r["event"] == "cache_dry_run"][-1]
+        self.assertEqual(dry["roots"], [self.cat])
+        self.assertTrue(dry["subcategories"])
+        self.assertEqual(dry["depth"], 1)
+        self.assertEqual(len(dry["titles"]), 20)
+
 
 if __name__ == "__main__":
     unittest.main()

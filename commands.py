@@ -42,10 +42,16 @@ def cache_dry_run(args, client, raw_dir, selected, run):
     after = {t for t in titles if gr.load_cached_article(raw_dir, t) is not None}
     fetched = len(after - before)
     not_cached = len(titles) - len(after)
+    # Provenance: which root category this dry run was for, so the report can say
+    # "N cached under Germany". Only --category runs carry a root; a --list run has none.
+    roots = [args.category] if getattr(args, "category", None) and not getattr(args, "titles", None) else []
     gr.append_jsonl(raw_dir / gr.API_LOG_NAME, {
         "event": "cache_dry_run", "selected": len(titles), "already_cached": len(before),
         "fetched": fetched, "not_cached": not_cached, "seconds": round(elapsed, 1),
-        "titles": titles}, run)
+        "titles": titles, "roots": roots,
+        "subcategories": bool(getattr(args, "subcategories", False)),
+        "depth": getattr(args, "depth", None),
+        "fact_category": getattr(args, "fact_category", None)}, run)
     print(f"Dry run: {len(titles)} articles selected. {len(before)} already cached, "
           f"{fetched} fetched, {not_cached} not cached (missing, disambiguation or no text). "
           f"{elapsed:.1f} s.")
