@@ -38,7 +38,7 @@ CATEGORY_SOURCES = {
                          "Category:History of Istanbul", "Category: Babylon"],
     "american-history": ["Category:United States in World War I", "Category:United States in World War II",
                          "Category:Aftermath of World War II in the United States", 
-                         "Category:Founding Fathers of the United States"],
+                         "Category:Founding Fathers of the United States", "Category:Public holidays in the United States"],
     "popes": ["Category:Popes"],
     "roman-emperors": ["Category:Roman emperors"],
     "fruits": ["Category:Fruit", "Category:Edible fruits"],
