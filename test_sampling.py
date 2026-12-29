@@ -198,17 +198,15 @@ class CategoryDryRunTests(_SamplingBase):
              mock.patch.object(gr, "load_api_key", return_value=None), \
              mock.patch.object(gr, "call_gemini_with_fallback",
                                side_effect=AssertionError("Gemini reached in dry run")) as gemini, \
-             mock.patch.object(gr, "fetch_bodies",
-                               side_effect=AssertionError("article text fetched")) as bodies, \
+             mock.patch.object(gr, "fetch_bodies", return_value=({}, [])) as bodies, \
              contextlib.redirect_stdout(out):
             rc = commands.cmd_generate(self._ns())
         self.assertEqual(rc, 0)
         gemini.assert_not_called()
-        bodies.assert_not_called()
+        bodies.assert_called_once()
+        self.assertEqual(len(bodies.call_args[0][1]), 10)   # 10 titles fetched, the --limit
         text = out.getvalue()
-        self.assertIn("Dry run: 10 articles would be processed", text)
-        printed = [line.split()[0] for line in text.splitlines() if line.startswith("  P")]
-        self.assertEqual(len(printed), 10)
+        self.assertIn("Dry run: 10 articles selected", text)
         self.assertIn("seed 21", text)
         self.assertFalse((self.raw / "facts.json").exists())
 

@@ -1665,7 +1665,7 @@ class ListDryRunTests(unittest.TestCase):
             setattr(ns, k, v)
         return ns
 
-    def test_dry_run_plans_new_titles_with_no_gemini_or_article_calls(self):
+    def test_dry_run_plans_new_titles_and_caches_them_with_no_gemini_calls(self):
         wiki = _ListWiki(PLAN_WIKITEXT, PLAN_PAGES, PLAN_REDIRECTS)
         out = io.StringIO()
         with mock.patch.dict(gr.LIST_SOURCES, {"List of Fake": "european-monarchs"}), \
@@ -1673,14 +1673,15 @@ class ListDryRunTests(unittest.TestCase):
              mock.patch.object(gr, "load_api_key", return_value=None), \
              mock.patch.object(gr, "call_gemini_with_fallback",
                                side_effect=AssertionError("Gemini reached in dry run")) as gemini, \
-             mock.patch.object(gr, "fetch_bodies") as bodies, \
+             mock.patch.object(gr, "fetch_bodies", return_value=({}, [])) as bodies, \
              contextlib.redirect_stdout(out):
             rc = commands.cmd_generate(self._args())
         self.assertEqual(rc, 0)
         gemini.assert_not_called()
-        bodies.assert_not_called()
+        bodies.assert_called_once()
         self.assertIn("New, to generate: 2", out.getvalue())
-        self.assertIn("Dry run: no article text fetched", out.getvalue())
+        self.assertIn("Dry run: 2 articles selected", out.getvalue())
+        self.assertIn("No Gemini calls", out.getvalue())
 
     def test_dry_run_is_refused_without_list(self):
         with self.assertRaises(SystemExit):

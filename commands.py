@@ -28,6 +28,31 @@ from wiki_client import WikiClient
 
 import generate_rewrites as gr
 
+def cache_dry_run(args, client, raw_dir, selected, run):
+    """Dry run for --list and category runs: download and cache the selected articles.
+    No Gemini calls. Writes only to raw/ (articles, categories, lists, skips, api-log).
+    processed.json, candidates.json, facts.json and review/ are never touched."""
+    titles = list(selected)
+    before = {t for t in titles if gr.load_cached_article(raw_dir, t) is not None}
+    print(f"Dry run: caching {len(titles)} articles ({len(before)} already cached).", flush=True)
+    t0 = time.perf_counter()
+    gr.fetch_bodies(client, titles, raw_dir, selected,
+                    use_cache=not getattr(args, "refetch", False), run=run)
+    elapsed = time.perf_counter() - t0
+    after = {t for t in titles if gr.load_cached_article(raw_dir, t) is not None}
+    fetched = len(after - before)
+    not_cached = len(titles) - len(after)
+    gr.append_jsonl(raw_dir / gr.API_LOG_NAME, {
+        "event": "cache_dry_run", "selected": len(titles), "already_cached": len(before),
+        "fetched": fetched, "not_cached": not_cached, "seconds": round(elapsed, 1),
+        "titles": titles}, run)
+    print(f"Dry run: {len(titles)} articles selected. {len(before)} already cached, "
+          f"{fetched} fetched, {not_cached} not cached (missing, disambiguation or no text). "
+          f"{elapsed:.1f} s.")
+    print("No Gemini calls. processed.json, candidates.json, facts.json and review/ untouched.")
+    return 0
+
+
 def cmd_generate(args, notifier=None):
     if notifier is None:
         notifier = notify  # real sound unless a caller (a test) passes its own
@@ -107,15 +132,9 @@ def cmd_generate(args, notifier=None):
     if list_title:
         gr.print_list_report(args.list_report)
         if dry_run:
-            print("Dry run: no article text fetched, no Gemini calls, "
-                  "facts.json and candidates untouched.")
-            return 0
+            return cache_dry_run(args, client, raw_dir, selected, run)
     if dry_run:
-        for title, cat in selected.items():
-            print(f"  {title}  [{cat}]")
-        print(f"Dry run: {len(selected)} articles would be processed. No article text fetched, "
-              "no Gemini calls, facts.json and candidates untouched.")
-        return 0
+        return cache_dry_run(args, client, raw_dir, selected, run)
     gr.append_jsonl(raw_dir / gr.API_LOG_NAME, {
         "event": "run_start", "argv": sys.argv[1:], "selected": len(selected),
         "model": args.model, "fallback_model": args.fallback_model or None,

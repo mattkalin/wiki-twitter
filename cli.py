@@ -70,10 +70,10 @@ def main():
                         "run can be repeated. Omit it for a fresh sample; the seed used is printed "
                         "and logged either way")
     g.add_argument("--dry-run", action="store_true",
-                   help="--list: read the list and check its links, then print the plan. "
-                        "--category and fact-category runs: print the articles (and the sample) "
-                        "that would be processed. No article text, no Gemini calls, facts.json "
-                        "and candidates untouched")
+                   help="--list and --category runs: select the articles as a live run would, "
+                        "then download and cache their Wikipedia text (up to --limit). "
+                        "No Gemini calls, and processed.json, candidates.json, facts.json and "
+                        "review/ are untouched")
     g.add_argument("--model", default=DEFAULT_MODEL)
     g.add_argument("--fallback-model", default=DEFAULT_FALLBACK_MODEL,
                    help="tried once per batch if --model fails (quota or 503). "

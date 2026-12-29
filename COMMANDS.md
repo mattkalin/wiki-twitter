@@ -28,7 +28,7 @@ python3 generate_rewrites.py generate --list "List of lakes by area" --dry-run
 python3 generate_rewrites.py generate --list "List of lakes by area"
 ```
 
-* `--dry-run`: reads the list and checks its links, then prints the plan. No Gemini calls, and `facts.json` and the candidates file are not touched.
+* `--dry-run`: reads the list, checks its links, then selects the entries a live run would use and downloads and caches their Wikipedia text (up to `--limit`). No Gemini calls. `processed.json`, `candidates.json`, `facts.json` and `review/` are not touched. A later live run with the same `--seed` and `--limit` reads those articles from the cache.
 * `--fact-category`: optional for a registered list, where the category comes from `LIST_SOURCES` in `list_sources.py`. If you pass it, it must match that entry, or the command refuses. An unregistered list needs it.
 
 **`generate --fact-category <name> --limit <n>`**: generates from the Wikipedia categories configured for that fact category in `category_sources.py`.
@@ -149,7 +149,7 @@ The three source flags (`--titles`, `--category`, `--pageviews-month`) are mutua
 | `--fact-category KEY` | none | Fact category for every page in the run. A lowercase slug (letters, digits, hyphens), such as `european-history`. Needed for a `--category` that is not listed in `CATEGORY_SOURCES`. Required unless a source supplies categories (see Known gaps). Names are listed under Fact category names above. |
 | `--new-category` | off | Allow a `--fact-category` name that is not in `ALLOWED_CATEGORIES` (in `categories.py`). Not needed for a Wikipedia category that is listed in `CATEGORY_SOURCES`, or for a known fact-category name. Nothing is added to `categories.py`, so each run with a new name needs the flag again. A new name close to a known one is refused even with the flag, unless `NEAR_MATCH_POLICY` is `warn`. |
 | `--list TITLE` | none | A Wikipedia list page. Its fact category comes from `LIST_SOURCES` in `list_sources.py`. `--fact-category` is needed only for an unregistered list, and must match a registered one. |
-| `--dry-run` | off | With `--list`: read the list and check its links, then print the plan. With `--category` or a fact-category run: print the articles that would be processed, including the sample. No Gemini calls, and no writes to `facts.json` or the candidates file. |
+| `--dry-run` | off | `--list` and `--category` (and fact-category) runs: select the articles as a live run would, then download and cache their Wikipedia text up to `--limit`. No Gemini calls. `processed.json`, `candidates.json`, `facts.json` and `review/` are not touched. |
 | `--facts PATH` | `facts.json` | Facts file read to skip titles that are already there. |
 | `--subcategories` | off | Also read subcategories. Unlimited depth unless `--depth` is given. |
 | `--depth N` | 0, or all levels with `--subcategories` | Subcategory levels to walk. Giving it turns the walk on. |

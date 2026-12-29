@@ -136,7 +136,7 @@ class AtomicWriteCharacterization(_Base):
 
 
 class DryRunCharacterization(_Base):
-    def test_list_dry_run_makes_no_article_or_gemini_calls_and_writes_nothing(self):
+    def test_list_dry_run_caches_articles_but_makes_no_gemini_calls_and_writes_no_state(self):
         wiki = _ListWiki(PLAN_WIKITEXT, pages=PLAN_PAGES, redirects=PLAN_REDIRECTS)
         args = argparse.Namespace(
             titles=None, category=None, pageviews_month=None, list="List of Fake",
@@ -145,10 +145,11 @@ class DryRunCharacterization(_Base):
             refetch=False, dry_run=True, model="m", fallback_model="", batch_size=10,
             batch_chars=1000, llm_delay=0.0)
         with mock.patch.object(commands, "WikiClient", return_value=wiki), \
-             mock.patch.object(gr, "fetch_bodies", side_effect=AssertionError("article fetch")), \
+             mock.patch.object(gr, "fetch_bodies", return_value=({}, [])) as bodies, \
              mock.patch.object(gr, "call_gemini_with_fallback", side_effect=AssertionError("gemini")):
             rc = self._quiet(commands.cmd_generate, args)
         self.assertEqual(rc, 0)
+        bodies.assert_called_once()
         self.assertFalse(self.review.exists())
         self.assertFalse(self.facts.exists())
         self.assertTrue(set(wiki.actions) <= {"parse", "query"})
