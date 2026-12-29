@@ -809,15 +809,24 @@ def pick_titles(args, client, raw_dir: Path, exclude=frozenset(), run: Run = NO_
 
     if sampled_source and args.limit and len(pool) > args.limit:
         seed = getattr(args, "seed", None)
-        seed, chosen = sample_pool(pool, args.limit, seed)
+        # Cached articles first: they cost no download. Uncached ones only fill the shortfall.
+        cached_pool = [(t, c) for t, c in pool if load_cached_article(raw_dir, t) is not None]
+        uncached_pool = [(t, c) for t, c in pool if load_cached_article(raw_dir, t) is None]
+        seed, from_cache = sample_pool(cached_pool, min(args.limit, len(cached_pool)), seed)
+        shortfall = args.limit - len(from_cache)
+        from_new = sample_pool(uncached_pool, shortfall, seed)[1] if shortfall > 0 else []
+        chosen = sorted(from_cache + from_new)
         label = args.category or args.fact_category
         print(f"Random sample: {len(chosen)} of {len(pool)} unprocessed articles in {label} "
-              f"(seed {seed}{'' if getattr(args, 'seed', None) is not None else ', chosen at random'})",
+              f"(seed {seed}{'' if getattr(args, 'seed', None) is not None else ', chosen at random'}; "
+              f"{len(from_cache)} cached, {len(from_new)} not cached)",
               flush=True)
         append_jsonl(raw_dir / API_LOG_NAME, {
             "event": "category_sample", "category": label, "pool": len(pool),
-            "limit": args.limit, "seed": seed, "seed_given": getattr(args, "seed", None) is not None,
-            "drawn": len(chosen)}, run)
+            "cached_pool": len(cached_pool), "limit": args.limit, "seed": seed,
+            "seed_given": getattr(args, "seed", None) is not None,
+            "drawn": len(chosen), "drawn_cached": len(from_cache), "drawn_uncached": len(from_new)},
+            run)
     else:
         chosen = pool[:args.limit] if args.limit else pool
     return dict(chosen)
