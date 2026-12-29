@@ -169,6 +169,14 @@ The three source flags (`--titles`, `--category`, `--pageviews-month`) are mutua
 | `--raw-dir DIR` | `raw` | Cache and log directory. |
 | `--refetch` | off | Ignore cached article and category files and fetch from Wikipedia again. |
 
+**Cut-off replies:** When a Gemini reply is cut off, the articles it answered are kept and marked processed. The unanswered articles are not marked processed, and follow these rules:
+
+- They are added, in order, to the last planned batch that has not been sent yet, while that batch stays within `--batch-size` and `--batch-chars`. The first article that does not fit stops the fill.
+- Any left over are sent as one standalone retry at the end of the run, but only if there are at least 12 of them (`RETRY_MIN_ARTICLES` in `commands.py`). Otherwise they are deferred: they stay unprocessed and the next run picks them up. A deferred article is still cached, so it counts under "not yet run" and under "of which cached" in the category status report.
+- A batch that already holds retried articles is never retried again. If it is cut off, its unanswered articles are deferred.
+
+The log (`raw/api-log.jsonl`) records these as `batch_truncated`, `batch_merged`, `batch_requeued`, `batch_deferred` (with a `reason`) and `batch_unfinished`. Each lists the titles it covers.
+
 **Reads and writes:**
 
 - Reads: `raw/articles/` and `raw/categories/` (the cache, unless `--refetch`), `raw/processed.json` (titles already done), and `review/candidates.json`.

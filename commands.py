@@ -16,7 +16,7 @@ from pathlib import Path
 import requests
 
 from categories import check_run_category, check_slug_keys
-from gemini import GeminiGaveUp, make_batches
+from gemini import GeminiGaveUp, batch_chars_of, make_batches
 from list_sources import LISTS, check_lists
 from notify import notify
 from parse_response import (TruncatedResponseError, batch_marking,
@@ -57,6 +57,72 @@ def cache_dry_run(args, client, raw_dir, selected, run):
           f"{elapsed:.1f} s.")
     print("No Gemini calls. processed.json, candidates.json, facts.json and review/ untouched.")
     return 0
+
+
+RETRY_MIN_ARTICLES = 12  # unanswered articles left over before a standalone Gemini retry is sent
+
+
+def _last_unsent_planned(queue, next_idx):
+    """Index of the last planned batch (not a standalone retry) not sent yet, or None."""
+    for k in range(len(queue) - 1, next_idx - 1, -1):
+        if queue[k][1] is None:
+            return k
+    return None
+
+
+def _merge_into_last_batch(queue, next_idx, left, max_articles, max_chars):
+    """Add unanswered articles, in order, to the last unsent planned batch while they fit under the
+    same limits make_batches uses. Stops at the first article that does not fit.
+    Returns (target index or None, merged articles, rest)."""
+    k = _last_unsent_planned(queue, next_idx)
+    if k is None:
+        return None, [], list(left)
+    batch, origin, has_retry = queue[k]
+    total = sum(batch_chars_of(a) for a in batch)
+    merged = []
+    for art in left:
+        size = batch_chars_of(art)
+        if len(batch) >= max_articles or total + size > max_chars:
+            break
+        batch.append(art)
+        total += size
+        merged.append(art)
+    if merged:
+        queue[k] = (batch, origin, True)  # now holds retried articles: a cut-off defers, never requeues
+        return k, merged, list(left[len(merged):])
+    return None, [], list(left)
+
+
+def _place_unfinished(queue, next_idx, batch_no, left, args, stats, raw_dir, run):
+    """Unanswered articles from a first cut-off. Add them to the last unsent planned batch if they
+    fit; send what is left as one standalone retry only if there are enough of them; otherwise
+    defer them to the next run. Deferred articles are never marked processed."""
+    target, merged, rest = _merge_into_last_batch(
+        queue, next_idx, left, args.batch_size, args.batch_chars)
+    if merged:
+        stats["articles_merged"] += len(merged)
+        gr.append_jsonl(raw_dir / gr.API_LOG_NAME, {
+            "event": "batch_merged", "batch": batch_no, "into_batch": target,
+            "titles": [a["title"] for a in merged]}, run)
+        print(f"  {len(merged)} unfinished article(s) added to planned batch {target + 1}", flush=True)
+    if not rest:
+        return
+    if len(rest) >= RETRY_MIN_ARTICLES:
+        queue.append((rest, batch_no, True))
+        stats["articles_requeued"] += len(rest)
+        gr.append_jsonl(raw_dir / gr.API_LOG_NAME, {
+            "event": "batch_requeued", "batch": batch_no,
+            "titles": [a["title"] for a in rest]}, run)
+        print(f"  {len(rest)} unfinished article(s) queued for one retry at the end of this run",
+              flush=True)
+    else:
+        reason = ("no later batch" if _last_unsent_planned(queue, next_idx) is None
+                  else f"below retry minimum of {RETRY_MIN_ARTICLES}")
+        stats["articles_left_unprocessed"] += len(rest)
+        gr.append_jsonl(raw_dir / gr.API_LOG_NAME, {
+            "event": "batch_deferred", "batch": batch_no, "reason": reason,
+            "titles": [a["title"] for a in rest]}, run)
+        print(f"  {len(rest)} unfinished article(s) deferred to next run ({reason})", flush=True)
 
 
 def cmd_generate(args, notifier=None):
@@ -174,12 +240,14 @@ def cmd_generate(args, notifier=None):
     batches = make_batches(articles, args.batch_size, args.batch_chars)
     n_batches = len(batches)
     try:
-        # Queue of (articles, origin). origin is None for a planned batch, or the planned
-        # batch number when the item is a retry of unfinished articles from a cut-off reply.
-        queue = [(b, None) for b in batches]
+        # Queue of (articles, origin, has_retry). origin is None for a planned batch, or the planned
+        # batch number for a standalone retry of unfinished articles. has_retry is True for any item
+        # that holds retried articles (a standalone retry, or a planned batch with merged articles):
+        # if it is cut off, its unanswered articles are deferred, never queued again.
+        queue = [(b, None, False) for b in batches]
         idx = 0
         while idx < len(queue):
-            batch, origin = queue[idx]
+            batch, origin, has_retry = queue[idx]
             batch_no = idx
             idx += 1
             prompt = gr.build_prompt(batch)
@@ -280,24 +348,17 @@ def cmd_generate(args, notifier=None):
             stats["articles_processed"] += len(mark)
             if unfinished_set:
                 left = [a for a in batch if a["title"] in unfinished_set]
-                if origin is None:
-                    # First cut-off for a planned batch: try the unfinished articles once more,
-                    # as one retry batch at the end of this run.
-                    queue.append((left, batch_no))
-                    stats["articles_requeued"] += len(left)
-                    gr.append_jsonl(raw_dir / gr.API_LOG_NAME, {
-                        "event": "batch_requeued", "batch": batch_no,
-                        "titles": [a["title"] for a in left]}, run)
-                    print(f"  {len(left)} unfinished article(s) queued for one retry at the end of this run",
-                          flush=True)
-                else:
-                    # Cut off again on the retry: no further retries. Leave for a later run.
+                if has_retry:
+                    # This batch already holds retried articles: no further retries. Leave them
+                    # unprocessed for a later run.
                     stats["articles_left_unprocessed"] += len(left)
                     gr.append_jsonl(raw_dir / gr.API_LOG_NAME, {
                         "event": "batch_unfinished", "batch": batch_no, "origin": origin,
                         "titles": [a["title"] for a in left]}, run)
                     print(f"  {len(left)} article(s) still unfinished after retry; left unprocessed",
                           flush=True)
+                else:
+                    _place_unfinished(queue, idx, batch_no, left, args, stats, raw_dir, run)
             gr.write_json_atomic(review, candidates)
             gr.write_json_atomic(processed_path, sorted(processed))
     except GeminiGaveUp as exc:
@@ -323,7 +384,7 @@ def _print_stats(stats, run_seconds=None):
         print(f"  total_gemini_and_processing_seconds: {run_seconds:.1f}")
     for k in ("articles_processed", "articles_no_facts", "facts_accepted",
               "facts_rejected", "batches_failed", "batches_truncated",
-              "articles_requeued", "articles_left_unprocessed"):
+              "articles_merged", "articles_requeued", "articles_left_unprocessed"):
         print(f"  {k}: {stats.get(k, 0)}")
 
 

@@ -115,25 +115,120 @@ class _LoopBase(unittest.TestCase):
         return [r for r in rows if r.get("event") == name]
 
 
-class TruncatedBatchLoop(_LoopBase):
-    def test_retry_finishes_the_unanswered_article_in_the_same_run(self):
-        rc, g = self._run([(CUT_AFTER_ALPHA, "m"), (FULL_BETA, "m")])
-        self.assertEqual(rc, 0)
-        self.assertEqual(g.call_count, 2)
-        self.assertEqual(self._processed(), {ALPHA, BETA})
-        self.assertEqual(self._candidate_titles(), {ALPHA, BETA})
-        self.assertEqual(len(self._events("batch_requeued")), 1)
-        retry_prompt = g.call_args_list[1][0][4]
-        self.assertIn(BETA, retry_prompt)
-        self.assertNotIn(ALPHA, retry_prompt)  # only the unanswered article is resent
+def _titles(n):
+    return [f"Invented Title {i:02d}" for i in range(1, n + 1)]
 
-    def test_second_cut_off_leaves_the_article_unprocessed_with_no_further_retry(self):
-        rc, g = self._run([(CUT_AFTER_ALPHA, "m"), (CUT_AFTER_ALPHA, "m")])
+
+def _full(titles):
+    return json.dumps({"articles": [_art(t) for t in titles]})
+
+
+def _cut_after(titles):
+    """A reply with complete articles for titles, then cut off inside one more article."""
+    return _full(titles)[:-2] + ', {"id": "invented-cut", "facts": [{"fact": "Invented fact.", '
+
+
+class TitlesLoop(_LoopBase):
+    """Loop tests on a chosen list of invented titles, one planned batch per batch_size slice."""
+    names = (ALPHA, BETA)
+    batch_size = 2
+
+    def setUp(self):
+        super().setUp()
+        self.titles.write_text("".join(f"{t}\tanimals\n" for t in self.names), encoding="utf-8")
+
+    def _args(self):
+        args = super()._args()
+        args.batch_size = self.batch_size
+        return args
+
+    def _bodies(self):
+        return {t: {"title": t, "text": ARTICLE, "category": "animals", "requested": [t]}
+                for t in self.names}
+
+
+
+class TruncatedBatchLoop(TitlesLoop):
+    names = tuple(_titles(5))
+    batch_size = 3  # planned batches: [T1 T2 T3] and [T4 T5]
+    T = names
+
+    def test_unanswered_articles_fill_room_in_the_next_planned_batch_and_the_rest_are_deferred(self):
+        # Batch 1 is cut off after T1, so T2 and T3 are unanswered. Batch 2 has room for two more:
+        # T2 is added, T3 does not fit, and is deferred because one article is below the minimum.
+        rc, g = self._run([(_cut_after([self.T[0]]), "m"), (_full([self.T[3], self.T[4], self.T[1]]), "m")])
+        self.assertEqual(rc, 0)
+        self.assertEqual(g.call_count, 2)  # no separate retry request
+        second_prompt = g.call_args_list[1][0][4]
+        self.assertIn(self.T[1], second_prompt)
+        self.assertNotIn(self.T[2], second_prompt)
+        self.assertEqual(self._processed(), {self.T[0], self.T[3], self.T[4], self.T[1]})
+        self.assertEqual(len(self._events("batch_merged")), 1)
+        self.assertEqual(len(self._events("batch_deferred")), 1)
+        self.assertEqual(self._events("batch_deferred")[0]["titles"], [self.T[2]])
+        self.assertEqual(len(self._events("batch_requeued")), 0)
+
+    def test_cut_off_merged_batch_defers_its_unanswered_articles_with_no_further_retry(self):
+        # Batch 1 is cut off after T1: T2 and T3 are unanswered and T2 is merged into batch 2.
+        # Batch 2 is then cut off after T4, leaving T5 and T2 unanswered. Batch 2 already holds
+        # a retried article, so both are deferred, not queued again.
+        rc, g = self._run([(_cut_after([self.T[0]]), "m"), (_cut_after([self.T[3]]), "m")])
         self.assertEqual(rc, 0)
         self.assertEqual(g.call_count, 2)  # no third request
-        self.assertEqual(self._processed(), {ALPHA})  # Beta is not marked processed
-        self.assertEqual(self._candidate_titles(), {ALPHA})
+        self.assertEqual(self._processed(), {self.T[0], self.T[3]})
         self.assertEqual(len(self._events("batch_unfinished")), 1)
+        self.assertEqual(set(self._events("batch_unfinished")[0]["titles"]), {self.T[4], self.T[1]})
+        self.assertEqual(len(self._events("batch_requeued")), 0)
+
+    def test_cut_off_in_the_last_batch_defers_when_too_few_are_left(self):
+        # Only batch 2 is last. Cut off after T4: T5 is left, below the minimum of 12, so it is deferred.
+        rc, g = self._run([(_full([self.T[0], self.T[1], self.T[2]]), "m"), (_cut_after([self.T[3]]), "m")])
+        self.assertEqual(rc, 0)
+        self.assertEqual(g.call_count, 2)
+        self.assertEqual(self._processed(), {self.T[0], self.T[1], self.T[2], self.T[3]})
+        ev = self._events("batch_deferred")
+        self.assertEqual(len(ev), 1)
+        self.assertEqual(ev[0]["titles"], [self.T[4]])
+        self.assertEqual(ev[0]["reason"], "no later batch")
+
+
+class StandaloneRetryThreshold(TitlesLoop):
+    names = tuple(_titles(13))
+    batch_size = 13  # one planned batch of 13
+
+    def test_twelve_or_more_leftover_with_no_later_batch_get_one_standalone_retry(self):
+        rc, g = self._run([(_cut_after([self.names[0]]), "m"),
+                           (_full(list(self.names[1:])), "m")])
+        self.assertEqual(rc, 0)
+        self.assertEqual(g.call_count, 2)
+        self.assertEqual(self._processed(), set(self.names))
+        self.assertEqual(len(self._events("batch_requeued")), 1)
+        self.assertEqual(len(self._events("batch_deferred")), 0)
+
+    def test_standalone_retry_cut_off_again_is_deferred_with_no_third_request(self):
+        rc, g = self._run([(_cut_after([self.names[0]]), "m"),
+                           (_cut_after([self.names[1]]), "m")])
+        self.assertEqual(rc, 0)
+        self.assertEqual(g.call_count, 2)
+        self.assertEqual(self._processed(), {self.names[0], self.names[1]})
+        self.assertEqual(len(self._events("batch_unfinished")), 1)
+
+
+class BelowThresholdDefers(TitlesLoop):
+    names = (ALPHA, BETA)
+    batch_size = 2
+
+    def test_single_leftover_article_below_the_minimum_is_deferred_not_sent(self):
+        rc, g = self._run([(CUT_AFTER_ALPHA, "m")])
+        self.assertEqual(rc, 0)
+        self.assertEqual(g.call_count, 1)  # no Gemini request for one article
+        self.assertEqual(self._processed(), {ALPHA})
+        self.assertEqual(self._candidate_titles(), {ALPHA})
+        ev = self._events("batch_deferred")
+        self.assertEqual(len(ev), 1)
+        self.assertEqual(ev[0]["titles"], [BETA])
+        self.assertEqual(ev[0]["reason"], "no later batch")
+
 
     def test_complete_reply_that_omits_an_article_still_marks_it_processed(self):
         rc, g = self._run([(FULL_ALPHA, "m")])
