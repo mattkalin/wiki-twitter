@@ -60,6 +60,7 @@ def cache_dry_run(args, client, raw_dir, selected, run):
 
 
 RETRY_MIN_ARTICLES = 12  # unanswered articles left over before a standalone Gemini retry is sent
+SMALL_BATCH_MAX = 5     # a last planned batch of this many articles or fewer is not sent
 
 
 def _last_unsent_planned(queue, next_idx):
@@ -250,6 +251,17 @@ def cmd_generate(args, notifier=None):
             batch, origin, has_retry = queue[idx]
             batch_no = idx
             idx += 1
+            if (origin is None and batch_no == n_batches - 1 and batch_no > 0
+                    and len(batch) <= SMALL_BATCH_MAX):
+                # The last planned batch is too small to be worth a Gemini request. Checked when it
+                # comes due, so articles merged into it count. Left unprocessed for a later run.
+                stats["articles_skipped_small"] += len(batch)
+                gr.append_jsonl(raw_dir / gr.API_LOG_NAME, {
+                    "event": "batch_skipped_small", "batch": batch_no,
+                    "titles": [a["title"] for a in batch]}, run)
+                print(f"  last batch has {len(batch)} article(s), at most {SMALL_BATCH_MAX}: "
+                      f"skipped, left unprocessed", flush=True)
+                continue
             prompt = gr.build_prompt(batch)
             if batch_no:
                 print(f"  pausing {args.llm_delay:g}s to stay under the Gemini rate limit", flush=True)
@@ -384,7 +396,8 @@ def _print_stats(stats, run_seconds=None):
         print(f"  total_gemini_and_processing_seconds: {run_seconds:.1f}")
     for k in ("articles_processed", "articles_no_facts", "facts_accepted",
               "facts_rejected", "batches_failed", "batches_truncated",
-              "articles_merged", "articles_requeued", "articles_left_unprocessed"):
+              "articles_merged", "articles_requeued", "articles_left_unprocessed",
+              "articles_skipped_small"):
         print(f"  {k}: {stats.get(k, 0)}")
 
 

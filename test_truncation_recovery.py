@@ -149,47 +149,86 @@ class TitlesLoop(_LoopBase):
 
 
 class TruncatedBatchLoop(TitlesLoop):
-    names = tuple(_titles(5))
-    batch_size = 3  # planned batches: [T1 T2 T3] and [T4 T5]
+    names = tuple(_titles(8))
+    batch_size = 6  # planned batches: [T1..T6] and [T7 T8]
     T = names
 
-    def test_unanswered_articles_fill_room_in_the_next_planned_batch_and_the_rest_are_deferred(self):
-        # Batch 1 is cut off after T1, so T2 and T3 are unanswered. Batch 2 has room for two more:
-        # T2 is added, T3 does not fit, and is deferred because one article is below the minimum.
-        rc, g = self._run([(_cut_after([self.T[0]]), "m"), (_full([self.T[3], self.T[4], self.T[1]]), "m")])
+    def test_unanswered_articles_fill_room_in_the_last_batch_and_the_rest_are_deferred(self):
+        # Batch 1 is cut off after T1, so T2..T6 are unanswered. The last batch has room for
+        # four more: T2..T5 are added, T6 does not fit and is deferred (one article, below 12).
+        # The merged batch has six articles, so it is sent.
+        rc, g = self._run([(_cut_after([self.T[0]]), "m"),
+                           (_full([self.T[6], self.T[7], self.T[1], self.T[2], self.T[3], self.T[4]]), "m")])
         self.assertEqual(rc, 0)
         self.assertEqual(g.call_count, 2)  # no separate retry request
         second_prompt = g.call_args_list[1][0][4]
         self.assertIn(self.T[1], second_prompt)
-        self.assertNotIn(self.T[2], second_prompt)
-        self.assertEqual(self._processed(), {self.T[0], self.T[3], self.T[4], self.T[1]})
+        self.assertNotIn(self.T[5], second_prompt)
+        self.assertEqual(self._processed(), {self.T[0]} | set(self.T[1:5]) | {self.T[6], self.T[7]})
         self.assertEqual(len(self._events("batch_merged")), 1)
-        self.assertEqual(len(self._events("batch_deferred")), 1)
-        self.assertEqual(self._events("batch_deferred")[0]["titles"], [self.T[2]])
+        self.assertEqual(self._events("batch_deferred")[0]["titles"], [self.T[5]])
         self.assertEqual(len(self._events("batch_requeued")), 0)
 
     def test_cut_off_merged_batch_defers_its_unanswered_articles_with_no_further_retry(self):
-        # Batch 1 is cut off after T1: T2 and T3 are unanswered and T2 is merged into batch 2.
-        # Batch 2 is then cut off after T4, leaving T5 and T2 unanswered. Batch 2 already holds
-        # a retried article, so both are deferred, not queued again.
-        rc, g = self._run([(_cut_after([self.T[0]]), "m"), (_cut_after([self.T[3]]), "m")])
+        # Batch 1 is cut off after T1; four articles are merged into the last batch, which is
+        # sent (six articles) and cut off after T7. T8 and T2..T5 are unanswered and deferred.
+        rc, g = self._run([(_cut_after([self.T[0]]), "m"), (_cut_after([self.T[6]]), "m")])
         self.assertEqual(rc, 0)
         self.assertEqual(g.call_count, 2)  # no third request
-        self.assertEqual(self._processed(), {self.T[0], self.T[3]})
+        self.assertEqual(self._processed(), {self.T[0], self.T[6]})
         self.assertEqual(len(self._events("batch_unfinished")), 1)
-        self.assertEqual(set(self._events("batch_unfinished")[0]["titles"]), {self.T[4], self.T[1]})
+        self.assertEqual(set(self._events("batch_unfinished")[0]["titles"]),
+                         {self.T[7], self.T[1], self.T[2], self.T[3], self.T[4]})
         self.assertEqual(len(self._events("batch_requeued")), 0)
 
+
+class LastBatchCutOff(TitlesLoop):
+    names = tuple(_titles(12))
+    batch_size = 6  # planned batches: [T1..T6] and [T7..T12]
+    T = names
+
     def test_cut_off_in_the_last_batch_defers_when_too_few_are_left(self):
-        # Only batch 2 is last. Cut off after T4: T5 is left, below the minimum of 12, so it is deferred.
-        rc, g = self._run([(_full([self.T[0], self.T[1], self.T[2]]), "m"), (_cut_after([self.T[3]]), "m")])
+        # Cut off after T7 in the last batch: T8..T12 are unanswered, five is below the minimum of 12.
+        rc, g = self._run([(_full(list(self.T[:6])), "m"), (_cut_after([self.T[6]]), "m")])
         self.assertEqual(rc, 0)
         self.assertEqual(g.call_count, 2)
-        self.assertEqual(self._processed(), {self.T[0], self.T[1], self.T[2], self.T[3]})
+        self.assertEqual(self._processed(), set(self.T[:7]))
         ev = self._events("batch_deferred")
         self.assertEqual(len(ev), 1)
-        self.assertEqual(ev[0]["titles"], [self.T[4]])
+        self.assertEqual(set(ev[0]["titles"]), set(self.T[7:]))
         self.assertEqual(ev[0]["reason"], "no later batch")
+
+
+class SmallLastBatch(TitlesLoop):
+    def test_last_batch_of_five_or_fewer_is_skipped_and_left_unprocessed(self):
+        self.names = tuple(_titles(11))  # [T1..T6] and [T7..T11]: last batch has five
+        self.batch_size = 6
+        self.setUp()
+        rc, g = self._run([(_full(list(self.names[:6])), "m")])
+        self.assertEqual(rc, 0)
+        self.assertEqual(g.call_count, 1)  # the small last batch is never sent
+        self.assertEqual(self._processed(), set(self.names[:6]))
+        ev = self._events("batch_skipped_small")
+        self.assertEqual(len(ev), 1)
+        self.assertEqual(ev[0]["titles"], list(self.names[6:]))
+
+    def test_last_batch_of_six_is_sent(self):
+        self.names = tuple(_titles(12))  # two full batches of six
+        self.batch_size = 6
+        self.setUp()
+        rc, g = self._run([(_full(list(self.names[:6])), "m"), (_full(list(self.names[6:])), "m")])
+        self.assertEqual(rc, 0)
+        self.assertEqual(g.call_count, 2)
+        self.assertEqual(self._events("batch_skipped_small"), [])
+
+    def test_a_single_batch_run_is_never_skipped(self):
+        self.names = tuple(_titles(3))  # one batch of three: the first batch is not skipped
+        self.batch_size = 3
+        self.setUp()
+        rc, g = self._run([(_full(list(self.names)), "m")])
+        self.assertEqual(rc, 0)
+        self.assertEqual(g.call_count, 1)
+        self.assertEqual(self._processed(), set(self.names))
 
 
 class StandaloneRetryThreshold(TitlesLoop):

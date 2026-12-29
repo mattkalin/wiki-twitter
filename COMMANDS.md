@@ -174,8 +174,9 @@ The three source flags (`--titles`, `--category`, `--pageviews-month`) are mutua
 - They are added, in order, to the last planned batch that has not been sent yet, while that batch stays within `--batch-size` and `--batch-chars`. The first article that does not fit stops the fill.
 - Any left over are sent as one standalone retry at the end of the run, but only if there are at least 12 of them (`RETRY_MIN_ARTICLES` in `commands.py`). Otherwise they are deferred: they stay unprocessed and the next run picks them up. A deferred article is still cached, so it counts under "not yet run" and under "of which cached" in the category status report.
 - A batch that already holds retried articles is never retried again. If it is cut off, its unanswered articles are deferred.
+- The last planned batch is not sent if it has 5 articles or fewer (`SMALL_BATCH_MAX` in `commands.py`). The check runs when the batch comes due, so merged articles count. Its articles stay unprocessed, are logged as `batch_skipped_small`, and count under "of which cached" if their text is cached. A run with only one batch is never skipped.
 
-The log (`raw/api-log.jsonl`) records these as `batch_truncated`, `batch_merged`, `batch_requeued`, `batch_deferred` (with a `reason`) and `batch_unfinished`. Each lists the titles it covers.
+The log (`raw/api-log.jsonl`) records these as `batch_truncated`, `batch_merged`, `batch_requeued`, `batch_deferred` (with a `reason`), `batch_unfinished` and `batch_skipped_small`. Each lists the titles it covers.
 
 **Reads and writes:**
 
